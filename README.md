@@ -65,7 +65,7 @@ Open the [recorded TMP117 run](http://127.0.0.1:3200/?replay=1) or the [scripted
 | Datasheet lookup and typed reads, C++ builds, native test execution, and a signed key tied to the checked design | The I²C bus and sensor are models. No physical board runs and the mock endpoint does not order or manufacture anything. |
 | Hosted CREEM checkout and ledger debits/reversals in **test mode** | No real money moves. Browser replay does not rerun tests or move credits; scripted UI and MCP playback use synthetic results. |
 
-**Planned, not sold:** Maker at EUR 19/month and Pro at EUR 79/month. The demo uses prepaid test credits.
+**Pricing:** prepaid credit packs through CREEM: 200 credits for €19 or 600 for €49. A check costs 20 credits (about €1.90) and a generated kit 100 (about €9.50), charged only when it passes. Subscriptions (Maker €19/month, Pro €79/month) are planned. The demo runs in CREEM test mode.
 
 ## Sponsors and tools
 
