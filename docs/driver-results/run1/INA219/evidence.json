@@ -1,0 +1,139 @@
+{
+ "mpn": "INA219",
+ "proven": false,
+ "verdict": "not proven: 1 of 2 datasheet examples decoded wrongly (shunt_voltage raw 0x07D0: got 0.0199999996, datasheet says 20)",
+ "failed_step": "host_test",
+ "reason": "1 of 2 datasheet examples decoded wrongly (shunt_voltage raw 0x07D0: got 0.0199999996, datasheet says 20)",
+ "datasheet_url": "https://ti.com/lit/ds/symlink/ina219.pdf",
+ "datasheet_revision": "SBOS448G –AUGUST 2008–REVISED DECEMBER 2015",
+ "urls": [
+  {
+   "url": "https://ti.com/lit/ds/symlink/ina219.pdf",
+   "score": 195,
+   "used": true
+  },
+  {
+   "url": "https://ti.com/document-viewer/INA219/datasheet/specifications",
+   "score": 145,
+   "used": false
+  },
+  {
+   "url": "https://cdn-shop.adafruit.com/datasheets/ina219.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://datasheets.com/texas-instruments/ina219aidr/datasheet.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://mouser.com/datasheet/2/813/ina219-2488455.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://m.ictransistors.com/Content/upload/pdf/202220221/INA219AIDR.pdf?rnd=247",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://cdn.sparkfun.com/assets/0/b/6/6/9/ina219.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://lu.ic-components.com/files/88/INA219AIDCNR.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://support.aimagin.com/attachments/download_inline/41531/ina219.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://ti.com.cn/document-viewer/INA219/datasheet",
+   "score": 45,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 55,
+  "disputed": 4
+ },
+ "extraction_runs": {
+  "identity": 2,
+  "map": 2,
+  "operation": 3,
+  "examples": 3,
+  "measurements": 4
+ },
+ "worked_examples": 2,
+ "examples_passed": 1,
+ "compiled": true,
+ "repair_rounds": 3,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 31.55,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 1,
+   "examples_total": 2,
+   "checks_failed": [],
+   "feedback": "1 of 2 datasheet examples FAILED on the simulated device:\n- read_shunt_voltage with raw word 0x07D0 on the bus: begin()=true, read returned true, value 0.0199999996, datasheet value 20 (tolerance 0.1)\n\nDevice model notes and bus trace of the first failing example:\nNOTE example 1 bus: t=60000.10 ms W addr 0x40 ACK \nNOTE example 1 bus: t=60002.30 ms W addr 0x40 ACK  01\nNOTE example 1 bus: t=60002.60 ms R addr 0x40 ACK  07 D0"
+  },
+  {
+   "round": 1,
+   "llm_seconds": 31.005,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 1,
+   "examples_total": 2,
+   "checks_failed": [],
+   "feedback": "1 of 2 datasheet examples FAILED on the simulated device:\n- read_shunt_voltage with raw word 0x07D0 on the bus: begin()=true, read returned true, value 0.0199999996, datasheet value 20 (tolerance 0.1)\n\nDevice model notes and bus trace of the first failing example:\nNOTE example 1 bus: t=60000.10 ms W addr 0x40 ACK \nNOTE example 1 bus: t=60002.30 ms W addr 0x40 ACK  01\nNOTE example 1 bus: t=60002.60 ms R addr 0x40 ACK  07 D0"
+  },
+  {
+   "round": 2,
+   "llm_seconds": 30.443,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 1,
+   "examples_total": 2,
+   "checks_failed": [],
+   "feedback": "1 of 2 datasheet examples FAILED on the simulated device:\n- read_shunt_voltage with raw word 0x07D0 on the bus: begin()=true, read returned true, value 0.0199999996, datasheet value 20 (tolerance 0.1)\n\nDevice model notes and bus trace of the first failing example:\nNOTE example 1 bus: t=60000.10 ms W addr 0x40 ACK \nNOTE example 1 bus: t=60002.30 ms W addr 0x40 ACK  01\nNOTE example 1 bus: t=60002.60 ms R addr 0x40 ACK  07 D0"
+  },
+  {
+   "round": 3,
+   "llm_seconds": 29.872,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 1,
+   "examples_total": 2,
+   "checks_failed": [],
+   "feedback": "1 of 2 datasheet examples FAILED on the simulated device:\n- read_shunt_voltage with raw word 0x07D0 on the bus: begin()=true, read returned true, value 0.0199999996, datasheet value 20 (tolerance 0.1)\n\nDevice model notes and bus trace of the first failing example:\nNOTE example 1 bus: t=60000.10 ms W addr 0x40 ACK \nNOTE example 1 bus: t=60002.30 ms W addr 0x40 ACK  01\nNOTE example 1 bus: t=60002.60 ms R addr 0x40 ACK  07 D0"
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 175.2,
+  "llm": 122.9,
+  "build": 33.4,
+  "host": 10
+ },
+ "finished_at": "2026-12-03T08:33:59.708Z"
+}

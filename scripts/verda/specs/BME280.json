@@ -1,0 +1,267 @@
+{
+ "part": "BME280",
+ "source_url": "https://bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf",
+ "manufacturer_domain": true,
+ "fetch_meta": {
+  "basics": {
+   "truncated": false,
+   "total_chars": 102313
+  },
+  "map": {
+   "truncated": false,
+   "total_chars": 102313
+  },
+  "math": {
+   "truncated": false,
+   "total_chars": 102313
+  }
+ },
+ "fetched_at": "2026-12-03T07:42:20+00:00",
+ "candidates": [
+  "https://bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf",
+  "https://cdn-learn.adafruit.com/assets/assets/000/115/588/original/bst-bme280-ds002.pdf",
+  "https://datasheets.com/bosch/bme280/datasheet.pdf",
+  "https://docs.sparkfun.com/SparkFun_Environmental_Combo_Breakout_ENS160_BME280_QWIIC/assets/component_documentation/bst-bme280-ds002.pdf",
+  "https://cdn.sparkfun.com/assets/learn_tutorials/4/1/9/BST-BME280_DS001-10.pdf"
+ ],
+ "usage": [
+  {
+   "call": "/search",
+   "http": 200,
+   "seconds": 1.6,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 12.1,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 3.5,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 4.5,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 3.8,
+   "usd": 0.004
+  }
+ ],
+ "seconds": 25.6,
+ "spec": {
+  "bus": "I2C and SPI",
+  "checksum": "none",
+  "device_id": "Register 0xD0 (id), expected value 0x60",
+  "i2c_addresses": [
+   "0x76 (SDO connected to GND)",
+   "0x77 (SDO connected to VDDIO)"
+  ],
+  "init_sequence": "Power-on-reset, then sensor settles in sleep mode. Settings like ctrl_hum and ctrl_meas must be written before starting measurements.",
+  "manufacturer": "Bosch Sensortec",
+  "measurement_timing": "Active measurement time depends on oversampling settings; e.g. 11.5 ms for temp x1, pressure x4, humidity skipped.",
+  "part_number": "BME280",
+  "supply_voltage_max_v": 3.6,
+  "supply_voltage_min_v": 1.71,
+  "registers": [
+   {
+    "access": "R",
+    "address_hex": "0x88...0xA1 and 0xE1…0xE7",
+    "bit_fields": "calibration data",
+    "name": "calib00..calib41",
+    "reset_value_hex": "individual"
+   },
+   {
+    "access": "R",
+    "address_hex": "0xD0",
+    "bit_fields": "chip_id[7:0]",
+    "name": "id",
+    "reset_value_hex": "0x60"
+   },
+   {
+    "access": "W",
+    "address_hex": "0xE0",
+    "bit_fields": "reset[7:0]",
+    "name": "reset",
+    "reset_value_hex": "0x00"
+   },
+   {
+    "access": "RW",
+    "address_hex": "0xF2",
+    "bit_fields": "osrs_h[2:0]",
+    "name": "ctrl_hum",
+    "reset_value_hex": "0x00"
+   },
+   {
+    "access": "R",
+    "address_hex": "0xF3",
+    "bit_fields": "measuring[0], im_update[0]",
+    "name": "status",
+    "reset_value_hex": "0x00"
+   },
+   {
+    "access": "RW",
+    "address_hex": "0xF4",
+    "bit_fields": "osrs_t[2:0], osrs_p[2:0], mode[1:0]",
+    "name": "ctrl_meas",
+    "reset_value_hex": "0x00"
+   },
+   {
+    "access": "RW",
+    "address_hex": "0xF5",
+    "bit_fields": "t_sb[2:0], filter[2:0], spi3w_en[0]",
+    "name": "config",
+    "reset_value_hex": "0x00"
+   },
+   {
+    "access": "R",
+    "address_hex": "0xF7…0xF9",
+    "bit_fields": "press_msb[7:0], press_lsb[7:0], press_xlsb[3:0]",
+    "name": "press",
+    "reset_value_hex": "0x80"
+   },
+   {
+    "access": "R",
+    "address_hex": "0xFA…0xFC",
+    "bit_fields": "temp_msb[7:0], temp_lsb[7:0], temp_xlsb[3:0]",
+    "name": "temp",
+    "reset_value_hex": "0x80"
+   },
+   {
+    "access": "R",
+    "address_hex": "0xFD…0xFE",
+    "bit_fields": "hum_msb[7:0], hum_lsb[7:0]",
+    "name": "hum",
+    "reset_value_hex": "0x80"
+   }
+  ],
+  "calibration_coefficients": [
+   {
+    "address_hex": "0x88 / 0x89",
+    "name": "dig_T1",
+    "type": "unsigned short"
+   },
+   {
+    "address_hex": "0x8A / 0x8B",
+    "name": "dig_T2",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0x8C / 0x8D",
+    "name": "dig_T3",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0x8E / 0x8F",
+    "name": "dig_P1",
+    "type": "unsigned short"
+   },
+   {
+    "address_hex": "0x90 / 0x91",
+    "name": "dig_P2",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0x92 / 0x93",
+    "name": "dig_P3",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0x94 / 0x95",
+    "name": "dig_P4",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0x96 / 0x97",
+    "name": "dig_P5",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0x98 / 0x99",
+    "name": "dig_P6",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0x9A / 0x9B",
+    "name": "dig_P7",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0x9C / 0x9D",
+    "name": "dig_P8",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0x9E / 0x9F",
+    "name": "dig_P9",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0xA1",
+    "name": "dig_H1",
+    "type": "unsigned char"
+   },
+   {
+    "address_hex": "0xE1 / 0xE2",
+    "name": "dig_H2",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0xE3",
+    "name": "dig_H3",
+    "type": "unsigned char"
+   },
+   {
+    "address_hex": "0xE4 / 0xE5[3:0]",
+    "name": "dig_H4",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0xE5[7:4] / 0xE6",
+    "name": "dig_H5",
+    "type": "signed short"
+   },
+   {
+    "address_hex": "0xE7",
+    "name": "dig_H6",
+    "type": "signed char"
+   }
+  ],
+  "compensation_code": "BME280_S32_t t_fine;\nBME280_S32_t BME280_compensate_T_int32(BME280_S32_t adc_T)\n{\n BME280_S32_t var1, var2, T;\n var1  = ((((adc_T>>3) – ((BME280_S32_t)dig_T1<<1))) * ((BME280_S32_t)dig_T2)) >> 11;\n var2  = (((((adc_T>>4) – ((BME280_S32_t)dig_T1)) * ((adc_T>>4) – ((BME280_S32_t)dig_T1))) >> 12) * ((BME280_S32_t)dig_T3)) >> 14;\n t_fine = var1 + var2;\n T  = (t_fine * 5 + 128) >> 8;\n return T;\n}",
+  "conversion_formulas": [
+   {
+    "applies_to": "Temperature output",
+    "formula": "5123 = 51.23 °C",
+    "quantity": "temperature"
+   },
+   {
+    "applies_to": "Pressure output",
+    "formula": "24674867 = 96386.2 Pa (963.862 hPa)",
+    "quantity": "pressure"
+   },
+   {
+    "applies_to": "Humidity output",
+    "formula": "47445 = 46.333 %RH",
+    "quantity": "humidity"
+   }
+  ],
+  "lux_resolution_table": "null",
+  "worked_examples": []
+ },
+ "fetch_errors": [],
+ "extra": {
+  "burst_read": "0xF7 to 0xFC (temperature and pressure) or from 0xF7 to 0xFE (temperature, pressure and humidity)",
+  "compensate_humidity_code": "BME280_U32_t bme280_compensate_H_int32(BME280_S32_t adc_H)\n{\n BME280_S32_t v_x1_u32r;\n v_x1_u32r = (t_fine – ((BME280_S32_t)76800)); \n v_x1_u32r = (((((adc_H << 14) – (((BME280_S32_t)dig_H4) << 20) – (((BME280_S32_t)dig_H5) *\nv_x1_u32r)) + ((BME280_S32_t)16384)) >> 15) * (((((((v_x1_u32r *\n((BME280_S32_t)dig_H6)) >> 10) * (((v_x1_u32r * ((BME280_S32_t)dig_H3)) >> 11) +\n((BME280_S32_t)32768))) >> 10) + ((BME280_S32_t)2097152)) * ((BME280_S32_t)dig_H2) +\n8192) >> 14));\n v_x1_u32r = (v_x1_u32r – (((((v_x1_u32r >> 15) * (v_x1_u32r >> 15)) >> 7) *\n((BME280_S32_t)dig_H1)) >> 4));\n v_x1_u32r = (v_x1_u32r < 0 ? 0 : v_x1_u32r);\n v_x1_u32r = (v_x1_u32r > 419430400 ? 419430400 : v_x1_u32r);\n return (BME280_U32_t)(v_x1_u32r>>12);\n}",
+  "compensate_pressure_code": "BME280_U32_t BME280_compensate_P_int64(BME280_S32_t adc_P)\n{\n BME280_S64_t var1, var2, p;\n var1 = ((BME280_S64_t)t_fine) – 128000;\n var2 = var1 * var1 * (BME280_S64_t)dig_P6;\n var2 = var2 + ((var1*(BME280_S64_t)dig_P5)<<17);\n var2 = var2 + (((BME280_S64_t)dig_P4)<<35);\n var1 = ((var1 * var1 * (BME280_S64_t)dig_P3)>>8) + ((var1 * (BME280_S64_t)dig_P2)<<12);\n var1 = (((((BME280_S64_t)1)<<47)+var1))*((BME280_S64_t)dig_P1)>>33;\n if (var1 == 0)\n {\n  return 0; \n }\n p = 1048576-adc_P;\n p = (((p<<31)-var2)*3125)/var1;\n var1 = (((BME280_S64_t)dig_P9) * (p>>13) * (p>>13)) >> 25;\n var2 = (((BME280_S64_t)dig_P8) * p) >> 19;\n p = ((p + var1 + var2) >> 8) + (((BME280_S64_t)dig_P7)<<4);\n return (BME280_U32_t)p;\n}",
+  "ctrl_hum_note": "Changes to this register only become effective after a write operation to ctrl_meas.",
+  "humidity_calibration_layout": "dig_H4 [11:4] / [3:0] signed short (0xE4 / 0xE5[3:0]), dig_H5 [3:0] / [11:4] signed short (0xE5[7:4] / 0xE6)"
+ }
+}

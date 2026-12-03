@@ -1,0 +1,227 @@
+{
+ "part": "TMP117",
+ "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+ "manufacturer_domain": true,
+ "fetch_meta": {
+  "basics": {
+   "truncated": false,
+   "total_chars": 93361
+  },
+  "map": {
+   "truncated": false,
+   "total_chars": 93361
+  },
+  "math": {
+   "truncated": false,
+   "total_chars": 93361
+  }
+ },
+ "fetched_at": "2026-12-03T07:42:29+00:00",
+ "candidates": [
+  "https://ti.com/lit/ds/symlink/tmp117.pdf",
+  "https://ti.com/document-viewer/TMP117/datasheet/GUID-E74553F0-DD65-4FCD-B645-10241CD428CB",
+  "https://ti.com/product/TMP117",
+  "https://mouser.com/datasheet/2/737/adafruit_tmp117_high_accuracy_i2c_temperature_moni-1952426.pdf",
+  "https://cdn.sparkfun.com/assets/4/2/3/3/6/Datasheets_tmp117.pdf"
+ ],
+ "usage": [
+  {
+   "call": "/search",
+   "http": 200,
+   "seconds": 0.9,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 2.5,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 3.8,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 2.1,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 1.9,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 3.3,
+   "usd": 0.004
+  }
+ ],
+ "seconds": 14.6,
+ "spec": {
+  "bus": "I2C, SMBus",
+  "checksum": "none",
+  "device_id": "Address: 0Fh, Expected Value: 0117h",
+  "i2c_addresses": [
+   "1001000x (Ground)",
+   "1001001x (V+)",
+   "1001010x (SDA)",
+   "1001011x (SCL)"
+  ],
+  "init_sequence": "Power up requires 1.5 ms before conversions can begin.",
+  "manufacturer": "Texas Instruments",
+  "measurement_timing": "Conversion time typically 15.5 ms for one-shot mode (13 ms min, 17.5 ms max)",
+  "part_number": "TMP117",
+  "supply_voltage_max_v": 5.5,
+  "supply_voltage_min_v": 1.7,
+  "registers": [
+   {
+    "access": "R",
+    "address_hex": "00h",
+    "bit_fields": "15:0: T[15:0] - 16-bit, read-only register that stores the most recent temperature conversion results.",
+    "name": "Temp_Result",
+    "reset_value_hex": "8000h"
+   },
+   {
+    "access": "R/W",
+    "address_hex": "01h",
+    "bit_fields": "15: HIGH_Alert, 14: LOW_Alert, 13: Data_Ready, 12: EEPROM_Busy, 11:10: MOD[1:0], 9:7: CONV[2:0], 6:5: AVG[1:0], 4: T/nA, 3: POL, 2: DR/Alert, 1: Soft_Reset, 0: Not used",
+    "name": "Configuration",
+    "reset_value_hex": "0220h"
+   },
+   {
+    "access": "R/W",
+    "address_hex": "02h",
+    "bit_fields": "15:0: H[15:0] - 16-bit, read/write register that stores the high limit for comparison with the temperature result.",
+    "name": "THigh_Limit",
+    "reset_value_hex": "6000h"
+   },
+   {
+    "access": "R/W",
+    "address_hex": "03h",
+    "bit_fields": "15:0: L[15:0] - 16-bit, read/write register that stores the low limit for comparison with the temperature result.",
+    "name": "TLow_Limit",
+    "reset_value_hex": "8000h"
+   },
+   {
+    "access": "R/W",
+    "address_hex": "04h",
+    "bit_fields": "15: EUN, 14: EEPROM_Busy, 13:0: Not used",
+    "name": "EEPROM_UL",
+    "reset_value_hex": "0000h"
+   },
+   {
+    "access": "R/W",
+    "address_hex": "05h",
+    "bit_fields": "15:0: D[15:0] - 16-bit register used as a scratch pad.",
+    "name": "EEPROM1",
+    "reset_value_hex": "xxxxh"
+   },
+   {
+    "access": "R/W",
+    "address_hex": "06h",
+    "bit_fields": "15:0: D[15:0] - 16-bit register used as a scratch pad.",
+    "name": "EEPROM2",
+    "reset_value_hex": "0000h"
+   },
+   {
+    "access": "R/W",
+    "address_hex": "07h",
+    "bit_fields": "15:0: D[15:0] - Temperature offset data from system calibration.",
+    "name": "Temp_Offset",
+    "reset_value_hex": "0000h"
+   },
+   {
+    "access": "R/W",
+    "address_hex": "08h",
+    "bit_fields": "15:0: D[15:0] - 16-bit register used as a scratch pad.",
+    "name": "EEPROM3",
+    "reset_value_hex": "xxxxh"
+   },
+   {
+    "access": "R",
+    "address_hex": "0Fh",
+    "bit_fields": "15:12: Rev[3:0], 11:0: DID[11:0]",
+    "name": "Device_ID",
+    "reset_value_hex": "0117h"
+   }
+  ],
+  "calibration_coefficients": [],
+  "conversion_formulas": [
+   {
+    "applies_to": "Temperature Register, High Limit Register, Low Limit Register, Temperature Offset Register",
+    "formula": "7.8125 m°C per 1 LSB",
+    "quantity": "Temperature"
+   }
+  ],
+  "lux_resolution_table": "",
+  "worked_examples": []
+ },
+ "fetch_errors": [],
+ "extra": {
+  "byte_order": "most significant byte first, followed by the least significant byte",
+  "example_values": "Table 7-1 shows multiple examples of possible binary data that can be read from the temperature result register and the corresponding hexadecimal and temperature equivalents.",
+  "temperature_data_format_examples": [
+   {
+    "binary": "1000 0000 0000 0000",
+    "hex": "8000",
+    "temperature_c": "-256"
+   },
+   {
+    "binary": "1111 0011 1000 0000",
+    "hex": "F380",
+    "temperature_c": "-25"
+   },
+   {
+    "binary": "1111 1111 1111 0000",
+    "hex": "FFF0",
+    "temperature_c": "-0.1250"
+   },
+   {
+    "binary": "1111 1111 1111 1111",
+    "hex": "FFFF",
+    "temperature_c": "-0.0078125"
+   },
+   {
+    "binary": "0000 0000 0000 0000",
+    "hex": "0000",
+    "temperature_c": "0"
+   },
+   {
+    "binary": "0000 0000 0000 0001",
+    "hex": "0001",
+    "temperature_c": "0.0078125"
+   },
+   {
+    "binary": "0000 0000 0001 0000",
+    "hex": "0010",
+    "temperature_c": "0.1250"
+   },
+   {
+    "binary": "0000 0000 1000 0000",
+    "hex": "0080",
+    "temperature_c": "1"
+   },
+   {
+    "binary": "0000 1100 1000 0000",
+    "hex": "0C80",
+    "temperature_c": "25"
+   },
+   {
+    "binary": "0011 0010 0000 0000",
+    "hex": "3200",
+    "temperature_c": "100"
+   },
+   {
+    "binary": "0111 1111 1111 1111",
+    "hex": "7FFF",
+    "temperature_c": "255.9921"
+   }
+  ]
+ }
+}

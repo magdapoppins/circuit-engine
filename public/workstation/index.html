@@ -1,0 +1,2343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Engine · Workstation</title>
+<style>
+  /* the green blueprint look the team liked (not the kit screen's palette) */
+  :root { --bp:#07120e; --bp-line:rgba(120,220,160,.10); --bp-line2:rgba(120,220,160,.22);
+          --panel:rgba(10,24,18,.84); --line:#2b4a3c; --text:#e6f5ec; --dim:#8fb5a2; --accent:#5ee3a0;
+          --ok:#3fbf7f; --risk:#e0a93a; --unk:#7b8496; --bad:#e0624f; }
+  * { box-sizing:border-box; }
+  html, body { height:100%; margin:0; }
+  body { background:var(--bp); color:var(--text); font:13px/1.45 system-ui, sans-serif; overflow:hidden; }
+  header { display:flex; align-items:center; justify-content:space-between; height:44px; padding:0 16px;
+           border-bottom:1px solid var(--line); background:rgba(8,20,15,.85); }
+  header h1 { margin:0; font:600 13px/1 ui-monospace, Consolas, monospace; letter-spacing:.18em; color:var(--accent); }
+  .badge { font:11px ui-monospace, Consolas, monospace; color:var(--dim); border:1px dashed var(--line); padding:3px 8px; border-radius:4px; }
+  .layout { display:grid; grid-template-columns: 320px 1fr 340px; height:calc(100% - 44px); }
+  .panel { background:var(--panel); border-right:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  .panel.right { border-right:0; border-left:1px solid var(--line); }
+  .ph { font:600 11px/1 ui-monospace, Consolas, monospace; letter-spacing:.14em; text-transform:uppercase; color:var(--dim);
+        padding:10px 12px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; }
+  .pb { padding:12px; overflow:auto; min-height:0; flex:1; }
+  .sec { margin-bottom:16px; }
+  .lbl { font:11px ui-monospace, Consolas, monospace; color:var(--dim); letter-spacing:.08em; margin:0 0 4px; }
+  input, textarea, select { width:100%; background:rgba(0,0,0,.35); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:8px 10px; font:13px system-ui; }
+  input.mono, textarea { font-family:ui-monospace, Consolas, monospace; }
+  textarea { height:130px; resize:vertical; font-size:12px; line-height:1.5; }
+  input:focus, textarea:focus, select:focus { outline:1px solid var(--accent); }
+  .hint { color:var(--dim); font-size:12px; margin-top:6px; }
+  .row2 { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  button { background:rgba(0,0,0,.35); color:var(--text); border:1px solid var(--line); border-radius:6px; padding:7px 10px; cursor:pointer; font:12px system-ui; }
+  button:hover { border-color:var(--accent); }
+  button:disabled { opacity:.45; cursor:default; border-color:var(--line); }
+  button.primary { background:#17402c; border-color:var(--ok); color:var(--text); font-weight:600; }
+  button.brk { flex:1; text-align:left; }
+  button.brk small { display:block; color:var(--dim); font-size:11px; }
+  .notice { border:1px solid var(--line); border-radius:6px; padding:8px 10px; color:var(--dim); font-size:12px; margin-top:8px; display:none; }
+  .notice.on { display:block; }
+  .notice.warn { border-color:var(--risk); color:var(--risk); }
+  .notice a { color:var(--accent); }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:8px; }
+  .tag { font:11px ui-monospace, Consolas, monospace; border:1px solid var(--line); border-radius:4px; padding:2px 6px; color:var(--text); }
+  #stage { position:relative; min-width:0; min-height:0; overflow:hidden; background:#07120e; touch-action:none; }
+  #stage canvas { display:block; }
+  .tip { position:absolute; display:none; pointer-events:none; white-space:nowrap; background:rgba(8,20,15,.92); border:1px solid var(--line);
+         border-radius:4px; padding:4px 8px; font:11px ui-monospace, Consolas, monospace; color:var(--text); }
+  .stage-hint { position:absolute; left:0; right:0; bottom:12px; text-align:center; color:var(--dim); font:12px ui-monospace, Consolas, monospace; pointer-events:none; }
+  .gate { display:grid; grid-template-columns:14px 1fr; gap:8px; padding:8px 0; border-bottom:1px solid var(--line); }
+  .lamp { width:12px; height:12px; border-radius:50%; margin-top:3px; background:#2a2f3b; border:1px solid var(--line); }
+  .lamp.pass { background:var(--ok); box-shadow:0 0 8px var(--ok); }
+  .lamp.fail { background:var(--bad); box-shadow:0 0 8px var(--bad); }
+  .lamp.pending { background:#3a4150; }
+  .gate b { font-weight:600; } .gate small { color:var(--dim); display:block; font-size:11px; }
+  .fact { padding:6px 0; border-bottom:1px dashed var(--line); font-size:12px; }
+  .fact .k { color:var(--dim); } .fact a { color:var(--accent); font-size:11px; }
+  .fact .dis { color:var(--risk); font-size:11px; }
+  .fact.nack { color:var(--accent); font-weight:600; }
+  .ledger { border:1px solid var(--line); border-radius:6px; padding:8px 10px; background:rgba(0,0,0,.25); font-size:12px; }
+  .ledger .deb { color:#5aa9ff; } .ledger .rev { color:#c96bd9; }
+  .proof { color:var(--dim); font-size:12px; border-left:2px solid var(--line); padding-left:8px; margin-top:8px; }
+  .row { display:flex; justify-content:space-between; gap:8px; padding:8px 6px; margin:0 -6px; border-bottom:1px solid var(--line); align-items:center; cursor:pointer; border-radius:4px; }
+  .row:hover { background:rgba(94,227,160,.06); }
+  .row.sel { background:rgba(94,227,160,.14); }
+  .row .mpn { font:600 12px ui-monospace, Consolas, monospace; }
+  .chip { font:600 10px/1 ui-monospace, Consolas, monospace; padding:4px 6px; border-radius:3px; letter-spacing:.06em; }
+  .ok { background:#17402c; color:var(--ok); } .risk { background:#43361a; color:var(--risk); } .unk { background:#2a2f3b; color:var(--unk); }
+  .sum { display:grid; grid-template-columns:1fr 1fr 1fr; gap:6px; margin:8px 0; }
+  .sum div { border:1px solid var(--line); border-radius:4px; padding:6px; background:rgba(0,0,0,.25); }
+  .sum b { display:block; font:600 14px ui-monospace, Consolas, monospace; }
+  .sum span { color:var(--dim); font-size:11px; }
+  .empty { color:var(--dim); font-size:12px; padding:12px 0; text-align:center; }
+  .fileview { margin-top:8px; max-height:260px; overflow:auto; background:rgba(0,0,0,.4); border:1px solid var(--line); border-radius:6px; padding:8px; font:11px/1.45 ui-monospace, Consolas, monospace; color:var(--text); white-space:pre; }
+  .fact button { padding:3px 7px; font-size:11px; }
+  .stage-note { position:absolute; left:10px; top:8px; color:var(--dim); font:11px ui-monospace, Consolas, monospace; pointer-events:none; }
+  .viewtog { position:absolute; right:10px; top:8px; display:flex; gap:4px; }
+  .viewtog button { padding:4px 10px; font:11px ui-monospace, Consolas, monospace; background:rgba(0,0,0,.45); }
+  .viewtog button.on { border-color:var(--accent); color:var(--accent); }
+  .sample-note { position:absolute; left:10px; top:28px; color:var(--risk); font:11px ui-monospace, Consolas, monospace; pointer-events:none; }
+  details.fold { border-top:1px solid var(--line); padding:10px 0; }
+  details.fold summary { cursor:pointer; color:var(--dim); font:600 11px ui-monospace, Consolas, monospace; letter-spacing:.1em; text-transform:uppercase; list-style:none; }
+  details.fold summary::before { content:"+ "; } details.fold[open] summary::before { content:"− "; }
+  details.fold > *:not(summary) { margin-top:8px; }
+  .label3d { position:absolute; display:none; pointer-events:none; white-space:nowrap; transform:translate(-50%,-50%); font:11px ui-monospace, Consolas, monospace; color:var(--text); background:rgba(8,20,15,.85); border:1px solid var(--accent); border-radius:4px; padding:3px 6px; }
+  .label3d b { color:var(--accent); font-weight:600; }
+  #preview { width:100%; height:300px; display:block; }
+  .pkgcard { border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin-bottom:10px; background:rgba(0,0,0,.25); font-size:12px; }
+  .pkgcard b { font:600 12px ui-monospace, Consolas, monospace; } .pkgcard small { color:var(--dim); display:block; }
+  @media (max-width: 900px) { .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr auto; overflow:auto; }
+    #stage { height:50vh; } body { overflow:auto; } }
+  .layout { position:relative; transition:grid-template-columns 420ms cubic-bezier(.65,0,.35,1); }
+  .layout > aside.panel { min-width:0; overflow:hidden; transition:opacity 240ms ease; }
+  .layout.focus { grid-template-columns: 0px 1fr 0px; }
+  .layout.focus > aside.panel { opacity:0; pointer-events:none; }
+  #detailPanel { position:absolute; top:0; right:0; bottom:0; width:380px; display:flex; flex-direction:column; background:rgba(7,18,14,.95);
+                 border-left:1px solid var(--line); z-index:5; transform:translateX(24px); opacity:0; pointer-events:none;
+                 transition:transform 280ms cubic-bezier(.33,1,.68,1), opacity 280ms cubic-bezier(.33,1,.68,1); }
+  #detailPanel.on { transform:none; opacity:1; pointer-events:auto; }
+  #detailPanel .ph { align-items:center; }
+  #detailPanel .pb { overflow-y:auto; overflow-x:hidden; font-size:12px; }
+  #detailPanel table { width:100%; border-collapse:collapse; font:11px ui-monospace, Consolas, monospace; table-layout:fixed; word-break:break-word; }
+  #detailPanel td, #detailPanel th { text-align:left; padding:5px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+  #detailPanel th { color:var(--dim); font-weight:500; }
+  #detailPanel .sec2 { margin:16px 0 6px; font:600 11px ui-monospace, Consolas, monospace; color:var(--dim); letter-spacing:.12em; text-transform:uppercase; }
+  #ackRing { position:absolute; width:40px; height:40px; margin:-20px 0 0 -20px; border:2px solid var(--accent); border-radius:50%; opacity:0; pointer-events:none; }
+  #ackRing.go { animation:ack 900ms cubic-bezier(.34,1.56,.64,1) forwards; }
+  @keyframes ack { 0% { transform:scale(.6); opacity:1; } 100% { transform:scale(5); opacity:0; } }
+  @media (prefers-reduced-motion: reduce) { .layout, .layout > aside.panel, #detailPanel { transition:none; } }
+  /* ===== v3 hard mono · signal orange accent · point ink (stipple instead of alpha) ===== */
+  :root { --bp:#e9e6df; --panel:#e9e6df; --line:#0e0e0e; --text:#0e0e0e; --dim:#5c5a56; --accent:#e8430c;
+          --ok:#0e0e0e; --risk:#5c5a56; --unk:#9a978f; --bad:#e8430c; --bp-line:rgba(14,14,14,.08); --bp-line2:rgba(14,14,14,.14); }
+  * { border-radius:0 !important; box-shadow:none !important; }
+  body { font-family:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace; background:var(--bp); color:var(--text); }
+  header { background:var(--panel); border-bottom:1px solid var(--line); }
+  header h1 { color:var(--text); font:700 20px/1 "Archivo Narrow","Arial Narrow",Arial,sans-serif; letter-spacing:.02em; }
+  .badge { border-style:solid; border-color:var(--line); color:var(--text); }
+  .panel { background:var(--panel); }
+  .ph { color:var(--text); border-bottom:1px solid var(--line); letter-spacing:.16em; }
+  .lbl, .hint, .kit, .empty, .sum span, .row .mpn + * { color:var(--dim); }
+  input, textarea, select { background:transparent; border:1px solid var(--line); color:var(--text); font-family:inherit; }
+  input:focus, textarea:focus, select:focus { outline:2px solid var(--accent); outline-offset:-2px; }
+  button { background:transparent; color:var(--text); border:1px solid var(--line); font-family:inherit; font-weight:600; font-size:11px; letter-spacing:.1em; text-transform:uppercase; transition:none; }
+  button:hover { background:var(--text); color:var(--bp); border-color:var(--text); }
+  button.primary { background:var(--text); color:var(--bp); border-color:var(--text); }
+  button.primary:hover { background:var(--accent); border-color:var(--accent); color:var(--text); }
+  button.brk small { color:inherit; opacity:1; }
+  .notice { border-color:var(--line); color:var(--text); } .notice.warn { border-color:var(--line); border-left:4px solid var(--accent); color:var(--text); }
+  .tag { border-color:var(--line); color:var(--text); }
+  #stage { background:var(--bp); }
+  #stage.night { background:#0e0e0e; }
+  .stage-note, .sample-note, .stage-hint { color:var(--dim); text-transform:uppercase; letter-spacing:.12em; font-size:10px; }
+  .sample-note { color:var(--text); }
+  #stage.night .stage-note, #stage.night .stage-hint { color:#a3a19b; } #stage.night .sample-note { color:#f2f1ec; }
+  .tip { background:var(--bp); color:var(--text); border:1px solid var(--line); text-transform:uppercase; font-size:10px; letter-spacing:.08em; }
+  .label3d { background:var(--bp); color:var(--text); border:1px solid var(--text); border-left:4px solid var(--accent); font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+  #stage.night .tip, #stage.night .label3d { background:#0e0e0e; color:#f2f1ec; border-color:#f2f1ec; border-left-color:var(--accent); }
+  /* point ink: stipple dots stand in for every translucent tint */
+  .row:hover { background:none; background-image:radial-gradient(circle, rgba(14,14,14,.6) .8px, transparent 1px); background-size:4px 4px; }
+  .row.sel { background:none; background-image:radial-gradient(circle, var(--accent) 1px, transparent 1.2px); background-size:4px 4px; }
+  .chip { border:1px solid var(--line); background:transparent; color:var(--text); }
+  .chip.ok { background:var(--text); color:var(--bp); }
+  .chip.risk { background:repeating-linear-gradient(45deg, var(--text) 0 1px, transparent 1px 4px); color:var(--text); }
+  .chip.unk { color:var(--dim); border-style:dashed; }
+  .lamp { width:12px; height:12px; background:transparent; border:1.5px solid var(--text); }
+  .lamp.pass { border-radius:50% !important; }
+  .lamp.fail { background:var(--accent); border-color:var(--accent); }
+  .lamp.pending { border-style:dashed; animation:hardblink 1s steps(1) infinite; }
+  @keyframes hardblink { 50% { opacity:0; } }
+  .ledger { background:transparent; border:1px solid var(--line); } .ledger .deb { color:var(--text); } .ledger .rev { color:var(--accent); }
+  .proof { border-left:4px solid var(--text); color:var(--text); }
+  .fact a, .notice a, #detailPanel a { color:var(--text); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:3px; }
+  .fact .dis { color:var(--accent); }
+  .sum div { background:transparent; border:1px solid var(--line); }
+  .fileview { background:#0e0e0e; color:#f2f1ec; border:1px solid var(--line); }
+  .viewtog button { background:var(--bp); }
+  .viewtog button.on { background:var(--text); color:var(--bp); border-color:var(--text); }
+  #stage.night .viewtog button { background:#0e0e0e; color:#f2f1ec; border-color:#f2f1ec; }
+  #stage.night .viewtog button.on { background:#f2f1ec; color:#0e0e0e; }
+  details.fold { border-top:1px solid var(--line); } details.fold summary { color:var(--text); }
+  .pkgcard { background:transparent; border:1px solid var(--line); }
+  /* detail panel: arrives as point ink, the stipple grows to solid in 6 steps */
+  @property --ink { syntax:'<length>'; inherits:false; initial-value:0px; }
+  #detailPanel { background:var(--bp); border-left:1px solid var(--line); transform:none; opacity:1; transition:none; visibility:hidden;
+    -webkit-mask-image:radial-gradient(circle, #000 var(--ink), transparent calc(var(--ink) + .6px)); mask-image:radial-gradient(circle, #000 var(--ink), transparent calc(var(--ink) + .6px));
+    -webkit-mask-size:4px 4px; mask-size:4px 4px; }
+  #detailPanel.on { visibility:visible; animation:inkIn 300ms steps(6) forwards; }
+  @keyframes inkIn { from { --ink:0px; } to { --ink:3px; } }
+  #detailPanel .ph, #detailPanel h2, #detailPanel td { color:var(--text); } #detailPanel th, #detailPanel .sec2 { color:var(--dim); }
+  .layout { transition:grid-template-columns 240ms steps(4); }
+  .layout > aside.panel { transition:none; }
+  #ackRing { border:2px solid var(--accent); }
+  #ackRing.go { animation:ackSq 600ms steps(3) forwards; }
+  @keyframes ackSq { 0% { transform:scale(1); opacity:1; } 100% { transform:scale(5); opacity:0; } }
+  /* motifs: corner brackets, hatch bar */
+  .brk-c { position:absolute; width:16px; height:16px; border:0 solid var(--text); pointer-events:none; z-index:2; }
+  .brk-c.tl { top:8px; left:8px; border-width:1.5px 0 0 1.5px; } .brk-c.tr { top:8px; right:8px; border-width:1.5px 1.5px 0 0; }
+  .brk-c.bl { bottom:8px; left:8px; border-width:0 0 1.5px 1.5px; } .brk-c.br { bottom:8px; right:8px; border-width:0 1.5px 1.5px 0; }
+  #stage.night .brk-c { border-color:#f2f1ec; }
+  .hatch { position:absolute; right:12px; top:42px; width:120px; height:8px; border:1px solid var(--text); background:repeating-linear-gradient(45deg, var(--text) 0 1px, transparent 1px 5px); pointer-events:none; }
+  #stage.night .hatch { border-color:#f2f1ec; background:repeating-linear-gradient(45deg, #f2f1ec 0 1px, transparent 1px 5px); }
+  .viewtog { top:10px; right:34px; } .stage-note { left:34px; top:12px; } .sample-note { left:34px; top:30px; }
+  @media (prefers-reduced-motion: reduce) { #detailPanel.on { animation:none; --ink:3px; } .lamp.pending { animation:none; } .layout { transition:none; } }
+  /* ===== round 4: single stage, floating windows, toolbar, motifs, shape-slide + motif-fill motion ===== */
+  .layout, .layout.focus { grid-template-columns:1fr !important; transition:none !important; }
+  .layout > aside.panel.right { display:none !important; }
+  .layout.focus #leftPanel, .layout.focus #notice, .layout.focus #idblock { display:none !important; }
+  #leftPanel { position:absolute; left:14px; top:58px; width:340px; max-height:calc(100% - 110px); z-index:8; display:none; flex-direction:column;
+               background:var(--bp); border:1px solid var(--line); overflow:hidden; opacity:1 !important; pointer-events:auto !important; }
+  #leftPanel.open { display:flex; animation:slideInL 460ms cubic-bezier(.75,0,.15,1) both; }
+  #leftPanel .pb { overflow-y:auto; }
+  #leftPanel details.fold > summary { display:none; }
+  #leftPanel details.fold { border-top:0; padding-top:0; }
+  /* the motif fill: an ink slab with paper hatching and an orange leading edge covers the window, then slides off */
+  #leftPanel::before, #detailPanel::before { content:""; position:absolute; inset:0; z-index:5; pointer-events:none;
+    background:repeating-linear-gradient(45deg, var(--bp) 0 1.5px, transparent 1.5px 7px), var(--text); transform:translateX(101%); }
+  #leftPanel::before { border-right:4px solid var(--accent); }
+  #detailPanel::before { border-left:4px solid var(--accent); transform:translateX(-101%); }
+  #leftPanel.open::before { animation:fillOffR 460ms cubic-bezier(.75,0,.15,1) both; }
+  #detailPanel.on::before { animation:fillOffL 460ms cubic-bezier(.75,0,.15,1) both; }
+  @keyframes slideInL { 0% { clip-path:inset(0 100% 0 0); transform:translateX(-12px); } 50% { clip-path:inset(0 0 0 0); transform:none; } 100% { clip-path:inset(0 0 0 0); } }
+  @keyframes slideInR { 0% { clip-path:inset(0 0 0 100%); transform:translateX(12px); } 50% { clip-path:inset(0 0 0 0); transform:none; } 100% { clip-path:inset(0 0 0 0); } }
+  @keyframes fillOffR { 0%, 48% { transform:translateX(0); } 100% { transform:translateX(101%); } }
+  @keyframes fillOffL { 0%, 48% { transform:translateX(0); } 100% { transform:translateX(-101%); } }
+  #detailPanel { top:14px; right:14px; bottom:14px; width:390px; border:1px solid var(--line); overflow-y:auto; overflow-x:hidden;
+                 -webkit-mask-image:none !important; mask-image:none !important; }
+  #detailPanel.on { animation:slideInR 460ms cubic-bezier(.75,0,.15,1) both; }
+  #detailPanel .sec2 { border-top:1px solid var(--line); padding-top:10px; }
+  #detailRun { border-top:2px solid var(--text); }
+
+  /* toolbar */
+  #toolbar { position:absolute; left:14px; top:12px; z-index:9; display:flex; align-items:stretch; border:1px solid var(--line); background:var(--bp); }
+  #toolbar > * { border:0; border-right:1px solid var(--line); }
+  #toolbar > *:last-child { border-right:0; }
+  #toolbar .tb-mark { display:flex; align-items:center; padding:0 10px; font:700 12px/1 "Archivo Narrow","Arial Narrow",Arial,sans-serif; letter-spacing:.06em; background:var(--text); color:var(--bp); }
+  #toolbar button { padding:9px 12px; }
+  #toolbar button.on { background:var(--accent); color:var(--text); }
+  #toolbar label { display:flex; align-items:center; gap:6px; padding:0 8px; font-size:10px; letter-spacing:.12em; color:var(--dim); }
+  #toolbar input { width:110px; border:0; padding:6px 4px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; }
+  #stage.night #toolbar { background:#0e0e0e; border-color:#f2f1ec; }
+  #stage.night #toolbar > * { border-right-color:#f2f1ec; color:#f2f1ec; }
+  #stage.night #toolbar .tb-mark { background:#f2f1ec; color:#0e0e0e; }
+  #stage.night #toolbar input { color:#f2f1ec; }
+  #stage.night #toolbar button.primary { background:#f2f1ec; color:#0e0e0e; }
+  .stage-note { top:58px !important; } .sample-note { top:74px !important; }
+  #notice { position:absolute; left:14px; bottom:46px; max-width:380px; z-index:7; background:var(--bp); margin:0; }
+
+  /* rulers along the stage edges */
+  #ruleTop, #ruleLeft { position:absolute; pointer-events:none; z-index:1; color:var(--text); }
+  #ruleTop { left:0; right:0; top:0; height:9px; background:
+      linear-gradient(90deg, currentColor 1px, transparent 1px) 0 0 / 50px 9px repeat-x,
+      linear-gradient(90deg, currentColor 1px, transparent 1px) 0 0 / 10px 4px repeat-x; }
+  #ruleLeft { top:0; bottom:0; left:0; width:9px; background:
+      linear-gradient(180deg, currentColor 1px, transparent 1px) 0 0 / 9px 50px repeat-y,
+      linear-gradient(180deg, currentColor 1px, transparent 1px) 0 0 / 4px 10px repeat-y; }
+  #stage.night #ruleTop, #stage.night #ruleLeft, #stage.night #xhair, #stage.night #strip, #stage.night #legend, #stage.night #idblock { color:#f2f1ec; }
+  /* crosshair */
+  #xhair { position:absolute; inset:0; pointer-events:none; display:none; color:var(--text); z-index:1; }
+  #xhair .h { position:absolute; left:0; right:0; height:0; border-top:1px dashed currentColor; opacity:.35; }
+  #xhair .v { position:absolute; top:0; bottom:0; width:0; border-left:1px dashed currentColor; opacity:.35; }
+  /* status strip */
+  #strip { position:absolute; left:14px; right:14px; bottom:12px; display:flex; z-index:3; font-size:10px; letter-spacing:.12em; text-transform:uppercase;
+           border:1px solid currentColor; color:var(--text); pointer-events:none; }
+  #strip span { padding:5px 10px; border-right:1px solid currentColor; white-space:pre; }
+  #strip .fill { flex:1; border-right:0; background:repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 6px); opacity:.35; }
+  #strip #sState.hot { background:var(--accent); color:#0e0e0e; animation:hardblink 1s steps(1) infinite; }
+  .stage-hint { bottom:44px !important; }
+  /* legend and id block */
+  #legend { position:absolute; right:14px; bottom:46px; z-index:3; display:grid; grid-template-columns:auto auto; gap:4px 12px; padding:8px 10px;
+            border:1px solid currentColor; font-size:9px; letter-spacing:.12em; text-transform:uppercase; color:var(--text); pointer-events:none; }
+  #legend b { grid-column:1 / -1; font-weight:700; border-bottom:1px solid currentColor; padding-bottom:4px; margin-bottom:2px; }
+  #legend span { display:flex; align-items:center; gap:6px; }
+  .lg { display:inline-block; width:10px; height:10px; border:1.25px solid currentColor; }
+  .lg.ring { border-radius:50% !important; } .lg.pad { background:currentColor; }
+  .lg.cross { border:0; background:linear-gradient(45deg, transparent 44%, var(--accent) 44% 56%, transparent 56%), linear-gradient(-45deg, transparent 44%, var(--accent) 44% 56%, transparent 56%); }
+  .lg.hatch { background:repeating-linear-gradient(45deg, currentColor 0 1px, transparent 1px 3px); }
+  #idblock { position:absolute; right:14px; top:96px; z-index:3; text-align:right; font-size:9px; letter-spacing:.14em; line-height:1.6; color:var(--text); pointer-events:none; }
+  #idblock .barcode { display:block; height:16px; margin-top:4px; background:repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 3px, currentColor 3px 5px, transparent 5px 6px, currentColor 6px 7px, transparent 7px 10px); }
+  /* plate wipe for the scheme <-> PCB morph: a hatched ink band sweeps across */
+  #wipe { position:absolute; inset:0; z-index:4; pointer-events:none; opacity:0;
+          background:repeating-linear-gradient(45deg, #f2f1ec 0 1.5px, transparent 1.5px 8px), #0e0e0e; border-left:4px solid var(--accent); }
+  #wipe.go { animation:wipeBand 700ms cubic-bezier(.75,0,.15,1) both; }
+  @keyframes wipeBand { 0% { opacity:1; clip-path:polygon(0 0, 0 0, 0 100%, 0 100%); }
+                        45% { opacity:1; clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+                        55% { opacity:1; clip-path:polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+                        100% { opacity:1; clip-path:polygon(100% 0, 100% 0, 100% 100%, 100% 100%); } }
+  @media (prefers-reduced-motion: reduce) { #leftPanel.open, #detailPanel.on, #leftPanel.open::before, #detailPanel.on::before, #wipe.go { animation:none; } #leftPanel::before, #detailPanel::before { display:none; } }
+  /* ===== round 5: inverse windows, hover lock, pin labels with leaders, net legend ===== */
+  .layout:not(.night) #toolbar, .layout:not(.night) #notice {
+    --bp:#0e0e0e; --panel:#0e0e0e; --line:#f2f1ec; --text:#f2f1ec; --dim:#a3a19b; }
+  #leftPanel, #detailPanel, #notice { background:var(--bp); color:var(--text); }
+  #stage.night #toolbar { background:var(--bp); border-color:var(--line); }
+  #stage.night #toolbar > * { color:var(--text); border-right-color:var(--line); }
+  #stage.night #toolbar .tb-mark { background:var(--text); color:var(--bp); }
+  #stage.night #toolbar input { color:var(--text); }
+  #stage.night #toolbar button.primary { background:var(--text); color:var(--bp); }
+  #toolbar { background:var(--bp); border-color:var(--line); } #toolbar > * { color:var(--text); border-right-color:var(--line); }
+  #toolbar .tb-mark { background:var(--text); color:var(--bp); } #toolbar button.primary { background:var(--text); color:var(--bp); }
+  #toolbar button.on, #toolbar button:hover { background:var(--accent) !important; color:#0e0e0e !important; }
+  #detailPanel { bottom:52px; }
+  #detailPanel .pb { flex:none; overflow:visible; }
+  /* leaders and labels */
+  #leaders { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:2; overflow:visible; }
+  #leaders line { stroke:var(--accent); stroke-width:1; }
+  #leaders rect { fill:var(--accent); }
+  .label3d { font-weight:600; padding:4px 7px; white-space:nowrap; }
+  .label3d.tag { background:var(--accent) !important; color:#0e0e0e !important; border-color:#0e0e0e !important; border-left-width:1px !important; letter-spacing:.1em; }
+  .label3d.hot { background:#0e0e0e !important; color:var(--accent) !important; border-color:var(--accent) !important; }
+  #hoverRing { position:absolute; display:none; pointer-events:none; z-index:3;
+    background:
+      linear-gradient(var(--accent), var(--accent)) top left / 14px 2px no-repeat, linear-gradient(var(--accent), var(--accent)) top left / 2px 14px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) top right / 14px 2px no-repeat, linear-gradient(var(--accent), var(--accent)) top right / 2px 14px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom left / 14px 2px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom left / 2px 14px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) bottom right / 14px 2px no-repeat, linear-gradient(var(--accent), var(--accent)) bottom right / 2px 14px no-repeat; }
+  .tip { font-weight:600; padding:5px 8px; border-left:4px solid var(--accent); }
+  /* net legend lines */
+  .lg.net { width:22px; height:0; border:0; border-top:3px solid currentColor; }
+  .lg.net.gnd { border-top-style:dashed; } .lg.net.sda { border-top-color:#2f6f86; } .lg.net.scl { border-top:3px dotted #9a4a5e; }
+  .lg.net.rail { border-top-width:5px; }
+  #stage.night .lg.net.sda { border-top-color:#8ab4c4; }
+  /* ===== round 6: landing, no crosshair ===== */
+  #xhair { display:none !important; }
+  #landing { position:fixed; inset:0; z-index:50; display:grid; grid-template-columns:1.05fr 1fr; grid-template-rows:auto 1fr auto;
+             background:#e9e6df; color:#0e0e0e; font-family:"JetBrains Mono","IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace; overflow:hidden; }
+  .ld-top, .ld-bot { grid-column:1 / -1; display:flex; justify-content:space-between; align-items:center; padding:10px 20px; font-size:10px; letter-spacing:.16em; }
+  .ld-top { border-bottom:1px solid #0e0e0e; } .ld-bot { border-top:1px solid #0e0e0e; gap:20px; }
+  .ld-main { padding:40px 44px; display:flex; flex-direction:column; justify-content:center; border-right:1px solid #0e0e0e; }
+  .ld-kicker { display:flex; align-items:center; gap:10px; font-size:11px; letter-spacing:.16em; }
+  .ld-dot { width:10px; height:10px; background:#e8430c; animation:hardblink 1s steps(1) infinite; }
+  .ld-title { font:700 clamp(72px, 10.5vw, 176px)/.84 "Archivo Narrow","Arial Narrow",Arial,sans-serif; letter-spacing:-.02em; margin:16px 0 22px; }
+  .ld-title span { color:#e8430c; }
+  .ld-sub { max-width:520px; margin:0 0 28px; font-size:13px; line-height:1.55; }
+  .ld-form { display:flex; border:2px solid #0e0e0e; max-width:600px; background:#e9e6df; }
+  .ld-form label { display:flex; align-items:center; padding:0 16px; font-size:11px; letter-spacing:.16em; border-right:2px solid #0e0e0e; }
+  .ld-form input { flex:1; min-width:0; border:0 !important; outline:none !important; background:transparent; color:#0e0e0e; padding:16px; font:700 30px/1 "JetBrains Mono",ui-monospace,monospace; letter-spacing:.04em; text-transform:uppercase; }
+  .ld-form button { border:0; border-left:2px solid #0e0e0e; background:#0e0e0e; color:#e9e6df; padding:0 30px; font:700 15px "JetBrains Mono",ui-monospace,monospace; letter-spacing:.16em; cursor:pointer; }
+  .ld-form button:hover { background:#e8430c; color:#0e0e0e; }
+  .ld-hint { margin-top:14px; font-size:10px; letter-spacing:.14em; color:#5c5a56; }
+  .ld-fig { position:relative; display:flex; align-items:center; justify-content:center;
+            background-image:linear-gradient(rgba(14,14,14,.08) 1px, transparent 1px), linear-gradient(90deg, rgba(14,14,14,.08) 1px, transparent 1px); background-size:32px 32px; }
+  .ld-fig canvas { width:88%; height:auto; }
+  .ld-cap { position:absolute; left:16px; top:12px; font-size:10px; letter-spacing:.14em; } .ld-cap.r { left:auto; right:16px; }
+  .ld-hatch { width:180px; height:10px; border:1px solid #0e0e0e; background:repeating-linear-gradient(45deg, #0e0e0e 0 1px, transparent 1px 6px); }
+  .ld-code { width:140px; height:14px; background:repeating-linear-gradient(90deg, #0e0e0e 0 1px, transparent 1px 3px, #0e0e0e 3px 5px, transparent 5px 6px, #0e0e0e 6px 7px, transparent 7px 10px); }
+  /* exit: an ink slab with hatching and an orange edge rises over the page, then the page folds up and away */
+  #landing::after { content:""; position:absolute; inset:0; z-index:3; pointer-events:none; transform:translateY(101%);
+    background:repeating-linear-gradient(45deg, #e9e6df 0 1.5px, transparent 1.5px 8px), #0e0e0e; border-top:6px solid #e8430c; }
+  #landing.exit { animation:ldOut 680ms cubic-bezier(.75,0,.15,1) forwards; }
+  #landing.exit::after { animation:ldSlab 680ms cubic-bezier(.75,0,.15,1) forwards; }
+  @keyframes ldSlab { 0% { transform:translateY(101%); } 46% { transform:translateY(0); } 100% { transform:translateY(0); } }
+  @keyframes ldOut { 0%, 46% { clip-path:inset(0 0 0 0); } 100% { clip-path:inset(0 0 100% 0); } }
+  @media (max-width: 900px) { #landing { grid-template-columns:1fr; } .ld-fig { display:none; } .ld-main { border-right:0; } }
+  @media (prefers-reduced-motion: reduce) { #landing.exit, #landing.exit::after { animation:none; } .ld-dot { animation:none; } }
+  /* ===== round 8: tabs, small charts, net colours (validated: amber 3V3, green GND, blue SDA, magenta SCL) ===== */
+  .tabs { display:grid; grid-template-columns:repeat(3, 1fr); border:1px solid var(--line); margin:-2px 0 14px; }
+  .tabs button { border:0; border-right:1px solid var(--line); padding:9px 6px; font-size:10px; }
+  .tabs button:last-child { border-right:0; }
+  .tabs button.on { background:var(--accent); color:#0e0e0e; }
+  #detailBody.tabin > section:not([hidden]) { animation:tabIn 260ms cubic-bezier(.75,0,.15,1) both; }
+  @keyframes tabIn { from { clip-path:inset(0 0 100% 0); transform:translateY(-6px); } to { clip-path:inset(0 0 0 0); transform:none; } }
+  #detailPanel > .ph { display:none; }
+  .dh { display:flex; flex-direction:column; gap:4px; margin-bottom:12px; }
+  .dh b { font:700 34px/0.9 "Archivo Narrow","Arial Narrow",Arial,sans-serif; letter-spacing:.01em; }
+  .dh span { font-size:11px; color:var(--dim); }
+  .tiles { display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; margin-bottom:12px; }
+  .tile { border:1px solid var(--line); border-top:4px solid var(--c); padding:8px; display:flex; flex-direction:column; gap:4px; }
+  .tile span { font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); }
+  .tile b { font:700 20px/1 "JetBrains Mono",ui-monospace,monospace; } .tile small { font-size:11px; font-weight:500; }
+  .viz { border-top:1px solid var(--line); padding:10px 0 12px; }
+  .viz-h { font-size:9px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim); margin-bottom:10px; }
+  .dimtx { color:var(--dim); font-size:11px; }
+  /* supply strip: one band (ink), the rail as a coloured marker with its own label */
+  .strip { position:relative; height:16px; border:1px solid var(--line); background:repeating-linear-gradient(90deg, transparent 0 calc(100%/6 - 1px), var(--line) calc(100%/6 - 1px) calc(100%/6)); }
+  .strip .band { position:absolute; top:3px; bottom:3px; background:var(--text); }
+  .strip .mark { position:absolute; top:-6px; bottom:-6px; width:3px; margin-left:-1.5px; background:var(--c); }
+  .strip .mark span { position:absolute; top:-15px; left:6px; white-space:nowrap; font-size:9px; letter-spacing:.1em; color:var(--text); }
+  .ticks, .ends { position:relative; height:14px; font-size:9px; color:var(--dim); }
+  .ticks span, .ends span { position:absolute; transform:translateX(-50%); top:2px; }
+  .ends span { color:var(--text); font-weight:600; }
+  .hbar { display:grid; grid-template-columns:84px 1fr 44px; align-items:center; gap:8px; margin:5px 0; font-size:11px; }
+  .hbar .track { height:10px; border:1px solid var(--line); position:relative; }
+  .hbar .fill { position:absolute; left:0; top:0; bottom:0; background:var(--text); }
+  .hbar .hv { text-align:right; font-weight:600; }
+  .cells { display:grid; grid-template-columns:repeat(11, 1fr); gap:2px; margin-bottom:8px; }
+  .cells span { height:14px; border:1px solid var(--line); }
+  .cells span.on { background:var(--text); }
+  table.pins td, table.pins th { padding:6px 4px; }
+  table.pins tr.bad td { color:var(--accent); }
+  .nsw { display:inline-block; width:22px; height:0; margin-right:6px; vertical-align:middle; border-top:3px solid var(--c); }
+  .nsw.thick { border-top-width:5px; } .nsw.dashed { border-top-style:dashed; } .nsw.dotted { border-top-style:dotted; }
+  .nsw.nc { border-top:1px dashed var(--dim); }
+  .amap { display:grid; grid-template-columns:repeat(4, 1fr); gap:4px; }
+  .amap span { border:1px solid var(--line); padding:7px 6px; display:flex; flex-direction:column; gap:3px; }
+  .amap b { font-size:13px; } .amap i { font-style:normal; font-size:9px; letter-spacing:.12em; color:var(--dim); }
+  .amap span.cur { background:var(--accent); color:#0e0e0e; border-color:var(--accent); } .amap span.cur i { color:#0e0e0e; }
+  .amap span.fw { outline:2px dashed var(--text); outline-offset:-5px; }
+  .amap-key { display:flex; gap:14px; margin-top:8px; font-size:9px; letter-spacing:.1em; color:var(--dim); text-transform:uppercase; }
+  .amap-key .k { display:inline-block; width:10px; height:10px; margin-right:5px; vertical-align:middle; }
+  .amap-key .k.cur { background:var(--accent); } .amap-key .k.fw { outline:2px dashed var(--text); outline-offset:-2px; }
+  .lg.net.rail { border-top-color:#c98a2b !important; } .lg.net.gnd { border-top-color:#5fae5a !important; }
+  .lg.net.sda { border-top-color:#3a78b5 !important; } .lg.net.scl { border-top-color:#b84f8e !important; }
+  #stage.night .lg.net.sda { border-top-color:#3a78b5 !important; }
+  @media (prefers-reduced-motion: reduce) { #detailBody.tabin > section:not([hidden]) { animation:none; } }
+  /* ===== round 9: hover card and ring pop ===== */
+  .tip { z-index:30 !important; background:var(--accent) !important; color:#0e0e0e !important; border:1px solid #0e0e0e !important; border-left-width:1px !important;
+         padding:7px 9px !important; display:none; flex-direction:column; gap:4px; text-transform:none !important; font-size:11px !important; letter-spacing:.04em !important; min-width:150px; }
+  .tip[style*="block"] { display:flex !important; }
+  .tip b { font-size:13px; letter-spacing:.06em; } .tip span { font-size:10px; opacity:.85; }
+  .tip i { display:flex; flex-wrap:wrap; gap:4px; font-style:normal; }
+  .tip em { font-style:normal; font-size:9px; font-weight:700; padding:2px 5px; background:#0e0e0e; color:#f2f1ec; border-left:4px solid var(--c); }
+  .tip small { font-size:9px; letter-spacing:.14em; text-transform:uppercase; border-top:1px solid #0e0e0e; padding-top:4px; }
+  #hoverRing.pop { animation:ringPop 150ms steps(3) both; }
+  @keyframes ringPop { from { transform:scale(1.3); } to { transform:scale(1); } }
+  @media (prefers-reduced-motion: reduce) { #hoverRing.pop { animation:none; } }
+  /* ===== landing v2: a black plate; the part field is the chip; traces grow out of its pins ===== */
+  #landing { background:#0e0e0e; color:#f2f1ec; }
+  #ldGrow { position:absolute; inset:0; width:100%; height:100%; z-index:1; }
+  .ld2-c { position:absolute; z-index:2; font:10px/1.7 "JetBrains Mono",ui-monospace,monospace; letter-spacing:.16em; text-transform:uppercase; color:#f2f1ec; }
+  .ld2-c span { color:#a3a19b; }
+  .ld2-c.tl { top:18px; left:22px; } .ld2-c.tr { top:18px; right:22px; text-align:right; }
+  .ld2-c.bl { bottom:18px; left:22px; } .ld2-c.br { bottom:18px; right:22px; text-align:right; }
+  .ld2-center { position:absolute; left:50%; top:50%; transform:translate(-50%, -50%); z-index:2; display:flex; flex-direction:column; align-items:center; gap:26px; }
+  .ld2-title { margin:0; font:700 clamp(48px, 6.4vw, 96px)/.9 "Archivo Narrow","Arial Narrow",Arial,sans-serif; letter-spacing:-.01em; color:#f2f1ec; background:#0e0e0e; padding:0 12px; }
+  .ld2-title span { color:#e8430c; }
+  .ld2-chip { position:relative; width:min(540px, 82vw); padding:20px 22px 16px; background:#0e0e0e; border:1.5px solid #f2f1ec;
+              display:grid; grid-template-columns:1fr auto; gap:8px 0; }
+  .ld2-chip .pins { position:absolute; pointer-events:none; }
+  .ld2-chip .pins.t, .ld2-chip .pins.b { left:10px; right:10px; height:8px; background:repeating-linear-gradient(90deg, #f2f1ec 0 6px, transparent 6px 26px); }
+  .ld2-chip .pins.t { top:-10px; } .ld2-chip .pins.b { bottom:-10px; }
+  .ld2-chip .pins.l, .ld2-chip .pins.r { top:10px; bottom:10px; width:8px; background:repeating-linear-gradient(180deg, #f2f1ec 0 6px, transparent 6px 26px); }
+  .ld2-chip .pins.l { left:-10px; } .ld2-chip .pins.r { right:-10px; }
+  .ld2-k { grid-column:1 / -1; font-size:10px; letter-spacing:.16em; color:#a3a19b; }
+  .ld2-chip input { width:100%; min-width:0; background:transparent; color:#f2f1ec; border:0 !important; border-bottom:1.5px solid #f2f1ec !important; outline:none !important;
+                    padding:6px 0; font:700 36px/1 "JetBrains Mono",ui-monospace,monospace; letter-spacing:.04em; text-transform:uppercase; caret-color:#e8430c; }
+  .ld2-run { margin-left:16px; border:0; background:#f2f1ec; color:#0e0e0e; padding:0 24px; font:700 14px "JetBrains Mono",ui-monospace,monospace; letter-spacing:.16em; cursor:pointer; }
+  .ld2-run:hover, .ld2-run:focus-visible { background:#e8430c; color:#0e0e0e; outline:none; }
+  .ld2-k2 { grid-column:1 / -1; margin-top:4px; font-size:9px; letter-spacing:.16em; color:#6b6964; }
+  .ld2-sub { margin:0; max-width:470px; text-align:center; font-size:12px; line-height:1.6; color:#a3a19b; background:#0e0e0e; padding:2px 8px; }
+  #landing::after { background:repeating-linear-gradient(45deg, #0e0e0e 0 1.5px, transparent 1.5px 8px), #e9e6df !important; border-top:6px solid #e8430c; }
+  /* ===== datasheet found: the main service, shown as the hero of the part ===== */
+  .src { display:flex; flex-direction:column; gap:5px; margin:0 0 12px; padding:10px 12px; text-decoration:none !important; color:var(--text);
+         border:1px solid var(--line); border-left:6px solid var(--accent); background:repeating-linear-gradient(45deg, transparent 0 6px, rgba(232,67,12,.08) 6px 7px); }
+  .src:hover { background:var(--accent); color:#0e0e0e; } .src:hover .src-m, .src:hover .src-f, .src:hover .src-k { color:#0e0e0e; }
+  .src-k { font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; color:var(--accent); }
+  .src b { font:700 13px/1.3 "JetBrains Mono",ui-monospace,monospace; word-break:break-all; text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:3px; }
+  .src-m, .src-f { font-size:10px; color:var(--dim); letter-spacing:.04em; }
+  #srcCard { position:absolute; left:50%; top:58px; transform:translateX(-50%); z-index:6; display:none; pointer-events:none;
+             background:#0e0e0e; color:#f2f1ec; border:1px solid #f2f1ec; border-left:6px solid var(--accent); padding:8px 12px; min-width:380px;
+             font:10px/1.6 "JetBrains Mono",ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; }
+  #srcCard.on { display:block; animation:srcIn 380ms cubic-bezier(.75,0,.15,1) both; }
+  #srcCard span { color:var(--accent); font-weight:700; } #srcCard b { display:block; font-size:12px; letter-spacing:.04em; }
+  #srcCard i { display:block; font-style:normal; color:#a3a19b; }
+  #srcCard .bar { display:block; height:4px; margin-top:6px; background:repeating-linear-gradient(90deg, #f2f1ec 0 6px, transparent 6px 9px); animation:readBar 1.2s steps(8) infinite; }
+  @keyframes srcIn { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+  @keyframes readBar { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } }
+  @media (prefers-reduced-motion: reduce) { #srcCard.on, #srcCard .bar { animation:none; } }
+  /* ===== round 14: calmer detail window, success that reads as success, light striped panel on the scheme, wide mode ===== */
+  .tile { border-top-color:var(--text) !important; }
+  .strip .mark { background:var(--accent) !important; }
+  .lamp { width:16px; height:16px; margin-top:1px; display:grid; place-items:center; font:700 11px/1 "JetBrains Mono",ui-monospace,monospace; border-radius:0 !important; }
+  .lamp.pass { background:#2f8f4e !important; border-color:#2f8f4e !important; box-shadow:none !important; }
+  .lamp.pass::after { content:"✓"; color:#fff; }
+  .lamp.fail::after { content:"✕"; color:#0e0e0e; }
+  .gate:has(.lamp.pass) b::after { content:"PASS"; margin-left:8px; padding:1px 5px; font-size:9px; letter-spacing:.14em; background:#2f8f4e; color:#fff; vertical-align:1px; }
+  .gate:has(.lamp.fail) b::after { content:"FAIL"; margin-left:8px; padding:1px 5px; font-size:9px; letter-spacing:.14em; background:var(--accent); color:#0e0e0e; vertical-align:1px; }
+  .cells span.on { background:#2f8f4e; border-color:#2f8f4e; display:grid; place-items:center; } .cells span.on::after { content:"✓"; color:#fff; font-size:9px; }
+  /* scheme (light) mode: the windows stay light, white with fine stripes, black text */
+  .layout:not(.night) #detailPanel, .layout:not(.night) #leftPanel {
+    --bp:#ffffff; --panel:#ffffff; --line:#0e0e0e; --text:#0e0e0e; --dim:#5c5a56;
+    background:repeating-linear-gradient(135deg, #ffffff 0 7px, #eeece6 7px 8px) !important; color:#0e0e0e; }
+  .layout:not(.night) #detailPanel .tile, .layout:not(.night) #detailPanel .amap span, .layout:not(.night) #detailPanel .tabs { background:#fff; }
+  /* expand: the window slides out into a wide panel in the middle of the stage */
+  .tabs { grid-template-columns:34px repeat(3, 1fr) !important; }
+  .tabs .xp { font-size:13px; padding:0; }
+  .tabs .xp:hover { background:var(--text); color:var(--bp); }
+  #detailPanel { transition:right 440ms cubic-bezier(.75,0,.15,1), width 440ms cubic-bezier(.75,0,.15,1); }
+  #detailPanel.wide { width:min(940px, 76vw); right:calc(50% - min(470px, 38vw)); z-index:12; outline:6px solid var(--bp); }
+  #detailPanel.wide #detailBody > section:not([hidden]) { display:grid; grid-template-columns:1fr 1fr; gap:0 26px; align-items:start; }
+  #detailPanel.wide .dh, #detailPanel.wide .src, #detailPanel.wide .tiles { grid-column:1 / -1; }
+  #detailPanel.wide .tiles { grid-template-columns:repeat(3, 1fr); }
+  @media (prefers-reduced-motion: reduce) { #detailPanel { transition:none; } }
+  /* ===== round 15: back to hard mono. Power is ink (bone on the dark plate), the I2C bus is one steel tone; line style tells
+     nets apart (3V3 thick, GND dashed, SDA solid, SCL dotted). Pass is ink hatching, fail is the orange accent. ===== */
+  .lg.net.rail, .lg.net.gnd { border-top-color:currentColor !important; }
+  .lg.net.sda, .lg.net.scl { border-top-color:#2f6f86 !important; }
+  #stage.night .lg.net.sda, #stage.night .lg.net.scl { border-top-color:#6f9fb3 !important; }
+  .lamp.pass { background:repeating-linear-gradient(45deg, var(--text) 0 1.5px, transparent 1.5px 4px) !important; border:1.5px solid var(--text) !important; }
+  .lamp.pass::after { content:"✓"; color:var(--text); background:var(--bp); padding:0 1px; line-height:1; font-size:10px; }
+  .gate:has(.lamp.pass) b::after { content:"✓ PASS"; color:var(--text); border:1px solid var(--text); padding:1px 5px 1px 13px;
+    background:linear-gradient(90deg, transparent 0 8px, var(--bp) 8px), repeating-linear-gradient(45deg, var(--text) 0 1px, transparent 1px 3px); }
+  .cells span.on { background:repeating-linear-gradient(45deg, var(--text) 0 1.5px, transparent 1.5px 4px); border-color:var(--text); }
+  .cells span.on::after { content:none; }
+  /* ===== round 16: nothing overlaps. The side window pushes the right-hand instruments left; the datasheet banner sits
+     under the figure caption, centred in the free area ===== */
+  .viewtog, #stage .hatch, #idblock, #legend { transition:right 440ms cubic-bezier(.75,0,.15,1); }
+  #stage:has(#detailPanel.on:not(.wide)) .viewtog { right:420px; }
+  #stage:has(#detailPanel.on:not(.wide)) .hatch { right:420px; }
+  #stage:has(#detailPanel.on:not(.wide)) #idblock, #stage:has(#detailPanel.on:not(.wide)) #legend { right:420px; }
+  #stage:has(#detailPanel.on.wide) #legend, #stage:has(#detailPanel.on.wide) #idblock { visibility:hidden; }
+  #srcCard { top:96px !important; transition:left 440ms cubic-bezier(.75,0,.15,1); max-width:calc(100% - 460px); }
+  #stage:has(#detailPanel.on:not(.wide)) #srcCard { left:calc(50% - 202px); max-width:calc(100% - 880px); }
+  #stage:has(#detailPanel.on) .stage-hint { right:404px; }
+  @media (prefers-reduced-motion: reduce) { .viewtog, #stage .hatch, #idblock, #legend, #srcCard { transition:none; } }
+  /* the figure caption never runs under a window: clipped beside the side window, hidden behind the wide one */
+  #stage:has(#detailPanel.on) .stage-note, #stage:has(#detailPanel.on) .sample-note { max-width:calc(100% - 470px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  #stage:has(#detailPanel.on.wide) .stage-note, #stage:has(#detailPanel.on.wide) .sample-note, #stage:has(#detailPanel.on.wide) #toolbar { visibility:hidden; }
+  /* landing lockup: chip mark (pin one in orange, a clock trace inside) and a stacked wordmark, ENGINE in outline */
+  .ce-lock { display:flex; align-items:center; gap:clamp(14px, 1.6vw, 24px); padding:6px 14px !important; }
+  .ce-mark { width:clamp(64px, 7vw, 104px); height:auto; flex:none; }
+  .ld2-title.ce-lock span.ce-word { color:#f2f1ec; }
+  .ce-word { display:flex; flex-direction:column; font:700 clamp(40px, 5vw, 74px)/.86 "Archivo Narrow","Arial Narrow",Arial,sans-serif; letter-spacing:.01em; }
+  .ce-word b { font-weight:700; } .ce-word .o { color:transparent; -webkit-text-stroke:1.5px #f2f1ec; }
+  .ce-tag { margin:-10px 0 6px; font:11px "JetBrains Mono",ui-monospace,monospace; letter-spacing:.22em; text-transform:uppercase; color:#a3a19b; background:#0e0e0e; padding:2px 8px; }
+  /* ===== credits window: balance, runs covered, one ledger line per run, CREEM packs. Ink only; hatched = available ===== */
+  #toolbar #tbCredits b { margin-left:8px; padding:1px 6px; border:1px solid currentColor; font-weight:700; }
+  .cr-src { font-size:9px; letter-spacing:.16em; text-transform:uppercase; padding:4px 8px; border:1px solid var(--text); display:inline-block; margin-bottom:12px; }
+  .cr-src.demo { border-style:dashed; color:var(--dim); border-color:var(--dim); }
+  .cr-bal { display:flex; flex-direction:column; gap:2px; margin-bottom:6px; }
+  .cr-bal span { font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); }
+  .cr-bal b { font:700 44px/1 "Archivo Narrow","Arial Narrow",Arial,sans-serif; } .cr-bal small { font:500 12px "JetBrains Mono",ui-monospace,monospace; margin-left:6px; }
+  .cr-bal em { font-style:normal; font-size:11px; color:var(--accent); }
+  .cr-runs { display:flex; gap:4px; margin-bottom:8px; }
+  .cr-runs span { flex:1; max-width:70px; height:22px; border:1px solid var(--text); display:grid; place-items:center; font-size:8px; letter-spacing:.14em; }
+  .cr-runs span.on::after { content:"RUN"; background:var(--bp); padding:0 3px; }
+  .cr-runs span.on { background:repeating-linear-gradient(45deg, var(--text) 0 1.5px, transparent 1.5px 4px); }
+  .cr-runs span:not(.on) { border-style:dashed; border-color:var(--dim); }
+  .cr-tiles { grid-template-columns:1fr 1fr !important; margin-top:6px; } .cr-tiles .tile { --c:var(--text); }
+  #creditsSec .dimtx { color:var(--dim); }
+  .cr-led { width:100%; border-collapse:collapse; font-size:11px; }
+  .cr-led td { padding:7px 4px; border-bottom:1px solid var(--line); vertical-align:top; }
+  .cr-led td.t { width:42px; color:var(--dim); } .cr-led td.n { text-align:right; font-weight:700; white-space:nowrap; }
+  .cr-led b { display:block; font-weight:600; } .cr-led i { font-style:normal; font-size:10px; color:var(--dim); }
+  .cr-led tr.kept td.n::before { content:"KEPT "; font-size:8px; letter-spacing:.14em; padding:1px 4px; margin-right:6px; vertical-align:1px;
+    border:1px solid var(--text); background:linear-gradient(90deg, transparent 0 6px, var(--bp) 6px), repeating-linear-gradient(45deg, var(--text) 0 1px, transparent 1px 3px); padding-left:9px; }
+  .cr-led tr.back td.n::before { content:"RETURNED "; font-size:8px; letter-spacing:.14em; padding:1px 4px; margin-right:6px; vertical-align:1px; border:1px dashed var(--dim); color:var(--dim); font-weight:500; }
+  .cr-led tr.back i { color:var(--text); }
+  .packs { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px; }
+  .packs button { display:flex; flex-direction:column; align-items:flex-start; gap:3px; padding:10px; border:1px solid var(--text); background:var(--bp); color:var(--text); text-align:left; cursor:pointer; }
+  .packs button b { font:700 22px/1 "Archivo Narrow","Arial Narrow",Arial,sans-serif; } .packs button small { font:500 11px "JetBrains Mono",ui-monospace,monospace; }
+  .packs button span { font-weight:700; } .packs button i { font-style:normal; font-size:10px; color:var(--dim); }
+  .packs button:hover, .packs button:focus-visible { background:var(--accent); border-color:var(--accent); color:#0e0e0e; outline:none; } .packs button:hover i { color:#0e0e0e; }
+  /* Sheeter wordmark: one line, SHEET solid and ER in outline */
+  .ce-word.sh-word { flex-direction:row; font-size:clamp(56px, 7vw, 104px); }
+  /* Order key window: file fields in the house style; the balance lives in the toolbar chip only */
+  #orderBox input[type=file] { font:11px "JetBrains Mono",ui-monospace,monospace; color:var(--dim); padding:6px; }
+  #orderBox input[type=file]::file-selector-button { font:600 10px "JetBrains Mono",ui-monospace,monospace; letter-spacing:.14em; text-transform:uppercase; border:1px solid var(--text); background:var(--bp); color:var(--text); padding:6px 10px; margin-right:10px; cursor:pointer; }
+  #orderBox input[type=file]::file-selector-button:hover { background:var(--accent); border-color:var(--accent); color:#0e0e0e; }
+  #orderBox .lbl { margin-top:10px; display:block; }
+  #leftPanel .ph #balance { display:none; }
+  .cr-links { display:flex; gap:16px; margin-top:10px; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }
+  .cr-links a { color:var(--text); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:3px; }
+</style>
+</head>
+<body>
+<section id="landing" aria-label="Circuit Engine">
+  <canvas id="ldGrow"></canvas>
+  <div class="ld2-c tl">CIRCUIT ENGINE / CE·01<br><span>I2C SENSOR KITS · ESP32</span></div>
+  <div class="ld2-c tr">REV 03 · 2026<br><span>SIMULATED BUS · NOT SILICON</span></div>
+  <div class="ld2-c bl">FIG. 00 · ONE PART IN<br><span>A DRIVER AND A CIRCUIT OUT · PROVEN OR RETURNED</span></div>
+  <div class="ld2-c br">100 CR / RUN<br><span>REVERSED IF NOT PROVEN</span></div>
+  <div class="ld2-center">
+    <div class="ld2-title ce-lock" role="img" aria-label="Circuit Engine">
+      <svg class="ce-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect x="14" y="14" width="36" height="36" fill="none" stroke="#f2f1ec" stroke-width="3"/>
+        <g stroke="#f2f1ec" stroke-width="3">
+          <path d="M24 4v10M32 4v10M40 4v10M24 50v10M32 50v10M40 50v10M4 24h10M4 32h10M4 40h10M50 24h10M50 32h10M50 40h10"/>
+        </g>
+        <rect x="19" y="19" width="6" height="6" fill="#e8430c"/>
+        <path d="M20 38h6v-8h6v8h6v-8h6" fill="none" stroke="#f2f1ec" stroke-width="2.5" stroke-linejoin="miter"/>
+      </svg>
+      <span class="ce-word"><b>CIRCUIT</b><b class="o">ENGINE</b></span>
+    </div>
+    <p class="ce-tag">First contact, or your credit back.</p>
+    <form id="ldForm" class="ld2-chip" autocomplete="off">
+      <i class="pins t"></i><i class="pins b"></i><i class="pins l"></i><i class="pins r"></i>
+      <span class="ld2-k">U1 · PART NUMBER</span>
+      <input id="ldPart" value="TMP117" spellcheck="false" aria-label="Part number">
+      <button type="submit" class="ld2-run">RUN ▸</button>
+      <span class="ld2-k2">TRY TMP117 · TMP1075</span>
+    </form>
+    <p class="ld2-sub">Type a sensor. We find its datasheet, read the technical details from it, build a driver and an example circuit, and run the driver against it.</p>
+  </div>
+</section>
+<header>
+  <h1>CIRCUIT ENGINE · WORKSTATION</h1>
+  <div class="agent-live-nav">
+    <span class="agent-live-tagline">First contact, or your credit back.</span>
+    <span class="badge" id="modeBadge" title="Where this page gets its data">connecting…</span>
+    <button id="agent-live-toggle" type="button" aria-controls="agent-live" aria-expanded="false">Agent</button>
+  </div>
+</header>
+<div class="layout">
+
+  <!-- ====== INPUT (left) ====== -->
+  <aside class="panel">
+    <div class="ph"><span>Kit run</span><span id="balance">balance: –</span></div>
+    <div class="pb">
+      <div class="sec">
+        <div class="lbl">PART NUMBER</div>
+        <input id="mpn" class="mono" value="TMP117" list="parts" autocomplete="off" spellcheck="false">
+        <datalist id="parts"><option value="TMP117"><option value="TMP1075"></datalist>
+        <div class="row2">
+          <button id="run" class="primary" title="Start a kit run (100 credits, reversed if not proven)">Run kit</button>
+        </div>
+        <div class="notice" id="notice"></div>
+      </div>
+
+      <details class="fold">
+        <summary>Options</summary>
+        <div class="lbl" style="margin-top:8px">CUSTOMER KEY</div>
+        <input id="apikey" type="password" autocomplete="off" placeholder="x-api-key (kept in this page only)">
+        <div class="hint">Kept in this page only.</div>
+        <select id="mode" style="margin-top:8px" title="Live calls this server. Demo makes no API calls.">
+          <option value="live">Live (this server)</option>
+          <option value="scripted">Demo mode (no API calls)</option>
+        </select>
+      </details>
+
+      <details class="fold">
+        <summary>Break it on purpose</summary>
+        <div class="row2" style="flex-direction:column">
+          <button class="brk" data-mut="flip-strap" title="One address strap goes to the other rail. The firmware keeps its address.">Flip address pin<small>only the run can catch it</small></button>
+          <button class="brk" data-mut="swap-bus" title="Data and clock trade places at the part.">Swap SDA/SCL<small>passes every static check</small></button>
+          <button class="brk" data-mut="no-pullups" title="SDA and SCL lose their resistors to 3V3.">Remove pull-ups<small>caught before the run</small></button>
+        </div>
+      </details>
+
+      <details class="fold">
+        <summary>Plan / parts (3D view)</summary>
+        <textarea id="plan" spellcheck="false" placeholder="Paste a plan or a parts list, e.g. ESP32-WROOM-32E, BME280, TPS63020"></textarea>
+        <div class="chips" id="chips"></div>
+        <div class="row2"><button id="sample">Load sample</button><button id="clear">Clear</button></div>
+      </details>
+    </div>
+  </aside>
+
+  <!-- ====== 3D (centre) ====== -->
+  <main id="stage"><div class="tip" id="tip"></div><div class="viewtog"><button data-view-sel="schematic" title="Clean drawing on the ground">Schematic</button><button data-view-sel="pcb" class="on" title="An illustrative 3D view of the example circuit. Not a PCB design.">3D view</button></div><div class="stage-note" id="note">FIG. 02 · 3D VIEW · illustrative visualisation, not a PCB design</div><div class="sample-note" id="sampleNote">recorded sample · TMP117 · simulated bus</div><div class="brk-c tl"></div><div class="brk-c tr"></div><div class="brk-c bl"></div><div class="brk-c br"></div><div class="hatch"></div><nav id="toolbar" aria-label="Tools"><span class="tb-mark">CE·01</span><button data-panel="import" title="Part number and a plan to import">Import</button><button data-panel="settings" title="Customer key and run mode">Settings</button><button data-panel="break" title="Break the circuit on purpose">Break it</button><button data-panel="order" title="Check your own KiCad netlist and firmware; a pass issues an Order key">Order key</button><button data-panel="credits" id="tbCredits" title="Balance, what each run cost, top up with CREEM">Credits<b id="tbBal">–</b></button><label>PART <input id="tbPart" value="TMP117" spellcheck="false" autocomplete="off"></label><button id="tbRun" class="primary" title="Run the kit (100 credits, reversed if not proven)">Run ▸</button></nav><div id="ruleTop"></div><div id="ruleLeft"></div><div id="xhair"><i class="h"></i><i class="v"></i></div><div id="wipe"></div><div id="legend"><b>Legend</b><span><i class="lg ring"></i>Proven</span><span><i class="lg pad"></i>Pad</span><span><i class="lg cross"></i>Failed</span><span><i class="lg hatch"></i>Risk</span><span><i class="lg net rail"></i>3V3</span><span><i class="lg net gnd"></i>GND</span><span><i class="lg net sda"></i>SDA</span><span><i class="lg net scl"></i>SCL</span></div><div id="idblock">CE-KIT-TMP117<br>LOT 12 / 2026 · REV 03<span class="barcode"></span></div><div id="strip"><span id="sState">IDLE</span><span id="sCoord">X   0.00 · Z   0.00</span><span id="sZoom">ZOOM 100%</span><span id="sView">VIEW 3D</span><span id="sParts">PARTS 0</span><span class="fill"></span><span id="sClock">00:00:00</span></div><svg id="leaders"></svg><div id="hoverRing"></div><div id="srcCard"><span>● Datasheet found</span><b>TI.COM/LIT/DS/SYMLINK/TMP117.PDF</b><i>Rev SNOSD82D · found and read through Keenable · reading supply · addresses · registers · timing</i><span class="bar"></span></div><div id="labels"></div><div id="focusRing" style="position:absolute;display:none;pointer-events:none;border:2px solid var(--accent);"></div><div id="ackRing"></div><aside id="detailPanel"><div class="ph"><span id="detailTitle">detail</span><button id="closeDetail" title="Esc">Close</button></div><div class="pb" id="detailBody"></div></aside><div class="stage-hint" id="hint">Loading…</div>
+    <aside id="agent-live" data-agent-live hidden></aside>
+    <aside id="agent-live-evidence-panel" aria-label="Agent evidence" hidden>
+      <div class="ph"><span>Agent evidence</span><span id="agent-live-evidence-status">observing</span></div>
+      <div class="pb" id="agent-live-evidence-body"><div id="agent-live-evidence"></div></div>
+    </aside>
+  </main>
+
+  <!-- ====== OUTPUTS (right) ====== -->
+  <aside class="panel right">
+    <div class="ph"><span>Kit output</span><span id="status">idle</span></div>
+    <div class="pb">
+      <div id="runOut"><div class="empty">Type a part number and run the kit.</div></div>
+
+      <div class="ph" style="margin:14px -12px 8px;"><span id="partsHeading">Plan parts</span><span id="count">0 parts</span></div>
+      <div class="sum">
+        <div><b id="sumOk">0</b><span>proven</span></div>
+        <div><b id="sumRisk">0</b><span>risk</span></div>
+        <div><b id="sumUnk">0</b><span>unknown</span></div>
+      </div>
+      <div id="pkgCard"></div>
+      <div id="rows"><div class="empty">Paste a plan to build the board.</div></div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(async function () {
+  // The slashless /workstation rewrite retains its address. Resolve resources explicitly,
+  // while keeping the same set of scripts usable in an offline file preview.
+  const assetBase = new URL(location.protocol === "file:" ? "./" : "/workstation/", location.href);
+  const agentStyle = document.createElement("link");
+  agentStyle.rel = "stylesheet";
+  agentStyle.href = new URL("agent-live.css", assetBase).href;
+  document.head.append(agentStyle);
+  await Promise.all(["vendor/three.min.js", "packages.js", "pcb.js", "partdata.js", "schematic.js", "api.js", "agent-live.js", "agent-prompt.js"].map(path => new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = new URL(path, assetBase).href;
+    script.async = false;  // classic scripts execute in order
+    script.onload = resolve;
+    script.onerror = () => reject(new Error(`Could not load ${path}`));
+    document.head.append(script);
+  })));
+  const $ = id => document.getElementById(id);
+  const stageAgent = ["recorded", "live"].includes(new URLSearchParams(location.search).get("agent"));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const setHint = t => { $("hint").textContent = t; };
+  const wrap = s => esc(s).replace(/[/.]/g, "$&<wbr>");
+  window.addEventListener("error", e => setHint("Script error: " + e.message));
+
+  // ---------- illustrative package geometry ----------
+  const SAMPLE = "ESP32-WROOM-32E, BME280, SHT31-DIS, TPS63020, AP2112K-3.3, MAX98357A";
+  const TYPES = [
+    { re: /^ESP|WROOM|^STM|^RP2/, kind: "mcu",    w: 2.4, d: 2.4, h: 0.5, color: 0xe6e9ef },
+    { re: /^BME|^SHT|^TMP|^INA|^HDC|^OPT|^AS6|^STTS|^BMP|^MPU/, kind: "sensor", w: 1.5, d: 1.5, h: 0.35, color: 0x5aa9ff },
+    { re: /^TPS|^AP2|^LDO|^MAX|^LM|^TLV/, kind: "reg", w: 1.3, d: 1.1, h: 0.3, color: 0xe0a93a },
+  ];
+  const DEFAULT = { kind: "passive", w: 0.9, d: 0.6, h: 0.22, color: 0x8fb5a2 };
+  const kindOf = mpn => TYPES.find(t => t.re.test(mpn)) || DEFAULT;
+  const catalog = new Map(), latestRuns = new Map(), faultRuns = new Map();
+  let catalogState = "no customer key";
+  const partStatus = mpn => {
+    const run = latestRuns.get(mpn);
+    if (run?.status === "done") return run.proven ? "proven" : "not proven";
+    return catalog.get(mpn)?.status || "unknown";
+  };
+  const MPN = /\b(?=[A-Z0-9-]*[A-Z])(?=[A-Z0-9-]*\d)[A-Z0-9][A-Z0-9-]{3,}\b/g;
+  const parse = text => [...new Set((text.toUpperCase().match(MPN) || []))];
+
+  // ---------- kit gate labels (same wording as the app's kit screen) ----------
+  const GATES = [
+    { key: "compile",      label: "Compiles for ESP32 (PlatformIO)", sub: "the generated driver and sketch, built for esp32dev" },
+    { key: "checks",       label: "Circuit checks",                  sub: "datasheet-consistency checks" },
+    { key: "firstContact", label: "First contact",                   sub: "the sketch reaches the sensor model on this circuit's bus" },
+    { key: "examples",     label: "Datasheet examples",              sub: "the datasheet's own worked examples" },
+  ];
+  const BREAK_REASON = {
+    "flip-strap": "The address pin was flipped: the firmware's address no longer matches the part.",
+    "swap-bus": "SDA and SCL are swapped at the part: the bus is silent.",
+    "no-pullups": "Pull-ups removed: the bus cannot idle high.",
+  };
+
+  // ---------- 3D: a top-down blueprint table ----------
+  const stage = $("stage");
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.setClearColor(0x07120e, 1);
+  stage.insertBefore(renderer.domElement, stage.firstChild);
+  const dom = renderer.domElement;
+
+  const scene = new THREE.Scene();
+  // Orthographic, looking straight down: the board reads as a flat drawing, not a perspective toy.
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 400);
+  const ORTHO_HALF = 0.27;                         // half-height of the view per unit of zoom
+  function fitFrustum() {
+    const hh = view.zoom * ORTHO_HALF, hw = hh * (stage.clientWidth / Math.max(1, stage.clientHeight));
+    Object.assign(camera, { left: -hw, right: hw, top: hh, bottom: -hh });
+    camera.updateProjectionMatrix();
+  }
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x2a2a2a, 1.15));
+  const sun = new THREE.DirectionalLight(0xffffff, 1.2);
+  sun.position.set(4, 30, 6); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 80 });
+  sun.shadow.bias = -0.0005;
+  scene.add(sun);
+
+  const gridTex = (() => {
+    const c = document.createElement("canvas"); c.width = c.height = 256;
+    const g = c.getContext("2d");
+    g.fillStyle = "#0c1c16"; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = "rgba(120,220,160,0.22)"; g.lineWidth = 2;
+    for (let i = 0; i <= 256; i += 32) { g.beginPath(); g.moveTo(i, 0); g.lineTo(i, 256); g.stroke(); g.beginPath(); g.moveTo(0, i); g.lineTo(256, i); g.stroke(); }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(20, 20);
+    return t;
+  })();
+  const table = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), new THREE.MeshStandardMaterial({ map: gridTex, roughness: 0.9 }));
+  table.rotation.x = -Math.PI / 2; table.receiveShadow = true; scene.add(table);
+
+  const blobTex = (() => {
+    const c = document.createElement("canvas"); c.width = c.height = 128;
+    const g = c.getContext("2d"); const gr = g.createRadialGradient(64, 64, 4, 64, 64, 64);
+    gr.addColorStop(0, "rgba(0,0,0,0.6)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = gr; g.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  })();
+  const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, opacity: 0.5 }));
+  blob.rotation.x = -Math.PI / 2; blob.position.y = 0.01; blob.visible = false; scene.add(blob);
+
+  // ---------- board ----------
+  const boardGroup = new THREE.Group(); scene.add(boardGroup);
+  const PITCH = 2.6, PCB_T = 0.2, FIRST_DROP_H = 8;
+  let board = null, anim = null, firstDrop = true, spinAngle = 0, spinVel = 0, selected = null, hovered = null;
+  const runMarks = {};   // mpn -> "pass" | "fail" after a kit run
+
+  const TRACE_W = 0.12;
+  function setNote(t) { $("note").textContent = "FIG. 02 · 3D VIEW · " + t + " · illustrative visualisation, not a PCB design"; }
+  function roundedRect(W, D, r) {
+    const s = new THREE.Shape(), x0 = -W / 2, y0 = -D / 2, x1 = W / 2, y1 = D / 2;
+    s.moveTo(x0 + r, y0); s.lineTo(x1 - r, y0); s.quadraticCurveTo(x1, y0, x1, y0 + r);
+    s.lineTo(x1, y1 - r); s.quadraticCurveTo(x1, y1, x1 - r, y1); s.lineTo(x0 + r, y1);
+    s.quadraticCurveTo(x0, y1, x0, y1 - r); s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0);
+    return s;
+  }
+  // solder mask: green with a faint grain, so the board reads as a PCB rather than a slab
+  function maskMaterial(W, D) {
+    const c = document.createElement("canvas"); c.width = c.height = 512;
+    const g = c.getContext("2d");
+    g.fillStyle = "#151515"; g.fillRect(0, 0, 512, 512);
+    for (let i = 0; i < 2500; i++) {
+      g.fillStyle = `rgba(${Math.random() < 0.5 ? "255,255,255" : "0,0,0"},${(Math.random() * 0.05).toFixed(3)})`;
+      g.fillRect(Math.random() * 512, Math.random() * 512, 2, 2);
+    }
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping;
+    t.repeat.set(1 / W, 1 / D); t.offset.set(0.5, 0.5);   // shape coordinates -> 0..1 across the board
+    return new THREE.MeshStandardMaterial({ map: t, roughness: 0.45, metalness: 0.05 });
+  }
+  // silkscreen reference designator, flat on the board
+  function labelPlane(text, w, d) {
+    const c = document.createElement("canvas"); c.width = 256; c.height = 128;
+    const g = c.getContext("2d");
+    g.fillStyle = "rgba(242,244,247,0.95)"; g.font = "bold 56px ui-monospace, Consolas, monospace";
+    g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(text), 128, 64);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshBasicMaterial({ map: t, transparent: true, depthWrite: false }));
+    m.rotation.x = -Math.PI / 2;
+    return m;
+  }
+  function disc(r, color, x, y, z) {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.01, 14), new THREE.MeshStandardMaterial({ color, metalness: 0.7, roughness: 0.4 }));
+    m.position.set(x, y, z); return m;
+  }
+  function disposeBoard() {
+    while (boardGroup.children.length) {
+      const m = boardGroup.children.pop();
+      m.traverse(o => { if (o.geometry) o.geometry.dispose(); if (o.material) [].concat(o.material).forEach(mm => { if (mm.map) mm.map.dispose(); mm.dispose(); }); });
+    }
+  }
+  // The 3D view is the schematic itself, extruded one to one: the same boxes, wires, junction dots and pin points as the
+  // drawing, lifted into 3D. No real packages, no board: an illustrative visualisation of the circuit, not a PCB design.
+  const kitMpn = () => (($("mpn") && $("mpn").value) || "TMP117").trim().toUpperCase().replace(/\s+/g, "") || "TMP117";
+  function buildBoard(list) {
+    disposeBoard(); board = null; anim = null; hovered = null; selected = null;
+    if (!list.length) { boardGroup.visible = false; blob.visible = false; setHint("Run a kit or paste a plan to see its circuit"); return; }
+    boardGroup.visible = true; blob.visible = false;
+    boardGroup.position.set(0, 0, 0); boardGroup.rotation.set(0, 0, 0); boardGroup.scale.set(1, 1, 1);
+    const mpn = kitMpn(), model = PARTDATA.circuitFor(mpn, currentMutate), G = SCHEM.geometry(model, currentMutate), KK = SCHEM.K, L = SCHEM.layout(model);
+    const k = 14 / SCHEM.VW, W = SCHEM.VW * k, D = SCHEM.VH * k;
+    const wpt = (x, y) => SCHEM.toWorld(x, y);
+    // nets: one colour and one line style each (validated palette), wires raised as strips
+    const NETSTYLE = { "3V3": { color: 0xe9e6df, w: 5, pat: "solid" }, GND: { color: 0xe9e6df, w: 3, pat: "dash" }, SDA: { color: 0x6f9fb3, w: 3, pat: "solid" }, SCL: { color: 0x6f9fb3, w: 3, pat: "dot" } };
+    const WIRE_H = 0.07, traceInk = [], traceNets = [], netInk = {};
+    const inkFor = net => { if (!netInk[net]) { netInk[net] = { value: 1 }; traceInk.push(netInk[net]); traceNets.push(net); } return netInk[net]; };
+    const mats = {};
+    const matFor = (net, fault) => { const key = net + (fault ? "!" : ""); if (!mats[key]) { const m = nprMaterial(fault ? 0xe8430c : (NETSTYLE[net] || { color: 0xa3a19b }).color, inkFor(net), boardPlate); m.userData.own = true; mats[key] = m; } return mats[key]; };
+    const bar = (a, b, w, h, mat, y0) => {
+      const len = Math.hypot(b.x - a.x, b.z - a.z); if (len < 1e-6) return;
+      const m = new THREE.Mesh(new THREE.BoxGeometry(len + w, h, w), mat);
+      m.position.set((a.x + b.x) / 2, (y0 || 0) + h / 2, (a.z + b.z) / 2); m.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x); boardGroup.add(m);
+    };
+    const lerp = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, z: a.z + (b.z - a.z) * t });
+    for (const tr of G.traces) {
+      const st = NETSTYLE[tr.net] || { w: 3, pat: "solid" }, w = (tr.fault ? 6 : st.w) * k, mat = matFor(tr.net, tr.fault);
+      const P = tr.pts.map(([x, y]) => wpt(x, y));
+      for (let i = 0; i + 1 < P.length; i++) {
+        const a = P[i], b = P[i + 1], len = Math.hypot(b.x - a.x, b.z - a.z); if (len < 1e-6) continue;
+        if (st.pat === "dash" && !tr.fault) for (let s = 0; s < len; s += 16 * k) bar(lerp(a, b, s / len), lerp(a, b, Math.min(1, (s + 10 * k) / len)), w, WIRE_H, mat);
+        else if (st.pat === "dot" && !tr.fault) for (let s = 0; s <= len + 1e-6; s += 7 * k) { const c = lerp(a, b, s / len), d = new THREE.Mesh(new THREE.CylinderGeometry(w * 0.62, w * 0.62, WIRE_H, 10), mat); d.position.set(c.x, WIRE_H / 2, c.z); boardGroup.add(d); }
+        else bar(a, b, w, WIRE_H, mat);
+      }
+    }
+    // connection points: a raised dot wherever a wire ends on another wire of its net (T joins) or three ends meet
+    const onSeg = (p, a, b) => { const cr = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]); if (Math.abs(cr) > 0.5) return 0;
+      const t = ((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / Math.max(1e-6, (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2);
+      return t > 0.001 && t < 0.999 ? 2 : (t >= -0.001 && t <= 1.001 ? 1 : 0); };
+    const seen = new Set();
+    for (const tr of G.traces) for (const p of [tr.pts[0], tr.pts[tr.pts.length - 1]]) {
+      const key = p[0] + "," + p[1]; if (seen.has(key)) continue;
+      let inner = false, ends = 0;
+      for (const o of G.traces) { if (o.net !== tr.net) continue; for (let i = 0; i + 1 < o.pts.length; i++) { const r = onSeg(p, o.pts[i], o.pts[i + 1]); if (r === 2) inner = true; } if ([o.pts[0], o.pts[o.pts.length - 1]].some(q => q[0] === p[0] && q[1] === p[1])) ends++; }
+      if (!inner && ends < 3) continue;
+      seen.add(key);
+      const c = wpt(p[0], p[1]), r = (tr.fault ? 7 : 5.5) * k, dot = new THREE.Mesh(new THREE.CylinderGeometry(r, r, WIRE_H * 1.9, 18), matFor(tr.net, tr.fault));
+      dot.position.set(c.x, WIRE_H * 0.95, c.z); boardGroup.add(dot);
+    }
+    // symbols, extruded: rounded box bodies with the drawing's text printed on top, metal pin points on the edges
+    const BODY_H = 0.34, compMeshes = [];
+    const printed = (wu, hu, texts) => {
+      const PX = 4, cv = document.createElement("canvas"); cv.width = Math.round(wu * PX); cv.height = Math.round(hu * PX);
+      const cg = cv.getContext("2d"); cg.textBaseline = "middle";
+      for (const t of texts) { cg.fillStyle = t.color || "#0e0e0e"; cg.font = (t.bold ? "700 " : "500 ") + (t.size || 17) * PX + "px 'JetBrains Mono', ui-monospace, monospace"; cg.textAlign = t.align || "left"; cg.fillText(t.text, t.x * PX, t.y * PX); }
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(wu * k, hu * k), new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false }));
+      m.rotation.x = -Math.PI / 2; return m;
+    };
+    function symbol(p, pins, texts, h) {
+      const g = new THREE.Group(), w = p.w * k, d = p.h * k;
+      const geo = new THREE.ExtrudeGeometry(roundedRect(w, d, 6 * k), { depth: h, bevelEnabled: false }); geo.rotateX(-Math.PI / 2);
+      g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0xe9e6df })));
+      if (texts) { const t = printed(p.w, p.h, texts); t.position.y = h + 0.002; g.add(t); }
+      const pads = [];
+      for (const pin of pins) {                        // a metal pin point exactly where the drawing's wire meets the box
+        const lx = (pin.x - p.x) * k, lz = (pin.y - p.y) * k, horiz = pin.side === "l" || pin.side === "r";
+        const tab = new THREE.Mesh(new THREE.BoxGeometry(horiz ? 12 * k : 7 * k, h * 0.42, horiz ? 7 * k : 12 * k), new THREE.MeshStandardMaterial({ color: 0xc9ccd2 }));
+        tab.position.set(lx, h * 0.21, lz); g.add(tab); pads.push({ x: lx, z: lz });
+      }
+      g.userData = { pads, height: h, length: w, width: d };
+      return g;
+    }
+    const place = (g, p, info) => { const c = wpt(p.x, p.y); g.position.set(c.x, 0, c.z); Object.assign(g.userData, { s: 1, base: 0 }, info); boardGroup.add(g); compMeshes.push(g); };
+    for (const p of G.parts) {
+      if (p.kind === "sensor") {
+        const g = symbol(p, model.pins.map((pin, i) => ({ x: KK.IC.x, y: L.pinY(i), side: "l" })),
+          [{ text: model.illustrative ? "SAMPLE" : mpn, x: p.w / 2, y: 30, align: "center", bold: true, size: 22 }].concat(model.pins.map((pin, i) => ({ text: pin.number + " " + pin.name, x: 12, y: L.pinY(i) - L.box.y, bold: pin.role === "address", color: pin.net === null ? "#6b6964" : "#0e0e0e" }))), BODY_H);
+        place(g, p, { mpn, kind: "sensor", ref: "U2", pkg: "symbol", nets: [...new Set(model.pins.map(x => x.net).filter(Boolean))] });
+      } else if (p.kind === "mcu") {
+        const x0 = KK.MCU.x, y0 = KK.MCU.y;
+        const g = symbol(p, [{ x: x0 + KK.MCU.w, y: KK.SDA_Y, side: "r" }, { x: x0 + KK.MCU.w, y: KK.SCL_Y, side: "r" }, { x: KK.MCU.powerX, y: y0, side: "t" }, { x: KK.MCU.powerX, y: y0 + KK.MCU.h, side: "b" }],
+          [{ text: "ESP32", x: p.w / 2, y: 30, align: "center", bold: true, size: 22 },
+           { text: "GPIO" + model.sda.gpio + " SDA", x: p.w - 12, y: KK.SDA_Y - y0, align: "right", size: 13 },
+           { text: "GPIO" + model.scl.gpio + " SCL", x: p.w - 12, y: KK.SCL_Y - y0, align: "right", size: 13 }], BODY_H);
+        place(g, p, { mpn: "ESP32-WROOM-32E", kind: "mcu", ref: "U1", pkg: "symbol", nets: ["3V3", "GND", "SDA", "SCL"] });
+      } else if (p.mpn.startsWith("RES")) {         // resistor: the drawing's rectangle, as a block, leads land on its ends
+        const g = symbol(p, [{ x: p.x, y: p.y - p.h / 2, side: "t" }, { x: p.x, y: p.y + p.h / 2, side: "b" }], null, BODY_H * 0.6);
+        const part = model.passives.find(x => x.ref === p.ref);
+        place(g, p, { mpn: p.ref, kind: "passive", ref: p.ref, pkg: "resistor", nets: part ? [part.a, part.b] : [] });
+      } else {                                      // capacitor: the drawing's two plates, standing up
+        const g = new THREE.Group(), pw = 28 * k, pt = 3.5 * k, ph = BODY_H * 0.9;
+        for (const dy of [-6, 6]) { const pl = new THREE.Mesh(new THREE.BoxGeometry(pw, ph, pt), new THREE.MeshStandardMaterial({ color: 0xe9e6df })); pl.position.set(0, ph / 2, dy * k); g.add(pl); }
+        g.userData = { pads: [{ x: 0, z: -6 * k }, { x: 0, z: 6 * k }], height: ph, length: pw, width: 12 * k + pt };
+        const part = model.passives.find(x => x.ref === p.ref);
+        place(g, p, { mpn: p.ref, kind: "passive", ref: p.ref, pkg: "capacitor", nets: part ? [part.a, part.b] : [] });
+      }
+    }
+    // the drawing's own words, flat on the ground: rail names, part references and values, the address line
+    const val = (v, u) => (v >= 1e3 ? v / 1e3 + " k" : v < 1e-6 ? Math.round(v * 1e9) + " n" : v) + u;
+    const words = [{ text: model.rail.net + " · " + model.rail.voltage + " V", x: KK.MCU.powerX + 8, y: KK.RAIL_Y - 14, bold: true }, { text: model.ground, x: KK.MCU.powerX + 8, y: KK.GND_Y - 14, bold: true }];
+    model.passives.forEach(pp => {
+      const gp = G.parts.find(x => x.ref === pp.ref); if (!gp) return;
+      const left = pp.purpose === "decoupling" || gp.x === KK.PULLUP_X[0];
+      const cap = pp.purpose === "decoupling", ty = cap ? 58 : gp.y - 6;
+      words.push({ text: pp.ref, x: gp.x + (left ? -18 : 18), y: ty, bold: true, align: left ? "right" : "left" },
+                 { text: val(pp.value, pp.purpose === "decoupling" ? "F" : "Ω"), x: gp.x + (left ? -18 : 18), y: ty + 22, align: left ? "right" : "left", color: "#a3a19b" });
+    });
+    const flipped = currentMutate === "flip-strap";
+    if (model.illustrative) words.push({ text: "illustrative sample, not this run · the result is in the panel", x: KK.IC.x, y: L.box.y + L.box.h + 26, color: "#a3a19b" });
+    else words.push({ text: "address 0x" + model.address.toString(16).toUpperCase() + " · " + (model.straps.length > 1 ? (model.straps.some(s => s.level !== "GND") ? model.straps.filter(s => s.level !== "GND").map(s => s.pin + " → 3V3").join(", ") : model.straps.map(s => s.pin).join("/") + " → GND") : model.straps.map(s => s.pin + " → " + (s.level === "SUPPLY" ? "3V3" : s.level)).join(", ")), x: KK.IC.x, y: L.box.y + L.box.h + 26, color: flipped ? "#e8430c" : "#a3a19b" });
+    if (flipped && !model.illustrative) words.push({ text: "firmware calls 0x" + model.firmware.address.toString(16).toUpperCase(), x: KK.IC.x, y: L.box.y + L.box.h + 48, color: "#e8430c", bold: true });
+    const ground = printed(SCHEM.VW, SCHEM.VH, words.map(t => Object.assign({ color: "#f2f1ec", size: 15 }, t)));
+    ground.position.set(0, 0.003, 0); boardGroup.add(ground);
+    const hit = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshBasicMaterial({ visible: false }));
+    hit.rotation.x = -Math.PI / 2; boardGroup.add(hit);
+    board = { pcb: hit, compMeshes, W, D, restY: 0, yaw: 0, traceInk, traceNets };
+    boardZoom = schemeZoom * 1.08;
+    if (!focusRef && viewMode === "pcb" && !intro) target.zoom = boardZoom;
+    setNote("the schematic, extruded one to one");
+    if (intro) introPrime();
+    paint();
+  }
+
+  // scripted drop (no physics): fall, squash, spring back, components pop in
+  function startDrop(o) { anim = { t: 0, dur: o.dur, H: o.H, popDelay: o.popDelay, stagger: o.stagger, popDur: 0.32 }; spinVel = 0; }
+  const easeOutBack = p => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+  function updateAnim(dt) {
+    if (!board) return;
+    let y = board.restY, sy = 1, yaw = 0, blobOpacity = 0.5;
+    if (anim) {
+      anim.t += dt;
+      const total = anim.dur + anim.popDelay + board.compMeshes.length * anim.stagger + anim.popDur;
+      if (anim.t >= total) anim = null;
+      else {
+        const t = anim.t;
+        if (t < anim.dur) { const p = t / anim.dur; y = board.restY + anim.H * (1 - p) * (1 - p); yaw = 0.25 * (1 - p); blobOpacity = 0.15 + 0.4 * p; }
+        else {
+          const s = t - anim.dur;
+          sy = 1 - 0.18 * Math.exp(-7 * s) * Math.cos(15 * s);
+          yaw = 0.12 * Math.exp(-5 * s) * Math.sin(12 * s);
+          blobOpacity = 0.55;
+        }
+        for (let i = 0; i < board.compMeshes.length; i++) {
+          const m = board.compMeshes[i];
+          const lt = t - (anim.dur + anim.popDelay + i * anim.stagger);
+          if (lt <= 0) { m.scale.set(0.0001, 0.0001, 0.0001); m.position.y = m.userData.base + 0.6; continue; }
+          const p = Math.min(lt / anim.popDur, 1), s = Math.max(0.0001, easeOutBack(p));
+          m.scale.set(s, s, s); m.position.y = m.userData.base + 0.45 * Math.sin(Math.PI * p) * (1 - p);
+        }
+      }
+    }
+    if (!anim) {
+      for (const m of board.compMeshes) { m.scale.setScalar(m.userData.s || 1); m.position.y = m.userData.base; }
+      if (board.settledHint !== true) { board.settledHint = true; setHint("settled · drag to pan · drag the table to tilt · scroll to zoom"); }
+    }
+    const sxz = 1 / Math.sqrt(sy);
+    boardGroup.position.y = y; boardGroup.scale.set(sxz, sy, sxz);
+    board.yaw = yaw; blob.material.opacity = blobOpacity;
+  }
+
+  // ---------- camera: top-down, limited tilt ----------
+  // yaw 0 = square to the screen: the plan reads flat, top edge at the top (no 30 to 45 degree turn)
+  const target = { ry: 0, elev: 1.52, zoom: 22, look: new THREE.Vector3(0, 0, 0) };
+  const view = { ry: 0, elev: 1.52, zoom: 22, look: new THREE.Vector3(0, 0, 0) };
+  const tilt = { x: 0, y: 0 }, tiltTarget = { x: 0, y: 0 };
+  const ELEV_MIN = 1.30, ELEV_MAX = 1.52;
+
+  function resize() {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    renderer.setSize(w, h, false);
+    fitFrustum();
+    renderer.domElement.style.width = w + "px"; renderer.domElement.style.height = h + "px";
+  }
+  window.addEventListener("resize", resize); resize();
+
+  // ---------- picking, hover, select ----------
+  const SETTLE = new URLSearchParams(location.search).has("settle");
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), tip = $("tip");
+  function pick(e, objects) {
+    const r = dom.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera);
+    ray.params.Line.threshold = 0.002; ray.params.Points.threshold = 0.002;
+    return ray.intersectObjects(objects, true).filter(h => h.object.isMesh);
+  }
+  // climb from a hit mesh to the part group that carries the mpn
+  function compOf(o) { while (o && !(o.userData && o.userData.mpn)) o = o.parent; return o || null; }
+  function groundAt(e) { const h = pick(e, [table]); return h.length ? h[0].point : null; }
+
+  function paint() {
+    if (!board) return;
+    for (const m of board.compMeshes) {
+      const run = runMarks[m.userData.mpn];
+      const hex = m === selected ? 0x7a2406 : m === hovered ? 0x4a1604 : run === "fail" ? 0x7a2406 : 0x000000;   // signal orange only
+      m.traverse(o => setGlow(o, hex));
+    }
+    document.querySelectorAll("#rows .row").forEach(r => r.classList.toggle("sel", !!selected && r.dataset.mpn === selected.userData.mpn));
+  }
+  function select(mesh) {
+    selected = mesh; paint();
+    const card = $("pkgCard");
+    if (!mesh) { card.innerHTML = ""; return; }
+    const u = mesh.userData, spec = PKG.SPEC[u.pkg] || {};
+    const sizes = u.lengthMm ? `${u.lengthMm} × ${u.widthMm} × ${u.heightMm} mm` : "";
+    card.innerHTML = `<div class="pkgcard"><b>${esc(u.mpn)}</b><small>package ${esc(u.pkg)} · ${spec.pins ? spec.pins + " pins" : "module"}</small>
+      <small>${esc(sizes)}</small><small>source: ${esc(spec.src || "approx")}</small></div>`;
+  }
+  function hoverAt(e) {
+    if (!board) { tip.style.display = "none"; return; }
+    const h = pick(e, board.compMeshes), m = h.length ? compOf(h[0].object) : null;
+    if (m !== hovered) { hovered = m; paint(); }
+    dom.style.cursor = m ? "pointer" : "default";
+    if (m) {
+      const r = stage.getBoundingClientRect();
+      tip.textContent = `${m.userData.mpn} · ${m.userData.kind} · ${partStatus(m.userData.mpn)}`;
+      tip.style.left = (e.clientX - r.left + 14) + "px"; tip.style.top = (e.clientY - r.top + 14) + "px"; tip.style.display = "block";
+    } else tip.style.display = "none";
+  }
+
+  // ---------- input ----------
+  let drag = null;
+  dom.addEventListener("pointerdown", e => {
+    const onBoard = board && pick(e, [board.pcb, ...board.compMeshes]).length > 0;
+    drag = { mode: onBoard ? "spin" : "tilt", x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, moved: false };
+    dom.setPointerCapture(e.pointerId);
+  });
+  dom.addEventListener("pointermove", e => {
+    if (!drag) { hoverAt(e); return; }
+    const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(e.clientX - drag.startX) + Math.abs(e.clientY - drag.startY) > 4) drag.moved = true;
+    if (drag.mode === "spin") { const s = view.zoom * ORTHO_HALF * 2 / Math.max(1, stage.clientHeight); target.look.x -= dx * s; target.look.z -= dy * s / Math.max(0.3, Math.sin(view.elev)); }
+    else { tiltTarget.y = clamp(tiltTarget.y - dx * 0.004, -0.15, 0.15); tiltTarget.x = clamp(tiltTarget.x + dy * 0.003, -0.1, 0.1); }
+    drag.x = e.clientX; drag.y = e.clientY;
+  });
+  dom.addEventListener("pointerup", e => {
+    if (drag && !drag.moved && schemMesh) circuitClick(e);
+    if (drag && !drag.moved && board && !schemMesh) { const h = pick(e, board.compMeshes); select(h.length ? compOf(h[0].object) : null); }
+    if (drag && drag.mode === "tilt") { tiltTarget.x = 0; tiltTarget.y = 0; }
+    drag = null;
+  });
+  dom.addEventListener("pointerleave", () => { hovered = null; paint(); tip.style.display = "none"; });
+  dom.addEventListener("dblclick", () => { spinAngle = 0; spinVel = 0; select(null); target.zoom = 22; target.look.set(0, 0, 0); target.ry = 0; target.elev = 1.52; });
+  dom.addEventListener("wheel", e => {
+    e.preventDefault();
+    target.zoom = clamp(target.zoom * Math.exp(e.deltaY * 0.0015), 2.5, 60);   // exponential: fine steps close in, big steps far out
+    if (e.deltaY < 0) { const g = groundAt(e); if (g) { target.look.x = clamp(target.look.x + (g.x - target.look.x) * 0.25, -12, 12); target.look.z = clamp(target.look.z + (g.z - target.look.z) * 0.25, -8, 8); } }
+  }, { passive: false });
+
+  // ---------- loop ----------
+  const clock = new THREE.Clock();
+  function frame() {
+    if (stageAgent && clock.running && performance.now() - clock.oldTime < 55) { requestAnimationFrame(frame); return; }
+    const dt = Math.min(clock.getDelta(), stageAgent ? 0.1 : 0.05);
+    if (!(drag && drag.mode === "spin") && Math.abs(spinVel) > 0.0005) { spinAngle += spinVel; spinVel *= Math.pow(0.92, dt * 60); }
+    const kt = 1 - Math.exp(-10 * dt);
+    tilt.x += (tiltTarget.x - tilt.x) * kt; tilt.y += (tiltTarget.y - tilt.y) * kt;
+    const k = REDUCE ? 1 : 1 - Math.exp(-4.2 * dt);   // frame-rate independent; settles in about 0.6 s (out-expo feel)
+    view.ry += (target.ry - view.ry) * k; view.zoom += (target.zoom - view.zoom) * k; view.look.lerp(target.look, k);
+    view.elev += (clamp(target.elev + tilt.x, (focusRef || intro) ? 0.55 : ELEV_MIN, ELEV_MAX) - view.elev) * k;   // eased, never snapped
+    const yaw = view.ry + tilt.y;
+    offCur += (offTarget - offCur) * k;   // the detail window slides the view over smoothly
+    if (Math.abs(offCur) > 0.5) { const ow = stage.clientWidth, oh = stage.clientHeight; camera.setViewOffset(ow, oh, offCur, 0, ow, oh); } else if (camera.view && camera.view.enabled) camera.clearViewOffset();
+    fitFrustum();
+    updateAnim(dt);
+    if (board) boardGroup.rotation.y = spinAngle + board.yaw;
+    // one view: the circuit on the bench; the plan-paste board is not shown in this view
+    updateMorph(dt);
+    updateIntro(dt);
+    boardGroup.visible = !!board && boardPlate.value > 0.001;
+    blob.visible = false;
+    if (schemMesh) schemMesh.visible = schemPlate.value > 0.001;
+    updateChrome();
+    updateHoverRing();
+    applyDim(dt);
+    blinkFetching();
+    updateLabels();
+    const hd = view.zoom * Math.cos(view.elev);
+    camera.position.set(view.look.x + Math.sin(yaw) * hd, view.look.y + view.zoom * Math.sin(view.elev), view.look.z + Math.cos(yaw) * hd);
+    camera.lookAt(view.look);
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // ---------- views: Schematic (clean drawing on the ground) and PCB (the routed board) ----------
+  let viewMode = "pcb", schemMesh = null, currentMutate = null;
+  let focusRef = null, detailOpen = false, fetchingRef = null, fetchUntil = 0;
+  let schemeZoom = 22, boardZoom = 22, offTarget = 0, offCur = 0;
+  const BLUE = new THREE.Color(0x3b82f6), WHITE = new THREE.Color(0xffffff);
+  function disposeTree(o) { o.traverse(x => { if (x.geometry) x.geometry.dispose(); if (x.material) [].concat(x.material).forEach(mm => { if (mm.map) mm.map.dispose(); mm.dispose(); }); }); }
+  function drawSchematic(mutate) {
+    currentMutate = mutate || null;
+    if (schemMesh) { scene.remove(schemMesh); disposeTree(schemMesh); }
+    schemMesh = SCHEM.make(THREE, PARTDATA.circuitFor("TMP117", currentMutate));
+    inkPatch(schemMesh.material, ONE, schemPlate);
+    scene.add(schemMesh);
+    const W = 14, H = 14 * SCHEM.VH / SCHEM.VW;
+    const aspect = Math.max(0.1, stage.clientWidth / Math.max(1, stage.clientHeight));
+    const needHalfH = Math.max((H + 0.8) / 2, (W + 0.8) / 2 / aspect);
+    schemeZoom = clamp(needHalfH / ORTHO_HALF * 1.05, 12, 60);
+    if (!focusRef && viewMode === "schematic") target.zoom = schemeZoom;
+  }
+  function setView(v) {
+    if (v !== viewMode) startMorph(v);
+    viewMode = v;
+    document.querySelectorAll(".viewtog button").forEach(b => b.classList.toggle("on", b.dataset.viewSel === v));
+    $("note").textContent = v === "pcb" ? "FIG. 02 · 3D VIEW · illustrative visualisation, not a PCB design" : "FIG. 01 · SCHEME · drawing · illustrative";
+    $("sampleNote").textContent = v === "pcb" ? "the schematic in 3D · illustrative · not checked" : "recorded sample · TMP117 · simulated bus";
+    applyPlate(v);
+  }
+  // two plates, as in the references: the scheme on bone paper, the PCB on black ink
+  function makeGrid(bg, line) {
+    const c = document.createElement("canvas"); c.width = c.height = 256;
+    const g = c.getContext("2d"); g.fillStyle = bg; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = line; g.lineWidth = 1;
+    for (let i = 0; i <= 256; i += 32) { g.beginPath(); g.moveTo(i + .5, 0); g.lineTo(i + .5, 256); g.stroke(); g.beginPath(); g.moveTo(0, i + .5); g.lineTo(256, i + .5); g.stroke(); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(20, 20);
+    t.magFilter = THREE.NearestFilter; return t;
+  }
+  const gridPaper = makeGrid("#f1efe9", "rgba(14,14,14,0.10)"), gridInk = makeGrid("#0e0e0e", "rgba(242,241,236,0.10)");
+  function applyPlate(v) {
+    if (morph && !applyPlate.now) { wipe(); setTimeout(() => { applyPlate.now = true; applyPlate(v); applyPlate.now = false; }, 320); return; }
+    const night = v === "pcb";
+    stage.classList.toggle("night", night);
+    layoutEl.classList.toggle("night", night);   // windows invert against the plate
+    renderer.setClearColor(night ? 0x0e0e0e : 0xf1efe9, 1);
+    if (!table.material.isMeshBasicMaterial) table.material = new THREE.MeshBasicMaterial({ map: gridPaper });   // unlit: paper stays paper, ink stays ink
+    table.material.map = night ? gridInk : gridPaper; table.material.needsUpdate = true;
+    if (!focusRef) target.zoom = night ? boardZoom : schemeZoom;
+  }
+  document.querySelectorAll(".viewtog button").forEach(b => b.onclick = () => setView(b.dataset.viewSel));
+  function ensureOnBoard(ref) {
+    if (!runParts.includes(ref) && !planParts.includes(ref)) { runParts.push(ref); renderPlan(); }
+  }
+  // world position of a part in the current view
+  function partAnchor(ref) {
+    if (viewMode === "pcb" && board) {
+      const m = board.compMeshes.find(x => x.userData.mpn === ref);
+      if (m) return m.getWorldPosition(new THREE.Vector3());
+    }
+    const G = SCHEM.geometry(PARTDATA.circuitFor("TMP117", currentMutate), currentMutate);
+    const p = G.parts.find(x => x.mpn === ref || x.ref === ref) || G.parts[1];
+    const c = SCHEM.toWorld(p.x, p.y);
+    return new THREE.Vector3(c.x, 0.3, c.z);
+  }
+  // focus mode hides every unrelated panel; the detail panel only exists while a focused part is open
+  const layoutEl = document.querySelector(".layout");
+  function applyCamera() {
+    if (focusRef) {
+      const c = partAnchor(focusRef);
+      const fp = board && board.compMeshes.find(m => m.userData.mpn === focusRef), fs = fp ? Math.max(fp.userData.length || 1, fp.userData.width || 1) * (fp.userData.s || 1) : 3;
+      target.elev = 0.74; target.ry = 0.45; target.zoom = clamp(fs * 1.6 + 2.2, 3.5, 30); target.look.set(c.x, 0, c.z);   // frame the part: pins readable
+    } else {
+      target.elev = 1.52; target.ry = 0; target.zoom = viewMode === "schematic" ? schemeZoom : boardZoom; target.look.set(0, 0, 0);
+    }
+  }
+  function setChrome() {
+    layoutEl.classList.toggle("focus", !!focusRef);
+    $("detailPanel").classList.toggle("on", !!focusRef && detailOpen);
+    resize();
+    offTarget = focusRef && detailOpen && !$("detailPanel").classList.contains("wide") ? 202 : 0;
+  }
+  function focusPart(ref) {
+    if (!board || !board.compMeshes.some(m => m.userData.mpn === ref)) ensureOnBoard(ref);
+    focusRef = ref; detailOpen = false;
+    setChrome(); applyCamera();
+    $("labels").innerHTML = "";
+    setHint(`${ref} · click again for details · Esc steps back`);
+  }
+  function openDetail() {
+    if (!focusRef || detailOpen) return;
+    detailOpen = true;
+    $("detailTitle").textContent = focusRef;
+    refreshDetail(focusRef);
+    setChrome(); applyCamera();
+    $("labels").innerHTML = "";
+    setHint(`${focusRef} · details · Esc closes the panel`);
+  }
+  function closeDetail() {
+    if (!detailOpen) return;
+    detailOpen = false; $("detailPanel").classList.remove("wide");
+    setChrome(); applyCamera();
+    setHint(`${focusRef} · click again for details · Esc steps back`);
+  }
+  function unfocus() {
+    detailOpen = false; focusRef = null;
+    setChrome(); applyCamera();
+    $("labels").innerHTML = ""; $("focusRing").style.display = "none";
+    setHint("full scheme · click a part to focus");
+  }
+  $("closeDetail").onclick = closeDetail;
+  window.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (detailOpen) closeDetail();          // Esc 1: the panel closes, focus stays
+    else if (focusRef) unfocus();           // Esc 2: back to the full scheme
+  });
+
+  // what is under the pointer: a board part (PCB view) or the focusable IC on the drawing (schematic view)
+  function partAt(e) {
+    if (viewMode === "pcb" && board) {
+      const h = pick(e, board.compMeshes);
+      const m = h.length ? compOf(h[0].object) : null;
+      if (m) return m.userData.mpn;
+      if (hovered && board.compMeshes.includes(hovered)) {
+        const rb = dom.getBoundingClientRect(), qx = e.clientX - rb.left, qy = e.clientY - rb.top, bb = new THREE.Box3().setFromObject(hovered);
+        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+        for (const x of [bb.min.x, bb.max.x]) for (const y of [bb.min.y, bb.max.y]) for (const z of [bb.min.z, bb.max.z]) {
+          const p = new THREE.Vector3(x, y, z).project(camera), sx = (p.x + 1) / 2 * rb.width, sy = (1 - p.y) / 2 * rb.height;
+          x0 = Math.min(x0, sx); y0 = Math.min(y0, sy); x1 = Math.max(x1, sx); y1 = Math.max(y1, sy);
+        }
+        if (qx > x0 - 6 && qx < x1 + 6 && qy > y0 - 6 && qy < y1 + 6) return hovered.userData.mpn;
+      }
+      const r = dom.getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+      let best = null, bd = 14 * 14;
+      for (const c of board.compMeshes) {
+        const p = c.getWorldPosition(new THREE.Vector3()).project(camera);
+        const sx = (p.x + 1) / 2 * r.width, sy = (1 - p.y) / 2 * r.height, d = (sx - px) ** 2 + (sy - py) ** 2;
+        if (d < bd) { bd = d; best = c; }
+      }
+      return best ? best.userData.mpn : null;
+    }
+    if (schemMesh && viewMode === "schematic") {
+      const h = pick(e, [schemMesh]);
+      if (!h.length || !h[0].uv) return null;
+      const x = h[0].uv.x * SCHEM.VW, y = (1 - h[0].uv.y) * SCHEM.VH;
+      const b = SCHEM.layout(PARTDATA.circuitFor("TMP117", currentMutate)).box;
+      if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) return "TMP117";
+    }
+    return null;
+  }
+  function hoverAt(e) {
+    const ref = partAt(e);
+    dom.style.cursor = ref ? "pointer" : "grab";
+    hovered = ref && viewMode === "pcb" && board ? (board.compMeshes.find(m => m.userData.mpn === ref) || null) : null;
+    paint();
+    if (ref) {
+      const r = stage.getBoundingClientRect();
+      const hm = board && viewMode === "pcb" ? board.compMeshes.find(m => m.userData.mpn === ref) : null;
+      const NC = { "3V3": "#f2f1ec", GND: "#f2f1ec", SDA: "#6f9fb3", SCL: "#6f9fb3" };
+      tip.innerHTML = `<b>${hm && hm.userData.ref ? hm.userData.ref + " · " : ""}${ref}</b><span>${hm && hm.userData.pkg ? hm.userData.pkg : ""}</span>` +
+        (hm && hm.userData.nets && hm.userData.nets.length ? `<i>${hm.userData.nets.map(n => `<em style="--c:${NC[n] || "#a3a19b"}">${n}</em>`).join("")}</i>` : "") +
+        `<small>${focusRef === ref ? "click · details" : "click · focus"}</small>`;
+      tip.style.left = (e.clientX - r.left + 14) + "px"; tip.style.top = (e.clientY - r.top + 14) + "px";
+      tip.style.display = "block";
+    } else tip.style.display = "none";
+  }
+  function circuitClick(e) {
+    const ref = partAt(e);
+    if (!ref) return;
+    if (focusRef !== ref) focusPart(ref);
+    else if (detailOpen) closeDetail();
+    else openDetail();
+  }
+
+  // fetching: the part blinks blue/white (emissive shader on its package) while the run is in progress
+  function beginFetch(ref) { fetchingRef = ref; fetchUntil = performance.now() + 20000; ensureOnBoard(ref); setView("pcb"); resize(); }
+  function endFetch() { fetchingRef = null; }
+  function blinkFetching() {
+    if (!fetchingRef) return;
+    if (performance.now() > fetchUntil || !board) { endFetch(); return; }
+    const m = board.compMeshes.find(x => x.userData.mpn === fetchingRef);
+    if (!m) return;
+    const on = REDUCE || Math.floor(clock.elapsedTime * 2) % 2 === 0;   // hard 1 Hz blink, no fade
+    const col = new THREE.Color(on ? 0xe8430c : 0x000000);
+    m.traverse(o => setGlow(o, col.getHex()));
+  }
+
+  // floating texts on the focused part: one tag per pin with a leader line, and a stacked spec tag on the body
+  const PIN_TEXT = (pin, model) => {
+    if (pin.role === "supply") return `${pin.number} ${pin.name} · ${model.rail.voltage} V`;
+    if (pin.role === "ground") return `${pin.number} ${pin.name} · 0 V`;
+    if (pin.role === "i2c_sda") return `${pin.number} ${pin.name} · GPIO${model.sda.gpio}`;
+    if (pin.role === "i2c_scl") return `${pin.number} ${pin.name} · GPIO${model.scl.gpio}`;
+    if (pin.role === "address") { const s = model.straps.find(x => x.pin === pin.name); return `${pin.number} ${pin.name} → ${s ? (s.level === "SUPPLY" ? "3V3" : s.level) : "?"} = 0x${model.address.toString(16).toUpperCase()}`; }
+    return `${pin.number} ${pin.name} · NC`;
+  };
+  function updateLabels() {
+    const box = $("labels"), ring = $("focusRing"), svg = $("leaders");
+    if (!focusRef || detailOpen) { if (box.innerHTML) box.innerHTML = ""; if (svg.innerHTML) svg.innerHTML = ""; ring.style.display = "none"; return; }
+    const w = stage.clientWidth, h = stage.clientHeight;
+    const toScreen = v => { const p = v.clone().project(camera); return { x: (p.x + 1) / 2 * w, y: (1 - p.y) / 2 * h }; };
+    const center = partAnchor(focusRef), cs = toScreen(center);
+    const model = PARTDATA.circuitFor("TMP117", currentMutate), rec = PARTDATA.recorded("TMP117");
+    const items = [];
+    const part = viewMode === "pcb" && board ? board.compMeshes.find(m => m.userData.mpn === focusRef) : null;
+    if (part && focusRef === "TMP117" && part.userData.pads) {
+      part.userData.pads.forEach((pad, i) => {
+        const pin = model.pins[i]; if (!pin) return;
+        const a = toScreen(part.localToWorld(new THREE.Vector3(pad.x, (part.userData.height || 0.2), pad.z)));
+        let dx = a.x - cs.x, dy = a.y - cs.y; const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+        items.push({ t: PIN_TEXT(pin, model), ax: a.x, ay: a.y, lx: a.x + dx * 90, ly: a.y + dy * 46, hot: pin.role === "address" && currentMutate === "flip-strap" });
+      });
+    }
+    if (focusRef === "TMP117") items.push({ t: `TMP117 · TEMP °C · CONV ${rec.timings.conversion_time_ms} MS · ${rec.supply.min_v}–${rec.supply.max_v} V · 0x${model.address.toString(16).toUpperCase()}`,
+                                            ax: cs.x, ay: cs.y - 18, lx: cs.x, ly: cs.y - 130, tag: true });
+    if (box.childElementCount !== items.length) box.innerHTML = items.map(() => '<div class="label3d"></div>').join("");
+    let lines = "";
+    items.forEach((it, i) => {
+      const el = box.children[i];
+      el.textContent = it.t; el.style.display = "block"; el.className = "label3d" + (it.tag ? " tag" : "") + (it.hot ? " hot" : "");
+      el.style.left = it.lx + "px"; el.style.top = it.ly + "px";
+      lines += `<line x1="${it.ax}" y1="${it.ay}" x2="${it.lx}" y2="${it.ly}"/><rect x="${it.ax - 2.5}" y="${it.ay - 2.5}" width="5" height="5"/>`;
+    });
+    svg.innerHTML = lines;
+    ring.style.display = "none";
+  }
+  // hover: orange corner brackets lock onto the part under the pointer
+  let ringFor = null;
+  function updateHoverRing() {
+    const r = $("hoverRing");
+    if (hovered !== ringFor) { ringFor = hovered; r.classList.remove("pop"); void r.offsetWidth; if (hovered) r.classList.add("pop"); }
+    if (!hovered || focusRef === (hovered.userData && hovered.userData.mpn)) { r.style.display = "none"; return; }
+    const box = new THREE.Box3().setFromObject(hovered), w = stage.clientWidth, h = stage.clientHeight;
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const x of [box.min.x, box.max.x]) for (const y of [box.min.y, box.max.y]) for (const z of [box.min.z, box.max.z]) {
+      const p = new THREE.Vector3(x, y, z).project(camera), sx = (p.x + 1) / 2 * w, sy = (1 - p.y) / 2 * h;
+      x0 = Math.min(x0, sx); y0 = Math.min(y0, sy); x1 = Math.max(x1, sx); y1 = Math.max(y1, sy);
+    }
+    const pad = 8;
+    Object.assign(r.style, { display: "block", left: (x0 - pad) + "px", top: (y0 - pad) + "px", width: (x1 - x0 + pad * 2) + "px", height: (y1 - y0 + pad * 2) + "px" });
+  }
+
+  // detail window: three tabs. Overview (stat tiles + two small charts), Pins and bus (pin table, address map, registers),
+  // Run and ledger (the kit run output). Charts: one hue each, direct labels, hover titles; colour marks identity, text stays ink.
+  const NETCOL = { "3V3": "currentColor", GND: "currentColor", SDA: "#2f6f86", SCL: "#2f6f86" };
+  const NETPAT = { "3V3": "thick", GND: "dashed", SDA: "solid", SCL: "dotted" };
+  function netSwatch(net) {
+    if (!net) return '<span class="nsw nc" title="not connected"></span><span class="dimtx">nc</span>';
+    return `<span class="nsw ${NETPAT[net] || "solid"}" style="--c:${NETCOL[net] || "#a3a19b"}" title="${net} · ${NETPAT[net] || "solid"} line"></span>${net}`;
+  }
+  function detailTabs() { return `<div class="tabs" role="tablist"><button class="xp" data-expand title="Expand to the centre">${$("detailPanel").classList.contains("wide") ? "▸" : "◂"}</button><button data-tab="ov" class="on">Overview</button><button data-tab="pins">Pins · bus</button><button data-tab="run">Run · ledger</button></div>`; }
+  function setDetail(html) {
+    $("detailBody").innerHTML = html;
+    const q = new URLSearchParams(location.search);
+    showTab(q.get("tab") || "ov"); if (q.has("wide")) { $("detailPanel").classList.add("wide"); setChrome(); }
+  }
+  // live content (latest run, or the parts library) goes into the Overview tab; the recorded sample keeps all three
+  const liveDetail = (ref, inner) => detailTabs() + `<section data-pane="ov"><div class="dh"><b>${esc(ref)}</b></div>${inner}</section><section data-pane="pins" hidden><div class="dimtx">Pin table comes with the recorded sample only.</div></section>`;
+  async function refreshDetail(ref) {
+    const fault = faultRuns.get(ref);
+    if (fault) {
+      setDetail(liveDetail(ref, `<div class="hint">Latest kit run · requested fault: ${esc(fault.mutate)} · simulated bus · not the part's baseline</div>
+        <div class="fact${fault.proven ? "" : " nack"}">${esc(fault.reason || (fault.proven ? PASS_MEANS : "Not proven"))}</div>${ledgerHTML(fault.ledger, fault)}${traceHTML(fault.trace)}${factsHTML(fault.facts)}`));
+      return;
+    }
+    const run = latestRuns.get(ref);
+    if (run) {
+      setDetail(liveDetail(ref, `<div class="hint">${run.mock ? "MOCK · scripted result" : "Latest kit run · simulated bus"}</div>
+        <div class="fact">${esc(run.reason || (run.proven ? PASS_MEANS : "Not proven"))}</div>${traceHTML(run.trace)}${factsHTML(run.facts)}`));
+      return;
+    }
+    const customerKey = activeKey();
+    if (customerKey) {
+      $("detailBody").textContent = "Reading the parts library…";
+      const part = await window.WorkstationAPI.createClient(customerKey).part(ref).then(body => body.part).catch(() => null);
+      if (!detailOpen || focusRef !== ref || activeKey() !== customerKey || latestRuns.has(ref)) return;
+      if (part) {
+        setDetail(liveDetail(ref, `<div class="hint">Library · ${esc(part.maker || "manufacturer unknown")} · ${esc(part.status)}</div>
+          <div class="fact">${esc(part.gate?.verdict || part.status_reason)}</div>${traceHTML(part.gate?.trace)}${factsHTML(window.WorkstationAPI.partFacts(part))}`));
+        return;
+      }
+    }
+    setDetail(detailHTML(ref).replace("</div>", "</div>" + (customerKey ? '<div class="hint">No live details for this part · recorded sample below.</div>' : "")));
+  }
+
+  function detailHTML(ref) {
+    const model = PARTDATA.circuitFor(kitMpn(), currentMutate);
+    const hex = n => "0x" + n.toString(16).toUpperCase().padStart(2, "0");
+    const row = (k, v) => `<tr><th>${k}</th><td>${v}</td></tr>`;
+    const tabs = `<div class="tabs" role="tablist"><button class="xp" data-expand title="Expand to the centre">${$("detailPanel").classList.contains("wide") ? "▸" : "◂"}</button><button data-tab="ov" class="on">Overview</button><button data-tab="pins">Pins · bus</button><button data-tab="run">Run · ledger</button></div>`;
+    if (ref === kitMpn() || ref === "TMP117") {
+      const rec = PARTDATA.recorded("TMP117"), flipped = currentMutate === "flip-strap";
+      const vmax = 6, pct = v => (v / vmax * 100).toFixed(2) + "%";
+      const tmax = 16, tp = v => (v / tmax * 100).toFixed(2) + "%";
+      const supply = `<div class="viz"><div class="viz-h">Supply range · V</div>
+        <div class="strip" title="Operating supply ${rec.supply.min_v} to ${rec.supply.max_v} V">
+          <div class="band" style="left:${pct(rec.supply.min_v)};width:${pct(rec.supply.max_v - rec.supply.min_v)}"></div>
+          <div class="mark" style="left:${pct(model.rail.voltage)};--c:${NETCOL["3V3"]}" title="This circuit's rail: ${model.rail.voltage} V"><span>3V3 rail</span></div>
+        </div>
+        <div class="ticks">${[0, 1, 2, 3, 4, 5, 6].map(v => `<span style="left:${pct(v)}">${v}</span>`).join("")}</div>
+        <div class="ends"><span style="left:${pct(rec.supply.min_v)}">${rec.supply.min_v}</span><span style="left:${pct(rec.supply.max_v)}">${rec.supply.max_v}</span></div></div>`;
+      const timing = `<div class="viz"><div class="viz-h">Timing · ms</div>
+        ${[["Power-up", rec.timings.power_up_ms], ["Conversion", rec.timings.conversion_time_ms]].map(([k, v]) => `<div class="hbar" title="${k}: ${v} ms"><span class="hk">${k}</span><span class="track"><span class="fill" style="width:${tp(v)}"></span></span><span class="hv">${v}</span></div>`).join("")}</div>`;
+      const ex = rec.worked_examples, ok = flipped ? 0 : ex;
+      const proof = `<div class="viz"><div class="viz-h">Datasheet examples on this run · ${ok} / ${ex}</div>
+        <div class="cells">${Array.from({ length: ex }, (_, i) => `<span class="${i < ok ? "on" : ""}" title="Example ${i + 1}: ${i < ok ? "decoded" : "not reached"}"></span>`).join("")}</div>
+        <div class="dimtx">${flipped ? "First contact failed: firmware calls 0x48, the circuit answers " + hex(model.address) + "." : "Decoded through the simulated bus."}</div></div>`;
+      const ov = `<section data-pane="ov">
+        <div class="dh"><b>${ref}</b><span>${rec.manufacturer} · I2C temperature sensor</span></div>
+        <a class="src" href="${rec.datasheet_url}" target="_blank" rel="noopener"><span class="src-k">● Datasheet found</span><b>${rec.datasheet_url.replace(/^https?:\/\//, "")}</b><span class="src-m">Rev ${rec.datasheet_revision.split(",")[0]} · fetched ${rec.fetched_at} · found and read through Keenable</span><span class="src-f">Read from it: supply · addresses · registers · timing · ${rec.worked_examples} worked examples</span></a>
+        <div class="tiles">
+          <div class="tile" style="--c:${NETCOL["3V3"]}"><span>Supply</span><b>${rec.supply.min_v}–${rec.supply.max_v}<small> V</small></b></div>
+          <div class="tile" style="--c:${NETCOL.SDA}"><span>Address</span><b>${hex(model.address)}</b></div>
+          <div class="tile" style="--c:var(--accent)"><span>Conversion</span><b>${rec.timings.conversion_time_ms}<small> ms</small></b></div>
+        </div>${supply}${timing}${proof}
+        <div class="dimtx" style="margin-top:10px">${rec.source} · simulated bus, not silicon</div></section>`;
+      const strapLv = { 0x48: "GND", 0x49: "V+", 0x4a: "SDA", 0x4b: "SCL" };
+      const amap = `<div class="viz"><div class="viz-h">I2C address map · ADD0 strap</div>
+        <div class="amap">${rec.i2c_addresses.map(a => `<span class="${a === model.address ? "cur" : ""} ${model.firmware && a === model.firmware.address ? "fw" : ""}" title="${hex(a)} when ADD0 → ${strapLv[a] || "?"}${a === model.address ? " · this circuit" : ""}${model.firmware && a === model.firmware.address ? " · firmware calls this" : ""}"><b>${hex(a)}</b><i>${strapLv[a] || ""}</i></span>`).join("")}</div>
+        <div class="amap-key"><span><i class="k cur"></i>circuit answers</span><span><i class="k fw"></i>firmware calls</span></div></div>`;
+      const pins = `<section data-pane="pins" hidden>
+        <table class="pins"><tr><th>#</th><th>Pin</th><th>Net</th><th>Role</th></tr>
+          ${model.pins.map(pn => `<tr class="${flipped && pn.role === "address" ? "bad" : ""}"><td>${pn.number}</td><td><b>${pn.name}</b></td><td>${netSwatch(pn.net)}</td><td class="dimtx">${pn.role.replace("i2c_", "I2C ")}</td></tr>`).join("")}</table>
+        ${amap}
+        <div class="viz"><div class="viz-h">Registers (sample)</div><table><tr><th>Name</th><th>Addr</th><th>Reset</th></tr>
+          <tr><td>Temp_Result</td><td>0x00</td><td>0x8000</td></tr><tr><td>Configuration</td><td>0x01</td><td>0x0220</td></tr></table></div></section>`;
+      return tabs + ov + pins;
+    }
+    const part = model.passives.find(p => p.ref === ref);
+    const val = part ? (part.value >= 1e3 ? part.value / 1e3 + " kΩ" : Math.round(part.value * 1e9) + " nF") : "";
+    const ov = `<section data-pane="ov"><div class="dh"><b>${ref}</b><span>${part ? part.purpose : "module"} · ${val}</span></div>
+      <div class="tiles"><div class="tile" style="--c:var(--accent)"><span>Value</span><b>${val || "—"}</b></div><div class="tile" style="--c:${NETCOL["3V3"]}"><span>Package</span><b>${part ? "0603" : "module"}</b></div></div>
+      <div class="dimtx">${part && part.purpose === "pullup" ? "Holds the bus line high when nobody drives it." : part ? "Decouples the supply pin." : "The MCU that runs the generated driver."}</div></section>`;
+    const pins = `<section data-pane="pins" hidden><table class="pins"><tr><th>End</th><th>Net</th></tr>
+      ${part ? `<tr><td>A</td><td>${netSwatch(part.a)}</td></tr><tr><td>B</td><td>${netSwatch(part.b)}</td></tr>` : `<tr><td>SDA</td><td>${netSwatch("SDA")}</td></tr><tr><td>SCL</td><td>${netSwatch("SCL")}</td></tr>`}</table></section>`;
+    return tabs + ov + pins;
+  }
+  function showTab(t) {
+    const p = $("detailPanel");
+    p.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === t));
+    p.querySelectorAll("#detailBody [data-pane]").forEach(s => { s.hidden = s.dataset.pane !== t; });
+    $("detailRun").style.display = t === "run" ? "" : "none";
+    const body = $("detailBody"); body.classList.remove("tabin"); void body.offsetWidth; body.classList.add("tabin");
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("#detailPanel .tabs button"); if (!b) return;
+    if (b.hasAttribute("data-expand")) { const w = $("detailPanel").classList.toggle("wide"); b.textContent = w ? "▸" : "◂"; b.title = w ? "Back to the side" : "Expand to the centre"; setChrome(); return; }
+    showTab(b.dataset.tab); });
+
+  // ---------- polish: sizing, dimming, first contact, cursor ----------
+  const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // keep the canvas sized to the stage while the side panels animate in and out
+  if (window.ResizeObserver) new ResizeObserver(() => resize()).observe(stage);
+  // a part: flat ink shading (palette colour, stipple shadow) and hard outlines; visibility is point ink
+  function inkify(m) {
+    const u = m.userData.ink = { value: 0 };
+    const sc = m.userData.scan = { value: 0 };
+    const meshes = []; m.traverse(o => { if (o.isMesh) meshes.push(o); });
+    for (const o of meshes) {
+      const mat = o.material;
+      if (!mat || Array.isArray(mat)) continue;
+      if (mat.map || mat.transparent) { o.material = mat.clone(); inkPatch(o.material, u, boardPlate); continue; }   // markings keep their texture
+      const lum = mat.color ? 0.2126 * mat.color.r + 0.7152 * mat.color.g + 0.0722 * mat.color.b : 1;
+      o.material = nprMaterial(mat.color ? mat.color.getHex() : 0xe9e6df, u, boardPlate, sc);
+      const lm = new THREE.LineBasicMaterial({ color: lum > 0.3 ? 0x0e0e0e : 0x8a8781 });
+      inkPatch(lm, u, boardPlate);
+      o.add(new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry, 25), lm));
+    }
+  }
+  let inkTick = -1;
+  function applyDim(dt) {
+    if (!board) return;
+    if (board.traceInk && board.traceNets && !intro) {
+      const src = hovered || (focusRef ? board.compMeshes.find(m => m.userData.mpn === focusRef) : null);
+      const act = src && src.userData.nets && src.userData.nets.length ? new Set(src.userData.nets) : null;
+      board.traceInk.forEach((u, i) => { const want = !act || act.has(board.traceNets[i]) ? 1 : 0.14; u.value = REDUCE ? want : u.value + (want - u.value) * 0.3; });
+    }
+    if (!board.plated) { board.plated = true; boardGroup.children.forEach(ch => { if (board.compMeshes.includes(ch)) return; ch.traverse(o => { if (o.material) [].concat(o.material).forEach(mm => { if (!mm.userData.own) inkPatch(mm, ONE, boardPlate); }); }); }); }
+    const tick = Math.floor(clock.elapsedTime * 12), stepNow = tick !== inkTick; inkTick = tick;
+    for (const m of board.compMeshes) {
+      if (!m.userData.ink) inkify(m);
+      const hov = m === hovered && m.userData.mpn !== focusRef;           // hover: lift and an orange outline
+      m.position.y = m.userData.base + (hov ? 0.08 : 0);
+      if (m.userData.hov !== hov) { m.userData.hov = hov; m.traverse(o => { if (o.isLineSegments && o.material && o.material.color) { if (o.userData.c0 == null) o.userData.c0 = o.material.color.getHex(); o.material.color.setHex(hov ? 0xe8430c : o.userData.c0); } }); }
+      if (m.userData.scan) m.userData.scan.value = (fetchingRef && m.userData.kind === "sensor") || (intro && m.userData.kind === "sensor") ? 1 : 0;
+      const want = introHidden.has(m) ? 0 : focusRef && m.userData.mpn !== focusRef ? 0.22 : 1, u = m.userData.ink;
+      if (REDUCE || SETTLE) { u.value = want; continue; }
+      if (stepNow && u.value !== want) u.value = u.value < want ? Math.min(want, u.value + 0.2) : Math.max(want, u.value - 0.26);
+    }
+  }
+  // first contact: one ring expands from the part when a run proves it
+  function ackPulse(ref) {
+    const el = $("ackRing"); if (!el || REDUCE) return;
+    const a = partAnchor(ref).project(camera), w = stage.clientWidth, h = stage.clientHeight;
+    el.style.left = ((a.x + 1) / 2 * w) + "px"; el.style.top = ((1 - a.y) / 2 * h) + "px";
+    el.classList.remove("go"); void el.offsetWidth; el.classList.add("go");
+  }
+  dom.addEventListener("pointerdown", () => { dom.style.cursor = "grabbing"; });
+  dom.addEventListener("pointerup", e => hoverAt(e));
+
+  // ======== round 4: flat ink shading, floating windows, toolbar, morph, instrument motifs ========
+  const ONE = { value: 1 }, boardPlate = { value: 1 }, schemPlate = { value: 0 };
+  // point-ink visibility for any built-in material: dots on a 4 px grid, never alpha
+  function inkPatch(mat, uInk, uPlate) {
+    mat.onBeforeCompile = sh => {
+      sh.uniforms.uInk = uInk; sh.uniforms.uPlate = uPlate;
+      sh.fragmentShader = "uniform float uInk;\nuniform float uPlate;\n" + sh.fragmentShader.replace("#include <dithering_fragment>",
+        "#include <dithering_fragment>\n{ vec2 c = mod(gl_FragCoord.xy, 4.0) - 2.0; if (length(c) > sqrt(uInk * uPlate) * 2.9) discard; }");
+    };
+    mat.needsUpdate = true;
+  }
+  // flat ink shading: one palette colour, shadow drawn as stipple density in 4 hard steps (no smooth gradient)
+  const LIGHT = new THREE.Vector3(-0.45, 1, 0.35).normalize();
+  function nprMaterial(baseHex, uInk, uPlate, uScan) {
+    const base = new THREE.Color(baseHex);
+    const lum = 0.2126 * base.r + 0.7152 * base.g + 0.0722 * base.b;
+    return new THREE.ShaderMaterial({
+      uniforms: { uBase: { value: base }, uDot: { value: new THREE.Color(lum > 0.3 ? 0x0e0e0e : 0x6b6964) }, uLight: { value: LIGHT },
+                  uInk: uInk, uPlate: uPlate, uScan: uScan || { value: 0 }, uTime: TIME, uTint: { value: new THREE.Color(0xe8430c) }, uTintAmt: { value: 0 } },
+      vertexShader: "varying vec3 vN; varying vec3 vW;" + String.fromCharCode(10) + "void main() { vN = normalize(mat3(modelMatrix) * normal); vW = (modelMatrix * vec4(position, 1.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: [
+        "uniform vec3 uBase; uniform vec3 uDot; uniform vec3 uLight; uniform float uInk; uniform float uPlate; uniform vec3 uTint; uniform float uTintAmt; uniform float uScan; uniform float uTime;",
+        "varying vec3 vN; varying vec3 vW;",
+        "void main() {",
+        "  vec2 c = mod(gl_FragCoord.xy, 4.0) - 2.0;",
+        "  if (length(c) > sqrt(uInk * uPlate) * 2.9) discard;",
+        "  float d = dot(normalize(vN), uLight);",
+        "  float shade = d > 0.8 ? 0.0 : d > 0.45 ? 0.18 : d > 0.1 ? 0.42 : 0.75;",
+        "  vec2 c2 = mod(gl_FragCoord.xy + 2.0, 4.0) - 2.0;",
+        "  float dotOn = step(length(c2), sqrt(shade) * 2.2);",
+        "  vec3 col = mix(mix(uBase, uTint, uTintAmt), uDot, dotOn);",
+        "  if (uScan > 0.5) { float b = fract(vW.z * 2.4 - uTime * 1.3); if (b < 0.08) col = mix(col, uTint, 0.92); if (b > 0.08 && b < 0.1) col = vec3(0.95); }",
+        "  gl_FragColor = vec4(col, 1.0);",
+        "  #include <colorspace_fragment>",
+        "}"].join("\n"),
+    });
+  }
+  function setGlow(o, hex) {
+    if (!o.material) return;
+    const u = o.material.uniforms;
+    if (u && u.uTintAmt) { u.uTintAmt.value = hex ? (hex === 0xe8430c ? 1 : 0.5) : 0; }
+    else if (o.material.emissive) o.material.emissive.setHex(hex);
+  }
+
+  // ---- morph between the plates: the scheme and the board dissolve into each other as point ink ----
+  let morph = null;
+  function startMorph(to) { morph = { t: 0, to }; }
+  function updateMorph(dt) {
+    if (morph) {
+      morph.t = Math.min(1, morph.t + dt / 0.7);
+      const t = morph.t, e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      boardPlate.value = morph.to === "pcb" ? e : 1 - e;
+      schemPlate.value = morph.to === "pcb" ? 1 - e : e;
+      if (REDUCE || morph.t >= 1) morph = null;
+    } else {
+      boardPlate.value = viewMode === "pcb" ? 1 : 0;
+      schemPlate.value = viewMode === "schematic" ? 1 : 0;
+    }
+  }
+  function wipe() {
+    const w = $("wipe"); if (!w || REDUCE) return;
+    w.classList.remove("go"); void w.offsetWidth; w.classList.add("go");
+  }
+
+  // ---- floating windows and the toolbar ----
+  const lp = document.querySelector(".layout > aside.panel:not(.right)");
+  lp.id = "leftPanel";
+  const folds = lp.querySelectorAll("details.fold");
+  folds.forEach(d => { d.open = true; });
+  const firstSec = lp.querySelector(".pb > .sec");
+  const plan = folds[2];
+  // the plan summary and its rows move from the old right panel into the Import window
+  [document.querySelector(".layout > aside.panel.right .ph[style]"), document.querySelector(".sum"), $("pkgCard"), $("rows")].forEach(el => { if (el) plan.appendChild(el); });
+  const groupsOf = { import: [firstSec, plan], settings: [folds[0]], break: [folds[1]] };
+  const titles = { import: "Import · part and plan", settings: "Settings · key and mode", break: "Break it · on purpose" };
+  let leftOpen = null;
+  function openLeft(sec) {
+    if (leftOpen === sec) { closeLeft(); return; }
+    leftOpen = sec;
+    for (const [k, els] of Object.entries(groupsOf)) els.forEach(el => { if (el) el.style.display = k === sec ? "" : "none"; });
+    lp.querySelector(".ph span").textContent = titles[sec];
+    lp.classList.remove("open"); void lp.offsetWidth; lp.classList.add("open");
+    document.querySelectorAll("#toolbar [data-panel]").forEach(b => b.classList.toggle("on", b.dataset.panel === sec));
+  }
+  function closeLeft() { leftOpen = null; lp.classList.remove("open"); document.querySelectorAll("#toolbar [data-panel]").forEach(b => b.classList.remove("on")); }
+  document.querySelectorAll("#toolbar [data-panel]").forEach(b => b.onclick = () => { if (focusRef) unfocus(); openLeft(b.dataset.panel); });
+  $("tbPart").addEventListener("input", e => { $("mpn").value = e.target.value; });
+  $("mpn").addEventListener("input", e => { $("tbPart").value = e.target.value; });
+  $("tbRun").onclick = () => { closeLeft(); $("run").click(); };
+  window.addEventListener("keydown", e => { if (e.key === "Escape" && leftOpen) { closeLeft(); e.stopImmediatePropagation(); } }, true);
+  // notices float over the stage; the kit output lives in the focused part's window
+  stage.appendChild($("notice"));
+  const runWrap = document.createElement("div"); runWrap.className = "pb"; runWrap.id = "detailRun";
+  runWrap.innerHTML = '<div class="sec2">Kit run · this part</div>'; runWrap.appendChild($("runOut"));
+  const agentPromptNode = document.createElement("details");
+  agentPromptNode.className = "fold"; agentPromptNode.id = "agent-prompt"; agentPromptNode.hidden = true;
+  runWrap.appendChild(agentPromptNode);
+  $("detailPanel").appendChild(runWrap);
+
+  // ---- instrument motifs: crosshair, status strip, clock ----
+  const xh = $("xhair");
+  dom.addEventListener("pointermove", e => {
+    const r = stage.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    xh.style.display = "block"; xh.children[0].style.top = y + "px"; xh.children[1].style.left = x + "px";
+    const g = groundAt(e); if (g) $("sCoord").textContent = `X ${g.x.toFixed(2).padStart(6, " ")} · Z ${g.z.toFixed(2).padStart(6, " ")}`;
+  });
+  dom.addEventListener("pointerleave", () => { xh.style.display = "none"; });
+  let chromeAt = 0;
+  function updateChrome() {
+    const now = performance.now(); if (now - chromeAt < 120) return; chromeAt = now;
+    $("sZoom").textContent = "ZOOM " + Math.round(22 / view.zoom * 100) + "%";
+    $("sView").textContent = "VIEW " + (viewMode === "pcb" ? "3D" : "SCHEME") + (morph ? " ▸" : "");
+    $("sParts").textContent = "PARTS " + (board ? board.compMeshes.length : 0);
+    $("sState").textContent = fetchingRef ? "FETCHING " + fetchingRef : focusRef ? "FOCUS " + focusRef : "IDLE";
+    $("sState").classList.toggle("hot", !!fetchingRef);
+    $("sClock").textContent = new Date().toTimeString().slice(0, 8);
+    $("srcCard").classList.toggle("on", (intro && intro.t > 0.6) || !!fetchingRef);
+  }
+
+  // ======== round 6: landing → workstation: place the part, scan it, build the example circuit, pull back ========
+  const TIME = { value: 0 };
+  const introHidden = new Set();
+  let intro = null;
+  function introPrime() {   // after a (re)build during the intro: only the part is visible, no wires yet
+    if (!board) return;
+    introHidden.clear();
+    for (const m of board.compMeshes) if (m.userData.kind !== "sensor") introHidden.add(m);
+    board.traceInk.forEach(u => { u.value = 0; });
+  }
+  function startIntro(mpn) {
+    intro = { t: 0, mpn, pulled: false };
+    if (viewMode !== "pcb") setView("pcb");
+    renderPlan();
+    const part = board && board.compMeshes.find(m => m.userData.kind === "sensor");
+    if (part) {
+      const c = part.getWorldPosition(new THREE.Vector3());
+      target.look.set(c.x, 0, c.z); target.elev = 1.05; target.ry = 0.32; target.zoom = 6;
+      view.look.copy(target.look); view.zoom = 3.2; view.elev = 1.5; view.ry = 0;   // start close and flat, then settle into the tilt
+    }
+    setHint(mpn + " · placed · scanning the datasheet");
+  }
+  function updateIntro(dt) {
+    TIME.value = clock.elapsedTime;
+    if (!intro || !board) return;
+    intro.t += dt;
+    const t = intro.t, n = board.traceInk.length;
+    // 0.0–1.4 s: the part alone, scanning. 1.4–3.8 s: the example circuit builds, wire by wire, parts as the wiring reaches them.
+    const k = Math.min(1, Math.max(0, (t - 1.4) / 2.4)), done = k * n, shown = Math.floor(done);
+    board.traceInk.forEach((u, i) => { u.value = i < shown ? 1 : i === shown ? Math.round((done - shown) * 5) / 5 : 0; });
+    const others = board.compMeshes.filter(m => m.userData.kind !== "sensor");
+    others.forEach((m, i) => { if (k >= (i + 1) / (others.length + 1)) introHidden.delete(m); });
+    if (t > 1.4 && t < 1.5) setHint(intro.mpn + " · building an example circuit");
+    if (t > 4.0 && !intro.pulled) { intro.pulled = true; applyCamera(); setHint(intro.mpn + " · example circuit · running the gate"); }
+    if (t > 4.6) { intro = null; introHidden.clear(); board.traceInk.forEach(u => { u.value = 1; }); }
+  }
+
+  // ======== landing v2: traces grow out of the chip's pins (space colonization, 45°, 1 px); Run fires pulses into the chip ========
+  let ldBurstOn = false;
+  function ldBurst() { ldBurstOn = true; }
+  function landingGrow() {
+    const cv = $("ldGrow"), ctx = cv.getContext("2d"), ld = $("landing"), DPR = Math.min(devicePixelRatio || 1, 2);
+    let W = 0, H = 0, nodes = [], maxDepth = 0, revealStart = 0, leaves = [], pulses = [], lastTick = -1;
+    const DIRS = Array.from({ length: 8 }, (_, i) => [Math.round(Math.cos(i * Math.PI / 4) * 1e6) / 1e6, Math.round(Math.sin(i * Math.PI / 4) * 1e6) / 1e6]);
+    const snap = (dx, dy) => { let b = DIRS[0], bd = -2; for (const d of DIRS) { const v = d[0] * dx + d[1] * dy; if (v > bd) { bd = v; b = d; } } return b; };
+    function grow() {
+      const r = ld.getBoundingClientRect(); W = r.width; H = r.height;
+      cv.width = W * DPR; cv.height = H * DPR; ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      const box = el => { const b = el.getBoundingClientRect(); return [b.left - r.left, b.top - r.top, b.width, b.height]; };
+      const chip = box($("ldForm")), avoid = [chip, box(document.querySelector(".ld2-title")), box(document.querySelector(".ld2-sub")), box(document.querySelector(".ce-tag"))].map(([x, y, w, h]) => [x - 22, y - 16, w + 44, h + 32]);
+      const inAvoid = (x, y) => avoid.some(([ax, ay, aw, ah]) => x > ax && x < ax + aw && y > ay && y < ay + ah);
+      const [cx0, cy0, cw, ch] = chip;
+      nodes = [];
+      for (let x = cx0 + 13; x < cx0 + cw - 10; x += 26) nodes.push({ x: Math.round(x), y: Math.round(cy0 - 10), p: -1, d: 0 }, { x: Math.round(x), y: Math.round(cy0 + ch + 10), p: -1, d: 0 });
+      for (let y = cy0 + 13; y < cy0 + ch - 10; y += 26) nodes.push({ x: Math.round(cx0 - 10), y: Math.round(y), p: -1, d: 0 }, { x: Math.round(cx0 + cw + 10), y: Math.round(y), p: -1, d: 0 });
+      let att = [];
+      for (let i = 0; i < 380; i++) { const x = 24 + Math.random() * (W - 48), y = 56 + Math.random() * (H - 112); if (!inAvoid(x, y)) att.push({ x, y }); }
+      const DI = 200, DK = 12, STEP = 11;
+      for (let k = 0; k < 500 && nodes.length < 2400; k++) {
+        const pull = new Map();
+        for (const a of att) {
+          let best = -1, bd = DI * DI;
+          for (let i = 0; i < nodes.length; i++) { const dx = a.x - nodes[i].x, dy = a.y - nodes[i].y, d = dx * dx + dy * dy; if (d < bd) { bd = d; best = i; } }
+          if (best < 0) continue;
+          const v = pull.get(best) || [0, 0], len = Math.sqrt(bd) || 1; v[0] += (a.x - nodes[best].x) / len; v[1] += (a.y - nodes[best].y) / len; pull.set(best, v);
+        }
+        if (!pull.size) break;
+        for (const [i, v] of pull) {
+          const n = nodes[i], d = snap(v[0], v[1]), x = Math.round(n.x + d[0] * STEP), y = Math.round(n.y + d[1] * STEP);
+          if (inAvoid(x, y) || nodes.some(m => Math.abs(m.x - x) < 2 && Math.abs(m.y - y) < 2)) continue;
+          nodes.push({ x, y, p: i, d: n.d + 1 });
+        }
+        att = att.filter(a => !nodes.some(n => (a.x - n.x) ** 2 + (a.y - n.y) ** 2 < DK * DK));
+      }
+      maxDepth = nodes.reduce((m, n) => Math.max(m, n.d), 0);
+      const hc = new Uint8Array(nodes.length); for (const n of nodes) if (n.p >= 0) hc[n.p] = 1;
+      leaves = nodes.map((n, i) => i).filter(i => !hc[i] && nodes[i].d > 3);
+      revealStart = performance.now(); pulses = [];
+    }
+    const pathTo = i => { const o = []; while (i >= 0) { o.push(nodes[i]); i = nodes[i].p; } return o; };   // from a leaf to the chip
+    function draw(now) {
+      if (ld.style.display === "none") return;
+      const tick = Math.floor(now / (1000 / 14)), reveal = REDUCE ? Infinity : Math.floor((now - revealStart) / (1000 / 14)) * 3;
+      ctx.clearRect(0, 0, W, H);
+      ctx.strokeStyle = "#f2f1ec"; ctx.lineWidth = 1; ctx.beginPath();
+      for (const n of nodes) { if (n.p < 0 || n.d > reveal) continue; const p = nodes[n.p]; ctx.moveTo(p.x + .5, p.y + .5); ctx.lineTo(n.x + .5, n.y + .5); }
+      ctx.stroke();
+      if (reveal >= maxDepth) for (const i of leaves) {
+        const n = nodes[i];
+        if (i % 4 === 0) { ctx.fillStyle = "#f2f1ec"; ctx.fillRect(n.x - 3, n.y - 3, 6, 6); }
+        else { ctx.beginPath(); ctx.arc(n.x + .5, n.y + .5, 3.5, 0, Math.PI * 2); ctx.fillStyle = "#0e0e0e"; ctx.fill(); ctx.stroke(); }
+      }
+      if (!REDUCE && tick !== lastTick && reveal >= maxDepth && leaves.length) {
+        lastTick = tick;
+        const spawn = ldBurstOn ? 5 : (Math.random() < 0.14 ? 1 : 0);
+        for (let k = 0; k < spawn; k++) pulses.push({ path: pathTo(leaves[(Math.random() * leaves.length) | 0]), i: 0 });
+        pulses.forEach(p => p.i += ldBurstOn ? 3 : 1); pulses = pulses.filter(p => p.i < p.path.length);
+      }
+      ctx.fillStyle = ldBurstOn ? "#e8430c" : "#f2f1ec";
+      for (const p of pulses) { const n = p.path[p.i]; ctx.fillRect(n.x - 3, n.y - 3, 7, 7); }
+      requestAnimationFrame(draw);
+    }
+    grow(); requestAnimationFrame(draw);
+    addEventListener("resize", () => { if (ld.style.display !== "none") grow(); });
+  }
+
+  // ---------- state ----------
+  let planParts = [];     // parsed from the plan text
+  let runParts = [];      // parts the kit runs have touched this session
+  const boardList = () => [...new Set([...planParts, ...runParts])];
+
+  function renderPlan() {
+    $("chips").innerHTML = boardList().map(p => `<span class="tag" title="${kindOf(p).kind}">${esc(p)}</span>`).join("");
+    buildBoard(boardList());
+    renderPlanRows();
+  }
+  function renderPlanRows() {
+    const list = planParts;
+    $("count").textContent = list.length + (list.length === 1 ? " part" : " parts");
+    $("partsHeading").title = catalogState;
+    let ok = 0, risk = 0, unk = 0;
+    const rows = list.map(p => {
+      const status = partStatus(p);
+      const s = status === "proven" ? "ok" : status === "not proven" ? "risk" : "unk";
+      if (s === "ok") ok++; else if (s === "risk") risk++; else unk++;
+      const reason = latestRuns.get(p)?.reason || catalog.get(p)?.status_reason || catalogState;
+      return `<div class="row" data-mpn="${esc(p)}" title="${esc(reason)}"><span class="mpn">${esc(p)}</span><span class="chip ${s}">${esc(status)}</span></div>`;
+    }).join("");
+    $("rows").innerHTML = list.length ? rows : '<div class="empty">Paste a plan to build the board.</div>';
+    $("sumOk").textContent = ok; $("sumRisk").textContent = risk; $("sumUnk").textContent = unk;
+  }
+  let planTimer = null;
+  $("plan").addEventListener("input", () => { clearTimeout(planTimer); planTimer = setTimeout(() => { planParts = parse($("plan").value); renderPlan(); }, 250); });
+  $("sample").onclick = () => { $("plan").value = SAMPLE; planParts = parse(SAMPLE); renderPlan(); };
+  $("clear").onclick = () => { $("plan").value = ""; planParts = []; renderPlan(); };
+  $("rows").addEventListener("click", e => {
+    const row = e.target.closest(".row"); if (!row || !board) return;
+    select(board.compMeshes.find(m => m.userData.mpn === row.dataset.mpn) || null);
+  });
+
+  // ---------- kit run: output ----------
+  function notice(text, warn) { const n = $("notice"); n.textContent = text; n.className = "notice on" + (warn ? " warn" : ""); }
+  function clearNotice() { $("notice").className = "notice"; }
+
+  const PASS_MEANS = "Firmware and wiring agree with the datasheet in simulation.";
+  function lampFor(gate) {
+    if (gate?.pass == null) return "pending";
+    return gate.pass === true ? "pass" : "fail";
+  }
+  function factsHTML(facts) {
+    return (facts || []).map(f => {
+      const url = window.WorkstationAPI.safeURL(f.source_url);
+      const link = url ? ` <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${f.page ? `source p. ${esc(f.page)}` : "source"}</a>` : "";
+      const dis = f.state === "disputed" ? ' <span class="dis">disputed</span>' : "";
+      return `<div class="fact"><span class="k">${esc(f.name)}</span> ${esc(f.value)}${dis}${link}</div>`;
+    }).join("") || '<div class="empty">No datasheet facts reported yet.</div>';
+  }
+  function traceHTML(trace) {
+    if (!trace?.length) return "";
+    const hex = n => typeof n === "number" ? "0x" + n.toString(16).padStart(2, "0") : n;
+    return `<details class="fold" open><summary>Bus trace · simulated</summary>
+      ${trace.map(e => `<div class="fact${e.ack === false ? " nack" : ""}">${esc([e.phase, e.direction, hex(e.address), e.ack === true ? "ACK" : e.ack === false ? "NACK" : "", e.bytes].filter(Boolean).join(" "))}</div>`).join("")}</details>`;
+  }
+  function ledgerHTML(ledger, { status, proven, mock, reason }) {
+    if (!ledger) return "";
+    const debited = Boolean(ledger.debit_tx || ledger.reversed);
+    const credits = esc(ledger.credits);
+    const cause = esc(ledger.cause || ledger.reason || reason || "no reason reported");
+    const line = !debited ? esc(ledger.reason || "No debit reported.") : `Debited ${credits} credits at start${mock ? " (MOCK, no real debit)" : ""}`;
+    const settlement = ledger.reversed ? `<div class="rev"${ledger.reverse_tx ? ` title="CREEM reversal ${esc(ledger.reverse_tx)}"` : ""}>Reversed ${credits} credits: ${cause}</div>`
+      : debited && status === "done" && proven ? `<div>Charged ${credits} credits${mock ? " (MOCK)" : " · debit kept"}.</div>`
+      : debited ? `<div>${status === "running" ? "Pending verdict." : "Settlement not confirmed."}</div>` : "";
+    return `<div class="ledger"><div class="deb"${ledger.debit_tx ? ` title="CREEM debit ${esc(ledger.debit_tx)}"` : ""}>${line}</div>${settlement}</div>`;
+  }
+  function provenanceHTML(provenance) {
+    const generator = provenance?.generator;
+    const reader = provenance?.reader;
+    const driver = generator?.provider && generator?.model
+      ? `Driver written by ${esc(generator.model)} · ${esc(generator.provider)}` : "Driver generator not recorded.";
+    const reading = reader?.mode === "recorded" && reader?.provider
+      ? `<div>Reader evidence: ${esc(reader.provider)} (recorded, not this run)${reader.href === "/reader" ? ' · <a href="/reader">recording</a>' : ""}</div>` : "";
+    return `<div class="fact">${driver}${reading}</div>`;
+  }
+  // Preview only what the API returned; downloads additionally need explicit release.
+  let lastFiles = [];
+  function downloadFile(f) {
+    const a = document.createElement("a");
+    const url = URL.createObjectURL(new Blob([f.content || ""], { type: "text/plain" }));
+    a.href = url; a.download = String(f.path).split("/").pop();
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  $("runOut").addEventListener("click", e => {
+    const v = e.target.closest("[data-view]"), d = e.target.closest("[data-dl]");
+    if (!v && !d) return;
+    const f = lastFiles[Number((v || d).dataset.view ?? (v || d).dataset.dl)];
+    if (!f) return;
+    if (d) { if (f.downloadable) downloadFile(f); return; }
+    const pre = $("fileView");
+    pre.hidden = false;
+    pre.textContent = `// ${f.path}${f.excerpt ? "  (excerpt: first lines only)" : ""}\n\n${f.content || "(empty)"}`;
+  });
+
+  const agentPrompt = window.WorkstationAgentPrompt.mount(agentPromptNode, () => activeKey());
+
+  function renderRun(r) {
+    const out = $("runOut");
+    const gates = GATES.map(g => {
+      const raw = r.gate?.[g.key];
+      const st = lampFor(raw);
+      const reason = raw?.reason || (st === "pending" ? (r.status === "running" ? "waiting…" : "not reported") : "");
+      return `<div class="gate"><span class="lamp ${st}"></span><div><b>${esc(g.label)}</b><small>${esc(g.sub)}</small>${reason ? `<small style="color:var(--text)">${esc(reason)}</small>` : ""}</div></div>`;
+    }).join("");
+    lastFiles = r.files || [];
+    const partial = lastFiles.some(f => f.excerpt);
+    const files = lastFiles.length ? `<details class="fold" open><summary>Driver and circuit files</summary>
+      ${r.mock ? '<div class="hint">MOCK · sample preview only.</div>' : partial ? '<div class="hint">Excerpts only until the server confirms a kept debit.</div>' : ""}
+      ${lastFiles.map((f, i) => `<div class="fact"><span class="k">${wrap(f.path)}</span>${f.excerpt ? ' <span class="dis">excerpt</span>' : ""}
+        <span style="float:right"><button data-view="${i}">View</button>${f.downloadable ? ` <button data-dl="${i}">Download</button>` : ""}</span></div>`).join("")}
+      <pre class="fileview" id="fileView" hidden></pre></details>` : "";
+    const proof = r.status === "done" && r.proven && !r.mock
+      ? `<div class="proof">${PASS_MEANS} Simulated bus, driver compiled for ESP32 (PlatformIO); the same source runs natively against a sensor model built from the same datasheet reading.</div>` : "";
+    const stage = r.status === "done" ? (r.proven ? "proven" : "not proven") : (r.stage || r.status || "running");
+    out.innerHTML = `
+      <div class="lbl">${esc(r.mpn)}${r.mutate ? " · requested fault: " + esc(r.mutate) : ""}${r.mock ? " · MOCK" : ""}</div>
+      <div class="hint">${r.jobId ? "job " + esc(r.jobId) + " · " : ""}${esc(stage)}</div>
+      ${r.reason && r.status !== "running" ? `<div class="fact">${wrap(r.reason)}</div>` : ""}
+      ${proof}
+      <div style="margin-top:10px">${ledgerHTML(r.ledger, r)}</div>
+      <div style="margin-top:8px">${gates}</div>
+      ${traceHTML(r.trace)}${files}
+      ${r.status === "done" && !r.mock ? provenanceHTML(r.provenance) : ""}
+      <details class="fold" ${r.facts?.length ? "open" : ""}><summary>Facts (with sources)</summary>${factsHTML(r.facts)}</details>`;
+    $("status").textContent = stage;
+    if (r.status === "done" && !r.mock) void agentPrompt.show(r.mpn);
+    else agentPrompt.reset();
+  }
+
+  // ---------- kit run: live (same origin as the app) ----------
+  const live = location.protocol === "http:" || location.protocol === "https:";
+  if (!live) $("mode").value = "scripted";
+  const activeKey = () => live && $("mode").value === "live" ? $("apikey").value.trim() : "";
+  const defaults = [...$("parts").options].map(o => o.value);
+  let busy = false, customerVersion = 0;
+
+  function updateModeBadge() {
+    const feed = $("agent-live");
+    $("modeBadge").textContent = !feed.hidden && feed.dataset.source === "recorded" ? "recorded · no API calls"
+      : $("mode").value === "scripted" ? "MOCK · no API calls" : activeKey() ? "live · this server" : "live · customer key required";
+  }
+  async function refreshBalance() {
+    const revision = customerVersion, key = activeKey();
+    if (!key) { $("balance").textContent = "balance: –"; return; }
+    try {
+      const body = await window.WorkstationAPI.createClient(key).balance();
+      if (revision === customerVersion) $("balance").textContent = "balance: " + body.balance + " credits";
+    } catch (error) {
+      if (revision === customerVersion) $("balance").textContent = "balance: " + (error.status === 401 ? "key not accepted" : "unavailable");
+    }
+  }
+  // ---------- credits: balance, what each run cost, CREEM top-up ----------
+  // Live: GET /api/v1/balance, GET /api/v1/ledger, POST /api/v1/topup (CREEM checkout, test mode). Without a key or
+  // offline: a local DEMO ledger that follows the same rule (debit at start, returned when not proven), no payment.
+  const KIT_CR = 100, PACKS = [{ id: "200", credits: 200, eur: 19 }, { id: "600", credits: 600, eur: 49 }];
+  const demo = { bal: 0, rows: [], seeded: false };
+  const demoSeed = () => { if (demo.seeded) return; demo.seeded = true; demo.bal = 200; demo.rows.push({ id: "d0", kind: "topup", amount: 200, amount_eur: 19, created_at: new Date().toISOString() }); };
+  const isLive = () => !!activeKey();
+  function demoDebit(mpn) {
+    demoSeed();
+    if (demo.bal < KIT_CR) return false;
+    const id = "d" + demo.rows.length; demo.bal -= KIT_CR;
+    demo.rows.push({ id, kind: "debit", amount: KIT_CR, item: { input: { mpn } }, created_at: new Date().toISOString() });
+    refreshCredits(); return id;
+  }
+  function demoSettle(id, proven, cause) {
+    if (!id || proven) { refreshCredits(); return; }
+    demo.bal += KIT_CR; demo.rows.push({ id: "d" + demo.rows.length, kind: "reverse", amount: KIT_CR, reversal_of: id, cause, created_at: new Date().toISOString() });
+    refreshCredits();
+  }
+  let credits = { bal: null, rows: [], src: "demo" };
+  async function refreshCredits() {
+    if (isLive()) {
+      const client = window.WorkstationAPI.createClient(activeKey());
+      try {
+        const [b, l] = await Promise.all([client.balance(), client.ledger().catch(() => ({ entries: [] }))]);
+        credits = { bal: b.balance ?? b.credits, rows: l.entries || [], src: "live" };
+      } catch (error) { credits = { bal: null, rows: [], src: "live", err: error.status === 401 ? "key not accepted" : "balance unavailable" }; }
+    } else { demoSeed(); credits = { bal: demo.bal, rows: demo.rows.slice().reverse(), src: "demo" }; }
+    $("tbBal").textContent = credits.bal == null ? "–" : credits.bal + " CR";
+    $("balance").textContent = "balance: " + (credits.bal == null ? "–" : credits.bal + " credits");
+    renderCredits();
+  }
+  const when = t => { const d = new Date(t); return isNaN(d) ? "" : d.toTimeString().slice(0, 5); };
+  function renderCredits() {
+    const el = $("creditsSec"); if (!el) return;
+    const rows = credits.rows, rev = new Map(rows.filter(r => r.kind === "reverse" && r.reversal_of).map(r => [r.reversal_of, r]));
+    // one line per run: charged, then kept (proven) or returned (not proven); top-ups on their own line
+    const lines = rows.filter(r => r.kind !== "reverse").map(r => {
+      if (r.kind === "topup" || r.reason === "grant") return { t: when(r.created_at), what: r.reason === "grant" ? "Credit grant" : "Top-up · CREEM", sub: r.amount_eur ? "€" + Number(r.amount_eur).toFixed(2) : "", net: "+" + r.amount, tag: "in" };
+      const back = rev.get(r.id), mpn = (r.item && r.item.input && (r.item.input.mpn || (r.item.input.parts && "check"))) || r.item_id || "run";
+      return { t: when(r.created_at), what: (r.reason === "check" || (r.item && r.item.kind === "check") ? "Board check · " : "Kit run · ") + mpn,
+               sub: back ? "returned: " + (back.cause || "not proven") : "proven · kept", net: back ? "0" : "−" + r.amount, tag: back ? "back" : "kept" };
+    });
+    const kept = lines.filter(x => x.tag === "kept"), back = lines.filter(x => x.tag === "back");
+    const sumKept = rows.filter(r => r.kind === "debit" && !rev.has(r.id)).reduce((s, r) => s + r.amount, 0);
+    const runsLeft = credits.bal == null ? 0 : Math.floor(credits.bal / KIT_CR);
+    const cells = Math.min(8, Math.max(runsLeft, 1));
+    el.innerHTML = `
+      <div class="cr-src ${credits.src}">${credits.src === "live" ? "Live · CREEM test mode" : "Demo · no payment, no API call"}</div>
+      <div class="cr-bal"><span>Balance</span><b>${credits.bal == null ? "–" : credits.bal}<small> credits</small></b>${credits.err ? `<em>${credits.err}</em>` : ""}</div>
+      <div class="viz"><div class="viz-h">Kit runs this covers · ${runsLeft}</div>
+        <div class="cr-runs">${Array.from({ length: cells }, (_, i) => `<span class="${i < runsLeft ? "on" : ""}" title="${i < runsLeft ? "100 credits available" : "not enough for a run"}"></span>`).join("")}</div>
+        <div class="dimtx">${KIT_CR} credits per kit run, taken at the start and returned if the run is not proven. Board check: 20, kept only on contact.</div></div>
+      <div class="tiles cr-tiles">
+        <div class="tile"><span>Proven · kept</span><b>${kept.length}<small> · ${sumKept} cr</small></b></div>
+        <div class="tile"><span>Not proven · returned</span><b>${back.length}<small> · 0 cr</small></b></div>
+      </div>
+      <div class="viz"><div class="viz-h">Ledger · newest first</div>
+        ${lines.length ? `<table class="cr-led">${lines.map(x => `<tr class="${x.tag}"><td class="t">${x.t}</td><td><b>${x.what}</b><i>${x.sub}</i></td><td class="n">${x.net}</td></tr>`).join("")}</table>` : '<div class="dimtx">No runs yet.</div>'}</div>
+      <div class="viz"><div class="viz-h">Top up · CREEM</div>
+        <div class="packs">${PACKS.map(p => `<button data-pack="${p.id}"><b>${p.credits}<small> cr</small></b><span>€${p.eur}</span><i>${p.credits / KIT_CR} kit runs</i></button>`).join("")}</div>
+        <div class="dimtx" id="crMsg">${credits.src === "live" ? "Opens CREEM's checkout in a new tab (test mode). Credits arrive a few seconds after paying." : "Demo: adds the credits here without a payment. Enter a key and pick Live for a real CREEM checkout."}</div>
+        ${live ? `<div class="cr-links"><a href="/account" target="_blank" rel="noopener">Account · CREEM receipts ↗</a><a href="/pricing" target="_blank" rel="noopener">Plans ↗</a></div>` : ""}</div>`;
+  }
+  async function buyPack(id) {
+    const p = PACKS.find(x => x.id === id); if (!p) return;
+    if (!isLive()) { demoSeed(); demo.bal += p.credits; demo.rows.push({ id: "d" + demo.rows.length, kind: "topup", amount: p.credits, amount_eur: p.eur, created_at: new Date().toISOString() }); refreshCredits(); return; }
+    $("crMsg").textContent = "Opening CREEM checkout…";
+    let r;
+    try { r = await window.WorkstationAPI.createClient(activeKey()).topup(id, location.href); }
+    catch (error) { $("crMsg").textContent = "Could not open checkout: " + error.message; return; }
+    const url = window.WorkstationAPI.safeURL(r && r.checkout_url);
+    if (!url) { $("crMsg").textContent = "Could not open checkout: the server sent no checkout link."; return; }
+    window.open(url, "_blank", "noopener");
+    const before = credits.bal;
+    $("crMsg").textContent = "Checkout open in a new tab. Waiting for the credits…";
+    for (let i = 0; i < 40; i++) { await new Promise(res => setTimeout(res, 4000)); await refreshCredits(); if (credits.bal > before) { $("crMsg").textContent = "+" + (credits.bal - before) + " credits arrived."; return; } }
+  }
+  document.addEventListener("click", e => { const b = e.target.closest("#creditsSec [data-pack]"); if (b) buyPack(b.dataset.pack); });
+  { const sec = document.createElement("div"); sec.className = "sec"; sec.id = "creditsSec"; sec.style.display = "none"; lp.querySelector(".pb").appendChild(sec);
+    groupsOf.credits = [sec]; titles.credits = "Credits · CREEM"; }
+  $("apikey").addEventListener("change", refreshCredits); $("mode").addEventListener("change", refreshCredits);
+  let demoTx = null;
+
+
+  function updatePartOptions() {
+    $("parts").replaceChildren(...[...new Set([...defaults, ...catalog.keys()])].map(mpn => {
+      const option = document.createElement("option"); option.value = mpn; return option;
+    }));
+  }
+  async function refreshCatalogue() {
+    const revision = customerVersion, key = activeKey();
+    if (!key) return;
+    try {
+      const body = await window.WorkstationAPI.createClient(key).parts();
+      if (revision !== customerVersion) return;
+      catalog.clear();
+      for (const part of body.parts || []) if (typeof part.mpn === "string") catalog.set(part.mpn.toUpperCase(), part);
+      catalogState = "No status in the parts library for this part";
+      updatePartOptions();
+    } catch {
+      if (revision !== customerVersion) return;
+      catalogState = "Parts library unavailable on this server";
+    }
+    renderPlanRows();
+  }
+  function failureHTML(error) {
+    const body = error.body || {};
+    const url = window.WorkstationAPI.safeURL(body.checkout_url || body.topup?.checkout_url);
+    if (error.status === 402) {
+      const needed = body.credits_needed ?? body.required;
+      return `HTTP 402 · not enough credits${needed != null ? ` (${esc(needed)} needed)` : ""}. Nothing debited.${url ? ` <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Open test checkout</a>. Retry after funding.` : ""}`;
+    }
+    return `${error.status ? `HTTP ${esc(error.status)} · ` : ""}${esc(body.reason || error.message)}${body.what_would_make_it_eligible ? ` ${esc(body.what_would_make_it_eligible)}` : ""}`;
+  }
+  function showFailure(error) {
+    notice("", true);
+    $("notice").innerHTML = failureHTML(error);
+  }
+  function lockActions(locked) {
+    busy = locked;
+    for (const el of document.querySelectorAll("#run, #mode, #apikey, [data-mut], #orderBox button")) el.disabled = locked;
+    if (!locked) syncOrderActions();
+  }
+  let retryKit = null;
+  async function runLive(mpn, mutate) {
+    const client = window.WorkstationAPI.createClient(activeKey());
+    renderRun({ mpn, mutate, status: "running", stage: "submitting" });
+    const signature = JSON.stringify([mpn, mutate]);
+    if (!retryKit || retryKit.signature !== signature) {
+      retryKit = { signature, id: "ws-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2) };
+    }
+    let pending;
+    try {
+      const result = await client.runKit({ mpn, mutate }, { requestId: retryKit.id, onUpdate(run) {
+        pending = run;
+        renderRun(run);
+        if (run.ledger?.debit_tx && run.status === "running") { void refreshBalance(); void refreshCredits(); }
+      } });
+      retryKit = null;
+      if (result.ledger?.reversed) {
+        const lines = await client.ledger().catch(() => null);
+        const line = lines?.entries?.find(e => e.item_id === result.jobId && e.kind === "reverse");
+        if (line?.cause) result.ledger.cause = line.cause;
+      }
+      renderRun(result);
+      finishRun(result);
+    } catch (error) {
+      if (error.status && error.status < 500 && error.status !== 402 && !pending?.jobId) retryKit = null;
+      if (pending) renderRun({ ...pending, status: "error", stage: "result unavailable", reason: "Retry the same run to recover its job, without starting another debit." });
+      else { lastFiles = []; $("runOut").textContent = "No kit result received."; }
+      $("status").textContent = error.status ? String(error.status) : "error";
+      showFailure(error);
+      if (error.status === 402) { openLeft("credits"); void refreshCredits(); }
+    }
+    void refreshBalance();
+  }
+
+  // ---------- kit run: scripted (offline, labelled MOCK) ----------
+  // Demo mode: no API call at all. It walks through the stages so the screen looks like a run, and every line says DEMO.
+  const DEMO_STAGES = ["reading datasheet (mock)", "building driver (mock)", "compiling for ESP32 (mock)", "checking circuit (mock)", "first contact (mock)", "datasheet examples (mock)"];
+  let demoMpn = "";
+  async function runScripted(mpn, mutate) {
+    demoTx = demoDebit(mpn);
+    if (!demoTx) { notice("Not enough credits for a kit run (100). Top up in the Credits window.", true); openLeft("credits"); return; }
+    for (const stage of DEMO_STAGES) {
+      renderRun({ mpn, mutate, mock: true, status: "running", stage, gate: null, facts: [] });
+      setHint("MOCK · no API call · " + stage);
+      await new Promise(resolve => setTimeout(resolve, 650));
+    }
+    finishDemo(mpn, mutate);
+  }
+  function finishDemo(mpn, mutate) {
+      const contactFail = !!mutate;
+      const gate = {
+        compile: { pass: true, reason: "built for esp32dev (mock)" },
+        checks: { pass: mutate !== "no-pullups", reason: mutate === "no-pullups" ? "pull-ups missing (mock)" : "consistent (mock)" },
+        firstContact: contactFail ? { pass: false, reason: BREAK_REASON[mutate] || "no acknowledge (mock)" } : { pass: true, reason: "acknowledged at 0x48 (mock)" },
+        examples: contactFail ? { pass: false, reason: "not reached (mock)" } : { pass: true, reason: "2 of 2 decoded (mock)" },
+      };
+      const proven = !contactFail;
+      const facts = [
+        { name: "Bus", value: "I2C, 400 kHz max (mock)", source_url: null, state: "agreed" },
+        { name: "Default address", value: "0x48 (mock)", source_url: null, state: "agreed" },
+        { name: "Supply", value: "1.8 to 5.5 V (mock)", source_url: null, state: "agreed" },
+      ];
+      const result = { mpn, mutate, mock: true, status: "done", gate, facts, files: ["DeviceX.h", "DeviceX.cpp", "examples/Basic/Basic.ino", "README.md"].map(path => ({ path, content: `// ${path}\n// MOCK: scripted demo file, not a generated driver.\n`, excerpt: false })),
+        ledger: { credits: 100, debit_tx: "mock", reversed: !proven, cause: proven ? null : BREAK_REASON[mutate] }, proven, reason: proven ? null : BREAK_REASON[mutate] };
+      renderRun(result);
+      demoSettle(demoTx, proven, BREAK_REASON[mutate] || "not proven"); demoTx = null;
+      finishRun(result);
+  }
+
+  function finishRun(run) {
+    void refreshCredits();
+    const { mpn, proven, mock } = run;
+    // A deliberate break is evidence about that modified run, not the catalogue part's baseline status.
+    if (!mock && !run.mutate && run.status === "done") { latestRuns.set(mpn, run); faultRuns.delete(mpn); }
+    // The Overview shows a requested fault's run (labelled as one) until the next normal run; the part's status keeps the baseline.
+    if (!mock && run.mutate && run.status === "done") faultRuns.set(mpn, run);
+    if (run.status === "done") runMarks[mpn] = proven ? "pass" : "fail";
+    endFetch();
+    if (proven) setTimeout(() => ackPulse(mpn), 60);
+    setTimeout(() => { if (focusRef !== mpn) focusPart(mpn); openDetail(); }, 650);
+    if (!runParts.includes(mpn) && !planParts.includes(mpn)) runParts.push(mpn);
+    renderPlan();
+    if (detailOpen && focusRef === mpn) void refreshDetail(mpn);
+    const verdict = run.status === "error" ? "run error" : proven ? "proven in simulation" : "not proven";
+    const settlement = run.ledger?.reversed ? " · debit reversed" : proven && run.ledger?.debit_tx ? " · credits kept" : "";
+    setHint(`${mock ? "MOCK · " : ""}${mpn} ${verdict}${settlement}`);
+  }
+
+  async function startRun(mutate) {
+    if (busy) return;
+    const mpn = $("mpn").value.trim().toUpperCase().replace(/\s+/g, "");
+    if (!mpn) { notice("Type a part number first.", true); return; }
+    const scripted = $("mode").value === "scripted";
+    if (!scripted && !activeKey()) {
+      $("apikey").closest("details").open = true;
+      notice("Enter a customer key to run on this server, or explicitly select Demo mode (MOCK).", true);
+      $("apikey").focus();
+      return;
+    }
+    drawSchematic(mpn === "TMP117" || mpn === "TMP1075" ? mutate : null); // the TMP117 and TMP1075 plates (their own pins and straps) illustrate this mutation
+    beginFetch(mpn);
+    clearNotice(); lockActions(true);
+    try {
+      if (scripted) await runScripted(mpn, mutate);
+      else await runLive(mpn, mutate);
+    } catch (error) {
+      showFailure(error);
+      $("status").textContent = "error";
+    } finally { endFetch(); lockActions(false); }
+  }
+  $("run").onclick = () => startRun(null);
+  document.querySelectorAll("[data-mut]").forEach(b => b.onclick = () => startRun(b.dataset.mut));
+
+  // ---------- brand variants: ?brand=sheeter (or sheeter.html) tries another name on every visible label ----------
+  (function brandSwap() {
+    const b = (new URLSearchParams(location.search).get("brand") || document.documentElement.dataset.brand || "").toLowerCase();
+    if (b !== "sheeter") return;
+    document.title = "Sheeter · workstation";
+    document.querySelector("header h1").textContent = "SHEETER · WORKSTATION";
+    $("landing").setAttribute("aria-label", "Sheeter");
+    document.querySelector(".ld2-c.tl").innerHTML = "SHEETER / SH·01<br><span>I2C SENSOR KITS · ESP32</span>";
+    document.querySelector("#toolbar .tb-mark").textContent = "SH·01";
+    $("idblock").firstChild.textContent = "SH-KIT-TMP117";
+    const lock = document.querySelector(".ce-lock");
+    lock.setAttribute("aria-label", "Sheeter");
+    // mark: a datasheet page with a folded corner; one line of it is the fact we proved (orange), with a check
+    lock.querySelector(".ce-mark").innerHTML = `
+      <path d="M14 6h26l12 12v40H14z" fill="none" stroke="#f2f1ec" stroke-width="3" stroke-linejoin="miter"/>
+      <path d="M40 6v12h12" fill="none" stroke="#f2f1ec" stroke-width="3"/>
+      <path d="M21 24h14M21 31h24M21 45h24M21 52h16" stroke="#f2f1ec" stroke-width="2.5"/>
+      <rect x="19" y="35.5" width="28" height="6" fill="#e8430c"/>`;
+    lock.querySelector(".ce-word").innerHTML = '<b>SHEET</b><b class="o">ER</b>';
+    lock.querySelector(".ce-word").classList.add("sh-word");
+  })();
+
+  // Use the workstation's existing fold, field and notice styles. The illustrative scene never supplies the files.
+  const orderBox = document.createElement("details");
+  orderBox.className = "fold";
+  orderBox.id = "orderBox";
+  orderBox.innerHTML = `<summary>Order key</summary>
+    <div class="hint">Check your own files. 20 credits, kept only on a pass.</div>
+    <label class="lbl" for="orderNetlist">KICAD NETLIST</label><input id="orderNetlist" type="file" accept=".net">
+    <label class="lbl" for="orderFirmware">FIRMWARE SOURCES</label><input id="orderFirmware" type="file" multiple>
+    <label class="lbl" for="orderParts">PART MAPPING</label><input id="orderParts" placeholder="U3=TMP1075">
+    <div class="row2"><button data-order="check">Run check</button><button data-order="order">Mock order</button></div>
+    <div id="orderOutcome" aria-live="polite"></div>
+    <div id="orderCheck" aria-live="polite"></div>`;
+  $("plan").closest("details").before(orderBox);
+  orderBox.open = true; orderBox.style.display = "none"; groupsOf.order = [orderBox]; titles.order = "Order key · check your board";
+  let signedOrder = null;
+
+  async function orderDesign() {
+    const netlist = $("orderNetlist").files[0], files = [...$("orderFirmware").files];
+    const parts = $("orderParts").value.trim().split(/[\s,]+/).map(entry => {
+      const match = /^([a-z#][a-z0-9_#-]{0,15})=([a-z0-9][a-z0-9._+-]{0,59})$/i.exec(entry);
+      if (!match) throw new Error("Map each part as REF=MPN, e.g. U3=TMP1075.");
+      return { ref: match[1], mpn: match[2] };
+    });
+    if (!netlist || !files.length) throw new Error("Select a KiCad netlist and the original firmware source files.");
+    if (netlist.size > 2_000_000 || files.length > 60 || files.some(f => f.size > 300_000) || files.reduce((total, f) => total + f.size, 0) > 1_500_000) {
+      throw new Error("Those files exceed the check limits (2 MB netlist; 60 firmware files of up to 300 kB each, 1.5 MB total).");
+    }
+    const firmware_files = await Promise.all(files.map(async f => ({ path: f.webkitRelativePath || f.name, content: await f.text() })));
+    if (new Set(firmware_files.map(f => f.path)).size !== firmware_files.length) throw new Error("Firmware filenames must be distinct.");
+    return { netlist: await netlist.text(), firmware_files, parts };
+  }
+  function syncOrderActions() {
+    for (const button of orderBox.querySelectorAll("[data-order]")) button.disabled = busy || !activeKey();
+  }
+  function displayCheck(body, client, { target = $("orderCheck"), observer = false, badgeIssued = false, recorded = false, targetCompiled = false } = {}) {
+    const c = body.check;
+    const state = { status: "done", proven: c?.verdict === "contact", reason: c?.summary };
+    const trace = c?.firmware?.transactions;
+    const outcome = c ? `<div class="fact"><b>${esc(c.verdict.replaceAll("_", " "))}</b> · ${esc(c.summary)}</div>
+      ${state.proven ? `<div class="proof">${PASS_MEANS}</div>` : ""}
+      ${targetCompiled ? '<div class="fact">Simulated bus, driver compiled for ESP32 (PlatformIO); the same source runs natively against a sensor model built from the same datasheet reading.</div>' : ""}
+      ${(c.findings || []).map(f => `<div class="fact">${esc(f.what)}${f.fix ? `<br>Fix: ${esc(f.fix)}` : ""}</div>`).join("")}
+      ${traceHTML(observer ? trace?.slice(0, 8) : trace)}` : "";
+    const keyInfo = observer ? null : signedOrder;
+    const badge = keyInfo ? client.badgeUrl(keyInfo.id, keyInfo.design_hash) : "";
+    target.innerHTML = `${outcome}${ledgerHTML(body.ledger, state)}
+      ${keyInfo ? `<div class="fact">Order key issued · ${esc(keyInfo.id)}<br>Design ${esc(keyInfo.design_hash.slice(0, 12))} · checked snapshot</div>
+        <div class="row2">${keyInfo.fingerprint ? '<button data-order="verify">Verify checked snapshot</button>' : '<div class="hint">Snapshot verification requires a newer server.</div>'}</div>
+        <div class="fact"><img src="${esc(badge)}" alt="Order key status of checked snapshot"> <a href="${esc(badge)}" target="_blank" rel="noopener noreferrer">badge</a></div>`
+        : badgeIssued ? `<div class="fact"><span class="tag">ORDER KEY ISSUED${recorded ? " · RECORDED" : ""}</span><br>Issued for this checked snapshot.</div>`
+        : body.order_key_note ? `<div class="fact">${esc(body.order_key_note)}</div>` : ""}`;
+  }
+  orderBox.addEventListener("change", e => {
+    if (e.target.matches("input")) $("orderOutcome").textContent = signedOrder ? "Inputs changed; mock order compares the current files with the checked snapshot." : "";
+  });
+  orderBox.addEventListener("click", async e => {
+    const action = e.target.closest("[data-order]")?.dataset.order;
+    if (!action || busy || !activeKey()) return;
+    const client = window.WorkstationAPI.createClient(activeKey());
+    const out = $("orderOutcome");
+    let submitted = false;
+    lockActions(true);
+    out.className = "fact";
+    out.textContent = action === "check" ? "Checking the submitted files…" : "Reading Order key status…";
+    try {
+      if (action === "verify") {
+        if (!signedOrder?.fingerprint) throw new Error("No checked snapshot to verify.");
+        const result = await client.verify(signedOrder.id, signedOrder.key, signedOrder.fingerprint);
+        out.textContent = result.status === "valid" ? `Checked snapshot verified. ${PASS_MEANS}` : "The snapshot was not verified.";
+      } else {
+        const design = await orderDesign();
+        if (action === "check") {
+          signedOrder = null; $("orderCheck").replaceChildren(); submitted = true;
+          const result = await client.check(design);
+          signedOrder = result.order_key?.key ? result.order_key : null;
+          displayCheck(result, client);
+          out.textContent = "";
+        } else {
+          const result = await client.order(design, signedOrder?.key);
+          out.textContent = result.order === "mock-accepted" ? `Mock order accepted · nothing is manufactured. ${PASS_MEANS}` : "Mock order not accepted.";
+        }
+      }
+    } catch (error) {
+      if (error.body?.ledger) displayCheck(error.body, client);
+      out.innerHTML = `${action === "order" ? "Mock order · nothing is manufactured. " : ""}${failureHTML(error)}${submitted && (!error.status || error.status >= 500) ? " Check the balance before retrying." : ""}`;
+    } finally { lockActions(false); void refreshBalance(); }
+  });
+
+  function switchCustomer() {
+    customerVersion++;
+    signedOrder = null; retryKit = null; lastFiles = [];
+    agentPrompt.reset();
+    $("orderCheck").replaceChildren(); $("orderOutcome").replaceChildren();
+    $("runOut").textContent = "Type a part number and run the kit.";
+    $("status").textContent = "idle";
+    clearNotice();
+    catalog.clear(); latestRuns.clear(); faultRuns.clear();
+    for (const mpn of Object.keys(runMarks)) delete runMarks[mpn];
+    if (!detailOpen) setHint("Full board · click a part to focus");
+    catalogState = activeKey() ? "Reading parts library…" : "No live status · customer key required";
+    updatePartOptions(); renderPlanRows(); paint(); syncOrderActions(); updateModeBadge();
+    if (detailOpen) void refreshDetail(focusRef);
+    $("balance").textContent = activeKey() ? "balance: loading…" : "balance: –";
+    void refreshBalance(); void refreshCatalogue();
+  }
+  $("mode").addEventListener("change", switchCustomer);
+  $("apikey").addEventListener("change", switchCustomer);
+  function loadPrepared(mcu = "ESP32-WROOM-32E") {
+    $("mpn").value = $("tbPart").value = "TMP1075";
+    $("plan").value = `${mcu}, TMP1075`;
+    planParts = parse($("plan").value); runParts = [];
+    renderPlan(); setView("pcb");
+    select(board?.compMeshes.find(m => m.userData.mpn === "TMP1075") || null);
+    setHint(`TMP1075 · illustrative 3D view · ${partStatus("TMP1075")}`);
+  }
+  document.addEventListener("click", e => { if (e.target.closest("[data-load-prepared]")) loadPrepared(); });
+
+  // Agent observers reuse check rendering but never set signedOrder or trigger a write.
+  const agentEvidence = $("agent-live-evidence"), agentStatus = $("agent-live-evidence-status");
+  const evidencePanel = $("agent-live-evidence-panel"), evidenceBody = $("agent-live-evidence-body");
+  let agentBalanceTimer;
+  const agentFeed = window.WorkstationAgentLive.mount($("agent-live"), $("agent-live-toggle"), {
+    assetBase, activeKey,
+    onSource() {
+      updateModeBadge();
+      if ($("agent-live").dataset.source === "recorded") {
+        agentPrompt.reset();
+        $("tbBal").textContent = "–";
+      }
+    },
+    onOpen(open) {
+      if (!open) clearTimeout(agentBalanceTimer);
+      evidencePanel.hidden = !open;
+      (open ? evidenceBody : runWrap).appendChild(agentPromptNode);
+      if (!open) void refreshCredits();
+      updateModeBadge();
+    },
+    onReset() {
+      clearTimeout(agentBalanceTimer);
+      agentStatus.textContent = "observing";
+      agentEvidence.innerHTML = '<div class="empty">The next check’s bus trace and Order key appear here.</div>';
+    },
+    onEvent(event, recorded) {
+      const details = event.display;
+      if (typeof details?.balance === "number") {
+        $("tbBal").textContent = `${details.balance} CR`;
+        if (!recorded) $("balance").textContent = `balance: ${details.balance} credits`;
+      }
+      if (!recorded && event.route === "GET /api/v1/parts/{mpn}/research" && event.status === 200 && $("mpn").value === "TMP1075" && new URLSearchParams(location.search).get("agent") === "live") {
+        void agentPrompt.show("TMP1075", { open: true });
+      }
+      const credits = event.creditsCharged;
+      const reversed = event.creditsReversed;
+      if (!recorded && (credits || reversed)) {
+        clearTimeout(agentBalanceTimer);
+        agentBalanceTimer = setTimeout(() => void refreshBalance(), 250);
+      }
+      if (details?.cue === "check-start") agentStatus.textContent = "checking";
+      if (!details?.checkVerdict) return;
+      const verdict = details.checkVerdict;
+      agentStatus.textContent = verdict.replaceAll("_", " ");
+      const ledger = credits || reversed ? { credits: credits || reversed, debit_tx: credits ? true : null, reversed: !!reversed } : null;
+      displayCheck({
+        check: { verdict, summary: event.summary, firmware: { transactions: details.trace } },
+        ledger,
+        order_key_note: verdict === "contact" ? "" : "No Order key issued.",
+      }, null, { target: agentEvidence, observer: true, badgeIssued: details.badge === "passed", recorded, targetCompiled: details.targetCompiled === true });
+    },
+  });
+  $("mode").addEventListener("change", agentFeed.customerChanged);
+  $("apikey").addEventListener("change", agentFeed.customerChanged);
+
+  // ---------- boot ----------
+  updateModeBadge(); syncOrderActions();
+  if (new URLSearchParams(location.search).get("agent") !== "recorded") void refreshCredits();
+  drawSchematic(null);
+  renderPlan();
+  setView("pcb");
+  ensureOnBoard("TMP117");
+  if (new URLSearchParams(location.search).get("view") === "schematic") setView("schematic");
+  { const pq = new URLSearchParams(location.search).get("panel"); if (pq) openLeft(pq); }   // ?panel=import (previews)
+  // ?picktest: diagnostics for cursor picking (centre of each part, plus a grid sweep of what the cursor would hit)
+  if (new URLSearchParams(location.search).has("picktest")) setTimeout(() => {
+    const r = dom.getBoundingClientRect(), out = [];
+    hovered = null;
+    for (const m of (board ? board.compMeshes : [])) {
+      const bb = new THREE.Box3().setFromObject(m), c = bb.getCenter(new THREE.Vector3()).project(camera);
+      const sx = (c.x + 1) / 2 * r.width, sy = (1 - c.y) / 2 * r.height;
+      out.push(m.userData.mpn + " centre@" + (sx | 0) + "," + (sy | 0) + " -> " + partAt({ clientX: r.left + sx, clientY: r.top + sy }));
+    }
+    const hits = {}; let probes = 0;
+    for (let y = 20; y < r.height; y += 40) for (let x = 20; x < r.width; x += 40) { probes++; hovered = null; const g = partAt({ clientX: r.left + x, clientY: r.top + y }); if (g) (hits[g] = hits[g] || []).push((x | 0) + "," + (y | 0)); }
+    out.push("grid probes " + probes); for (const k in hits) out.push("  " + k + " hit at " + hits[k].length + ": " + hits[k].slice(0, 12).join(" "));
+    out.push("view zoom " + view.zoom.toFixed(2) + " offset " + offCur.toFixed(1) + " canvas " + dom.width + "x" + dom.height + " css " + r.width + "x" + r.height);
+    const pre = document.createElement("pre"); pre.id = "pt"; pre.textContent = out.join(String.fromCharCode(10)); document.body.appendChild(pre);
+  }, 1500);
+  // landing: one part field and Run; previews (any URL flag) skip it
+  { const q3 = new URLSearchParams(location.search), ld = $("landing");
+    const skip = ["agent", "run", "focus", "view", "panel", "settle", "sample", "gallery", "nolanding", "intro"].some(k => q3.has(k));
+    if (skip) ld.style.display = "none"; else { landingGrow(); $("ldPart").focus(); $("ldPart").select(); }
+    if (q3.has("intro")) { ld.style.display = "none"; startIntro(kitMpn()); $("run").click(); }   // ?intro=1 (previews)
+    $("ldForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const v = ($("ldPart").value || "TMP117").trim().toUpperCase().replace(/\s+/g, "") || "TMP117";
+      $("mpn").value = v; $("tbPart").value = v;
+      ldBurst();                                                      // signals rush into the chip, then the page lifts away
+      setTimeout(() => ld.classList.add("exit"), REDUCE ? 0 : 420);
+      setTimeout(() => { ld.style.display = "none"; startIntro(v); $("run").click(); }, REDUCE ? 0 : 1060);
+    });
+  }   // ?view=schematic (previews)
+  const q = new URLSearchParams(location.search);
+  if (stageAgent) {
+    loadPrepared("ESP32-S3-WROOM-1");
+    target.zoom = Math.max(34, boardZoom * 1.5);
+    target.look.z = 4;
+  }
+  if (q.has("sample")) $("sample").click();
+  // ?focus=TMP117 and ?detail=1 open the focus flow on load (previews)
+  if (q.get("focus")) { focusPart(q.get("focus")); if (q.has("detail")) setTimeout(openDetail, 50); }
+  // ?gallery=1: one of each package side by side, for checking the models by eye
+  if (q.has("gallery")) { $("plan").value = "TMP117, BME280, ESP32-WROOM-32E, SHT40, AS6212, TPS63020, INA219, RES-0603"; planParts = parse($("plan").value); renderPlan(); }
+  if (q.has("settle") && anim) { anim.t = 99; updateAnim(0); }
+  // ?run=TMP117&break=flip-strap runs the kit on open (previews; live when served by the app, else scripted)
+  if (q.has("run")) { $("mpn").value = q.get("run"); startRun(q.get("break") || null); }
+})().catch(error => { document.getElementById("hint").textContent = `Workstation could not start: ${error.message}`; });
+</script>
+</body>
+</html>

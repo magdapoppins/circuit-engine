@@ -1,0 +1,11 @@
+{
+  "name": "firstack",
+  "description": "First-contact simulation and datasheet evidence for ESP32 Arduino I2C sensor designs.",
+  "version": "0.1.0",
+  "mcpServers": {
+    "firstack": {
+      "command": "pnpm",
+      "args": ["--silent", "--dir", "${CLAUDE_PLUGIN_ROOT}", "mcp"]
+    }
+  }
+}

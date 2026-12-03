@@ -1,0 +1,147 @@
+{
+  "recordedOn": "3 December 2026",
+  "repo": "https://github.com/Pro-Typpit/arctic-express",
+  "reportRevision": "676fea2e4b1747b1d544109dca7e6634a2273d46",
+  "target": "ESP32",
+  "orderKey": {
+    "report": "docs/orderkey.md",
+    "test": "test/orderkey.test.ts",
+    "revision": "941a451d67cd468aeb96e1b93217c56de5d916fd",
+    "part": "TMP1075",
+    "accepted": 200,
+    "changed": 409,
+    "passingAddress": "0x49",
+    "changedAddress": "0x48"
+  },
+  "replayBench": {
+    "report": "docs/replay-bench.md",
+    "revision": "ea61e77b4394838d4699489a79f14bae80a6174a",
+    "reproduce": "pnpm exec tsx scripts/replay-bench.ts -j2 --corpus <trusted saved corpus>",
+    "externalCalls": 0
+  },
+  "kit": {
+    "report": "docs/kit-results.md",
+    "firstContactBreaksCaught": 25,
+    "firstContactBreaksPlanted": 25,
+    "reproduce": "pnpm kit TMP117 --fresh --mutate all"
+  },
+  "mutation": {
+    "report": "docs/gate-strength.md",
+    "reproduce": "pnpm exec tsx scripts/mutation-score.ts --verify-compile --check-revision <stored kit directories> <STCC4 driver-run>",
+    "rows": [
+      { "part": "TMP1075", "rejected": 10, "planted": 10, "note": "No survivors; no CRC fault applicable. Base driver does not check the device ID." },
+      { "part": "TMP117", "rejected": 7, "planted": 10, "note": "+0.3% scale, removed wait and zeroed configuration survived. The base wait already obscured the arithmetic check." },
+      { "part": "SHT40", "rejected": 8, "planted": 8, "note": "No survivors in this set. The native gate passed; the circuit still lacked agreed decoupling evidence." },
+      { "part": "INA219", "rejected": 9, "planted": 9, "note": "No survivors in this set. This baseline lacked sufficient agreed examples under that gate revision." },
+      { "part": "STCC4", "rejected": 8, "planted": 8, "note": "Driver-only run, without a circuit; only a typical power-up delay was available." }
+    ]
+  },
+  "faultSweep": {
+    "report": "docs/faultsweep.md",
+    "revision": "f5c07462adb02c1b759b5b4e69c3d053b7364183"
+  },
+  "busPhysics": {
+    "report": "docs/bus-montecarlo.md",
+    "revision": "092b0baab533084f969ccf02909f618950510474",
+    "gpuFile": "out/busmc/gpu.json",
+    "cpuFile": "out/busmc/cpu.json",
+    "rerateFile": "out/busmc/rerate-billion.json",
+    "spiceFile": "out/busmc/spice.json",
+    "fixtureId": "order_fixture",
+    "busLabel": "I²C",
+    "fixtureLabel": "TMP1075 + ESP32-C3 Order key fixture",
+    "fastModeLabel": "400 kHz Fast mode (20–300 ns rise, 3 mA load at 0.4 V)",
+    "loadColumn": "Worst load at 0.4 V (mA)",
+    "reproduce": "out/busmc-venv/bin/python scripts/busmc/sweep.py --backend cupy --output out/busmc/gpu-local.json\nout/busmc-venv/bin/python scripts/busmc/rerate.py --samples 1000000000 --output out/busmc/rerate-local.json",
+    "percentScale": 100,
+    "ohmPerKohm": 1000,
+    "decimals": {
+      "percent": 3,
+      "ns": 2,
+      "ma": 3,
+      "seconds": 3,
+      "spicePct": 4,
+      "kohm": 1
+    }
+  },
+  "exhaustive": {
+    "report": "docs/exhaustive.md",
+    "reproduce": "pnpm exec tsx scripts/exhaustive.ts <TMP117 kit> <TMP1075 kit>\npnpm exec tsx scripts/exhaustive.ts --sanitize <TMP117 kit> <TMP1075 kit>",
+    "rows": [
+      { "part": "TMP117", "agree": 65536, "tested": 65536, "mutantFirstFailure": "0x0001" },
+      { "part": "TMP1075", "agree": 65536, "tested": 65536, "mutantFirstFailure": "0x0010" }
+    ],
+    "scaleMutation": "+0.3%"
+  },
+  "qemu": {
+    "report": "docs/qemu.md",
+    "reproduce": "QEMU_BUILD_PYTHON=python3.12 scripts/qemu-run.sh TMP105",
+    "part": "TMP105",
+    "temperatures": "23.50 °C, 41.25 °C and −12.06 °C",
+    "firmwareAddress": "0x48",
+    "movedModelAddress": "0x49"
+  },
+  "analog": {
+    "report": "docs/analog.md",
+    "reproduce": "pnpm exec tsx scripts/rise-time.ts out/kit/TMP117/run/circuit.json out/analog/TMP117",
+    "part": "TMP117",
+    "pullupKOhm": 5,
+    "capacitancePf": 100,
+    "riseTimeNs": 423.65
+  },
+  "fleet": {
+    "report": "docs/fleet-results.md",
+    "data": "docs/fleet/results.json",
+    "newPart": "TMP113",
+    "cohorts": [
+      { "label": "Established", "proven": 3, "total": 12 },
+      { "label": "New", "proven": 1, "total": 12 }
+    ],
+    "reproduce": "pnpm exec tsx scripts/fleet.ts docs/fleet/parts.txt --concurrency 3 --summary <scratch-results.json>"
+  },
+  "reader": {
+    "report": "docs/reader-results.md#the-same-reader-on-verda-inference-run-2026-12-03-1220-to-1300",
+    "data": "docs/reader/verda-2026-12-03",
+    "reproduce": "READER_BACKEND=openai READER_CONCURRENCY=8 pnpm exec tsx scripts/reader.ts <MPN> --url <manufacturer PDF> --text-runs <raw-runs.json>",
+    "labels": {
+      "TMP117": "Conversion time",
+      "SHT40": "Conversion time and command durations",
+      "OPT4001": "Default address and lux decode",
+      "INA219": "Conversion time"
+    }
+  },
+  "verda": {
+    "report": "docs/verda.md",
+    "ablation": "docs/verda-ablation.md",
+    "generatorReceipt": {
+      "report": "docs/verda-receipts/TMP1075.json",
+      "notes": "docs/verda.md#in-the-product-driver_llmverda",
+      "revision": "34a2d13edf5aaf143e937489451982a15cdc85ec"
+    },
+    "reproduce": "python3 -I scripts/verda/eval.py --parts SHT40,TMP117,VEML7700,INA219,BME280 --models deepseek-4-1-flash-1017,glm-5-4 --effort deepseek-4-1-flash-1017=high --repairs 2 --repeats 3 --feedback none --tag rerun-none",
+    "arms": [
+      { "label": "Generic retry", "runs": 30, "provenFirst": 21, "provenOnRetry": 2 },
+      { "label": "Diagnostic retry", "runs": 30, "provenFirst": 24, "provenOnRetry": 0 }
+    ]
+  },
+  "flow": {
+    "revision": "239a122036c28947299a94a6d638953edede6f5f",
+    "report": "docs/agentflow.md",
+    "transcript": "out/agentflow/session.log",
+    "reproduce": "pnpm exec tsx demos/agentflow/replay.ts --require-pio",
+    "excerpt": [
+      "HTTP 402; required 20 credits, balance 0; nothing debited",
+      "Balance: 200 credits",
+      "No contact: Firmware calls 0x48. On this board A2 is on GND, A1 is on GND, A0 is on +3V3, which selects 0x49.",
+      "Bus trace (simulated): loop W 0x48 NACK 00",
+      "Debit reversed (20 credits returned); balance 200; no Order key",
+      "Order refused: no Order key (mock order: nothing is manufactured)",
+      "- static const uint8_t TMP1075_ADDR = 0x48;",
+      "+ static const uint8_t TMP1075_ADDR = 0x49;",
+      "Contact: the firmware reached U3 at 0x49 on GPIO8/GPIO9 in simulation; decoded 14 of 14 worked examples.",
+      "Charged 20 credits; balance 180; Order key returned (not shown)",
+      "POST /api/v1/order: HTTP 200 mock-accepted (mock order: nothing is manufactured)",
+      "HTTP 409: design changed since it passed: re-run the check. Changed: netlist."
+    ]
+  }
+}

@@ -1,0 +1,112 @@
+{
+ "mpn": "SHT40",
+ "proven": false,
+ "verdict": "not proven: only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "failed_step": "examples",
+ "reason": "only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "datasheet_url": "https://sensirion.com/media/documents/33FD6951/6555C40E/Sensirion_Datasheet_SHT4x.pdf",
+ "datasheet_revision": "Version 6.4 – November 2023",
+ "urls": [
+  {
+   "url": "https://sensirion.com/media/documents/33FD6951/6555C40E/Sensirion_Datasheet_SHT4x.pdf",
+   "score": 195,
+   "used": true
+  },
+  {
+   "url": "https://sensirion.com/media/documents/33FD6951/67EB9032/HT_DS_Datasheet_SHT4x_5.pdf",
+   "score": 195,
+   "used": false
+  },
+  {
+   "url": "https://sensirion.com/resource/datasheet/sht4xI-digital",
+   "score": 145,
+   "used": false
+  },
+  {
+   "url": "https://sensirion.com/resource/datasheet/sht4x",
+   "score": 145,
+   "used": false
+  },
+  {
+   "url": "https://cdn.sparkfun.com/assets/6/2/d/2/e/SHT40_Datasheet.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://mouser.com/datasheet/2/682/Datasheet_SHT4x-1917879.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://mouser.com/datasheet/2/737/adafruit_sht40_temperature_humidity_sensor-3367310.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://media.digikey.com/pdf/Data%20Sheets/Sensirion%20PDFs/Datasheet_SHT4x.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://cdn-shop.adafruit.com/product-files/5776/Datasheet_SHT4x.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://cdn.soselectronic.com/productdata/ad/8b/117395d5/sht40-ad1b-r2.pdf",
+   "score": 70,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 39,
+  "disputed": 1
+ },
+ "extraction_runs": {
+  "identity": 2,
+  "map": 3,
+  "operation": 3,
+  "measurements": 2,
+  "examples": 3
+ },
+ "worked_examples": 0,
+ "examples_passed": 0,
+ "compiled": true,
+ "repair_rounds": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 35.457,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 0,
+   "examples_total": 0,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  },
+  {
+   "kind": "check",
+   "name": "crc_corrupt",
+   "pass": true,
+   "detail": "read returned false for a frame with a wrong CRC"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 67.8,
+  "llm": 35.5,
+  "build": 16.4,
+  "host": 5.4
+ },
+ "finished_at": "2026-12-03T08:32:12.330Z"
+}

@@ -1,0 +1,55 @@
+{
+ "what": "One fresh FirstAck kit generation for TMP1075 with the driver written on Verda Inference (DRIVER_LLM=verda). Measured on myy, 2026-12-03, commit 9543540 code path (llm-verda.ts at 471084a).",
+ "command": "DRIVER_LLM=verda VERDA_USAGE_LOG=out/verda-receipt2/usage.jsonl pnpm kit TMP1075 --fresh --out out/verda-receipt2",
+ "mpn": "TMP1075",
+ "datasheet": {
+  "url": "https://ti.com/lit/ds/symlink/tmp1075.pdf",
+  "revision": "SBOS854F – MARCH 2018 – REVISED JUNE 2024"
+ },
+ "generator": {
+  "provider": "Verda Inference",
+  "model": "deepseek-4-1-flash-1017",
+  "reasoning_effort": "high",
+  "max_tokens": 32000,
+  "calls": 1,
+  "tokens_in": 2833,
+  "tokens_out": 16278,
+  "seconds": 40.7,
+  "finish": [
+   "stop"
+  ]
+ },
+ "driver_gate": {
+  "proven": true,
+  "repair_rounds": 0,
+  "compiled_esp32": true,
+  "examples_passed": 14,
+  "worked_examples": 14,
+  "prompt_names_part": false,
+  "seconds": {
+   "total": 66.5,
+   "llm": 40.7,
+   "build": 8.2,
+   "host": 2.5
+  }
+ },
+ "kit": {
+  "proven": true,
+  "address": "0x48",
+  "verdict": "proven against the datasheet in simulation, 2026-12-03: the generated driver reached the part at 0x48 on the generated circuit and decoded 14 datasheet examples (https://ti.com/lit/ds/symlink/tmp1075.pdf). Circuit: draft; compiles in atopile and passes our datasheet-consistency checks. Note: pin numbers not checked.",
+  "examples_basis": "datasheet examples",
+  "seconds": {
+   "total": 101.9,
+   "driver": 66.5,
+   "gates": 18.9
+  },
+  "planted_faults": {
+   "planted": 6,
+   "rejected": 5,
+   "survivors": [
+    "remove-required-wait"
+   ]
+  }
+ },
+ "simulated": "PlatformIO compiled the driver for esp32dev; first contact and the datasheet examples ran natively on the host against a simulated I2C bus and sensor model. No real silicon."
+}

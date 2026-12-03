@@ -1,0 +1,489 @@
+{
+ "mpn": "TMP117",
+ "spec": {
+  "mpn": "TMP117",
+  "manufacturer": "Texas Instruments",
+  "datasheet_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+  "datasheet_revision": "SNOSD82D \u2013 JUNE 2018 \u2013 REVISED SEPTEMBER 2022",
+  "fetched_at": "2026-12-03T08:31:25.304Z",
+  "bus": "I2C",
+  "i2c_addresses": [
+   72,
+   73,
+   74,
+   75
+  ],
+  "protocol": "register_pointer",
+  "register_width_bits": 16,
+  "lsb_first": false,
+  "supply": {
+   "min_v": 1.7,
+   "max_v": 5.5
+  },
+  "registers": [
+   {
+    "name": "Temp_Result",
+    "address": 0,
+    "width_bits": 16,
+    "access": "R",
+    "reset_value": 32768,
+    "bit_fields": [
+     {
+      "name": "T[15:0]",
+      "msb": 15,
+      "lsb": 0,
+      "description": "16-bit, read-only register that stores the most recent temperature conversion results."
+     }
+    ]
+   },
+   {
+    "name": "Configuration",
+    "address": 1,
+    "width_bits": 16,
+    "access": "RW",
+    "reset_value": 544,
+    "bit_fields": [
+     {
+      "name": "HIGH_Alert",
+      "msb": 15,
+      "lsb": 15,
+      "description": "High Alert flag"
+     },
+     {
+      "name": "LOW_Alert",
+      "msb": 14,
+      "lsb": 14,
+      "description": "Low Alert flag"
+     },
+     {
+      "name": "Data_Ready",
+      "msb": 13,
+      "lsb": 13,
+      "description": "Data ready flag"
+     },
+     {
+      "name": "EEPROM_Busy",
+      "msb": 12,
+      "lsb": 12,
+      "description": "EEPROM busy flag"
+     },
+     {
+      "name": "MOD[1:0]",
+      "msb": 11,
+      "lsb": 10,
+      "description": "Set conversion mode"
+     },
+     {
+      "name": "CONV[2:0]",
+      "msb": 9,
+      "lsb": 7,
+      "description": "Conversion cycle bit"
+     },
+     {
+      "name": "AVG[1:0]",
+      "msb": 6,
+      "lsb": 5,
+      "description": "Conversion averaging modes"
+     },
+     {
+      "name": "T/nA",
+      "msb": 4,
+      "lsb": 4,
+      "description": "Therm/alert mode select"
+     },
+     {
+      "name": "POL",
+      "msb": 3,
+      "lsb": 3,
+      "description": "ALERT pin polarity bit"
+     },
+     {
+      "name": "DR/Alert",
+      "msb": 2,
+      "lsb": 2,
+      "description": "ALERT pin select bit"
+     },
+     {
+      "name": "Soft_Reset",
+      "msb": 1,
+      "lsb": 1,
+      "description": "Software reset bit"
+     },
+     {
+      "name": "\u2014",
+      "msb": 0,
+      "lsb": 0,
+      "description": "Not used"
+     }
+    ]
+   },
+   {
+    "name": "THigh_Limit",
+    "address": 2,
+    "width_bits": 16,
+    "access": "RW",
+    "reset_value": 24576,
+    "bit_fields": [
+     {
+      "name": "H[15:0]",
+      "msb": 15,
+      "lsb": 0,
+      "description": "16-bit, read/write register that stores the high limit for comparison with the temperature result."
+     }
+    ]
+   },
+   {
+    "name": "TLow_Limit",
+    "address": 3,
+    "width_bits": 16,
+    "access": "RW",
+    "reset_value": 32768,
+    "bit_fields": [
+     {
+      "name": "L[15:0]",
+      "msb": 15,
+      "lsb": 0,
+      "description": "16-bit, read/write register that stores the low limit for comparison with the temperature result."
+     }
+    ]
+   },
+   {
+    "name": "EEPROM_UL",
+    "address": 4,
+    "width_bits": 16,
+    "access": "RW",
+    "reset_value": 0,
+    "bit_fields": [
+     {
+      "name": "EUN",
+      "msb": 15,
+      "lsb": 15,
+      "description": "EEPROM unlock"
+     },
+     {
+      "name": "EEPROM_Busy",
+      "msb": 14,
+      "lsb": 14,
+      "description": "EEPROM busy"
+     },
+     {
+      "name": "\u2014",
+      "msb": 13,
+      "lsb": 0,
+      "description": "Not used"
+     }
+    ]
+   },
+   {
+    "name": "EEPROM1",
+    "address": 5,
+    "width_bits": 16,
+    "access": "RW",
+    "reset_value": null,
+    "bit_fields": [
+     {
+      "name": "D[15:0]",
+      "msb": 15,
+      "lsb": 0,
+      "description": "This 16-bit register can be used as a scratch pad."
+     }
+    ]
+   },
+   {
+    "name": "EEPROM2",
+    "address": 6,
+    "width_bits": 16,
+    "access": "RW",
+    "reset_value": 0,
+    "bit_fields": [
+     {
+      "name": "D[15:0]",
+      "msb": 15,
+      "lsb": 0,
+      "description": "This 16-bit register can be used as a scratch pad."
+     }
+    ]
+   },
+   {
+    "name": "Temp_Offset",
+    "address": 7,
+    "width_bits": 16,
+    "access": "RW",
+    "reset_value": 0,
+    "bit_fields": [
+     {
+      "name": "D[15:0]",
+      "msb": 15,
+      "lsb": 0,
+      "description": "Temperature offset data from system calibration."
+     }
+    ]
+   },
+   {
+    "name": "EEPROM3",
+    "address": 8,
+    "width_bits": 16,
+    "access": "RW",
+    "reset_value": null,
+    "bit_fields": [
+     {
+      "name": "D[15:0]",
+      "msb": 15,
+      "lsb": 0,
+      "description": "This 16-bit register is used as a scratch pad."
+     }
+    ]
+   },
+   {
+    "name": "Device_ID",
+    "address": 15,
+    "width_bits": 16,
+    "access": "R",
+    "reset_value": 279,
+    "bit_fields": [
+     {
+      "name": "Rev[3:0]",
+      "msb": 15,
+      "lsb": 12,
+      "description": "Indicates the revision number."
+     },
+     {
+      "name": "DID[11:0]",
+      "msb": 11,
+      "lsb": 0,
+      "description": "Indicates the device ID."
+     }
+    ]
+   }
+  ],
+  "commands": [],
+  "timings": {
+   "power_up_ms": 1.5,
+   "conversion_time_ms": 15.5
+  },
+  "start_writes": [],
+  "crc": null,
+  "crc_known": true,
+  "measurements": [
+   {
+    "quantity": "temperature",
+    "unit": "\u00b0C",
+    "source": {
+     "register": 0
+    },
+    "byte_offset": 0,
+    "n_bytes": 2,
+    "lsb_first": false,
+    "field_msb": 15,
+    "field_lsb": 0,
+    "signed": true,
+    "conversion": {
+     "linear": true,
+     "scale_numerator": 0.0078125,
+     "scale_denominator": 1,
+     "offset": 0
+    },
+    "id": "temperature"
+   }
+  ],
+  "worked_examples": [
+   {
+    "measurement_id": "temperature",
+    "raw": 0,
+    "raw_hex": "0x0000",
+    "expected_value": 0,
+    "unit": "\u00b0C",
+    "quote": ""
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 1,
+    "raw_hex": "0x0001",
+    "expected_value": 0.0078125,
+    "unit": "\u00b0C",
+    "quote": ""
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 16,
+    "raw_hex": "0x0010",
+    "expected_value": 0.125,
+    "unit": "\u00b0C",
+    "quote": ""
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 128,
+    "raw_hex": "0x0080",
+    "expected_value": 1,
+    "unit": "\u00b0C",
+    "quote": ""
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 3200,
+    "raw_hex": "0x0C80",
+    "expected_value": 25,
+    "unit": "\u00b0C",
+    "quote": ""
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 12800,
+    "raw_hex": "0x3200",
+    "expected_value": 100,
+    "unit": "\u00b0C",
+    "quote": ""
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 32767,
+    "raw_hex": "0x7FFF",
+    "expected_value": 255.9921,
+    "unit": "\u00b0C",
+    "quote": ""
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 32768,
+    "raw_hex": "0x8000",
+    "expected_value": -256,
+    "unit": "\u00b0C",
+    "quote": ""
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 62336,
+    "raw_hex": "0xF380",
+    "expected_value": -25,
+    "unit": "\u00b0C",
+    "quote": ""
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 65520,
+    "raw_hex": "0xFFF0",
+    "expected_value": -0.125,
+    "unit": "\u00b0C",
+    "quote": ""
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 65535,
+    "raw_hex": "0xFFFF",
+    "expected_value": -0.0078125,
+    "unit": "\u00b0C",
+    "quote": ""
+   }
+  ],
+  "facts": {
+   "agreed": 70,
+   "disputed": 0
+  },
+  "disputed": [],
+  "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf"
+ },
+ "circuit_facts": {
+  "mpn": "TMP117",
+  "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+  "fetched_at": "2026-12-03T08:41:36.909Z",
+  "package": "WSON",
+  "pins": [
+   {
+    "number": "1",
+    "name": "SCL",
+    "role": "i2c_scl",
+    "function": "Serial clock",
+    "tie": "external"
+   },
+   {
+    "number": "2",
+    "name": "GND",
+    "role": "ground",
+    "function": "Ground",
+    "tie": "ground"
+   },
+   {
+    "number": "3",
+    "name": "ALERT",
+    "role": "other",
+    "function": "Over temperature alert or data-ready signal. This open-drain output requires a pullup resistor.",
+    "tie": "external"
+   },
+   {
+    "number": "4",
+    "name": "ADD0",
+    "role": "address",
+    "function": "Address select. Connect to GND, V+, SDA, or SCL.",
+    "tie": "ground"
+   },
+   {
+    "number": "5",
+    "name": "V+",
+    "role": "supply",
+    "function": "Supply voltage",
+    "tie": "supply"
+   },
+   {
+    "number": "6",
+    "name": "SDA",
+    "role": "i2c_sda",
+    "function": "Serial data input and open-drain output. Requires a pullup resistor.",
+    "tie": "external"
+   }
+  ],
+  "supply": [
+   {
+    "pin": "V+",
+    "min_v": 1.7,
+    "max_v": 5.5,
+    "abs_max_v": 6
+   }
+  ],
+  "pullups_required": true,
+  "pullup_ohm": 5000,
+  "address_pins": [
+   "ADD0"
+  ],
+  "address_table": [
+   {
+    "address": 72,
+    "straps": {
+     "ADD0": "GND"
+    },
+    "variant": null
+   },
+   {
+    "address": 73,
+    "straps": {
+     "ADD0": "SUPPLY"
+    },
+    "variant": null
+   },
+   {
+    "address": 74,
+    "straps": {
+     "ADD0": "SDA"
+    },
+    "variant": null
+   },
+   {
+    "address": 75,
+    "straps": {
+     "ADD0": "SCL"
+    },
+    "variant": null
+   }
+  ],
+  "decoupling": [
+   {
+    "pin": "V+",
+    "farad": 1e-07
+   }
+  ],
+  "agreed": 24,
+  "disputed": []
+ },
+ "files": [],
+ "note": "Facts of the stored TMP117 kit (generated 2026-12-03 from the TI datasheet), without the driver files and without quoted datasheet text. Test fixture for the check."
+}

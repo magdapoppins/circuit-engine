@@ -1,0 +1,90 @@
+/* Layout of the library pages only. Placeholder look: every visual piece is a component in
+   src/components/firstack/ (class prefix fa-), restyled by the visual-language owner. Colours come from tokens.css. */
+.fa-page { box-sizing: border-box; height: calc(100dvh - var(--fa-nav-h, 0px)); overflow: auto; padding: 20px 24px 64px; }
+.fa-page a { color: inherit; }
+.fa-main { max-width: 1280px; margin: 0 auto; }
+.fa-main h1 { margin: 0 0 4px; font-size: 28px; }
+.fa-main h2 { margin: 32px 0 8px; font-size: 19px; }
+.fa-main h3 { margin: 20px 0 6px; font-size: 15px; }
+.fa-note, .fa-empty, .fa-main small { color: var(--muted); }
+.fa-empty { margin: 8px 0; padding: 0; text-align: left; max-width: none; }
+.fa-main small { display: block; }
+.fa-main input, .fa-main select, .fa-main button { background: var(--well); border: 1px solid var(--line); border-radius: 4px; padding: 6px 10px; }
+.fa-main select { font: inherit; color: inherit; }
+.fa-main button { cursor: pointer; }
+.fa-main button:disabled { opacity: 0.5; cursor: default; }
+.fa-main button[aria-pressed="true"] { border-color: currentColor; font-weight: 700; }
+.fa-main code { font-family: var(--font-mono, monospace); font-size: 0.92em; }
+
+.fa-status { display: inline-block; border: 1px solid currentColor; border-radius: 3px; padding: 0 6px; font-weight: 700; white-space: nowrap; color: var(--unknown); }
+.fa-status[data-status="proven"] { color: var(--ok); }
+.fa-status[data-status="not-proven"] { color: var(--fail); }
+.fa-status[data-status="cannot-judge"] { color: var(--risk); }
+
+.fa-catalogue-controls { display: flex; flex-wrap: wrap; gap: 16px; align-items: end; }
+.fa-catalogue-controls input[type="search"] { width: 360px; }
+.fa-catalogue-controls fieldset { border: 0; padding: 0; margin: 0; display: flex; gap: 6px; align-items: center; }
+.fa-catalogue-controls legend { float: left; margin-right: 6px; padding: 0; }
+.fa-catalogue-count { color: var(--muted); margin: 12px 0 4px; }
+.fa-catalogue-list { list-style: none; margin: 0; padding: 0; }
+.fa-partcard { display: grid; grid-template-columns: 170px 170px 120px 1fr 1.2fr 300px; gap: 4px 14px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.fa-partcard-head { color: var(--muted); font-size: 0.85em; }
+.fa-partcard-mpn { font-weight: 700; }
+.fa-partcard .fa-status { justify-self: start; }
+.fa-partcard-reason { grid-column: 1 / -1; color: var(--muted); font-size: 0.88em; }
+.fa-request { margin-top: 36px; padding: 16px; border: 1px solid var(--line); border-radius: 6px; max-width: 860px; }
+.fa-request h2 { margin-top: 0; }
+.fa-runresult { margin-top: 12px; padding: 10px 12px; border-left: 3px solid var(--line); }
+.fa-runresult ol { margin: 4px 0; padding-left: 18px; color: var(--muted); }
+
+.fa-spec-head { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.fa-spec-head p { margin: 4px 0; }
+.fa-actions { margin-top: 12px; }
+.fa-actions-check { margin-left: 8px; }
+.fa-facts, .fa-runs { width: 100%; border-collapse: collapse; }
+.fa-facts th, .fa-facts td, .fa-runs th, .fa-runs td { text-align: left; vertical-align: top; padding: 5px 12px 5px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.fa-facts thead th, .fa-runs thead th { color: var(--muted); font-size: 0.85em; }
+.fa-facts-group th { padding-top: 16px; font-weight: 700; color: var(--muted); }
+.fa-fact-value { font-weight: 700; }
+.fa-fact-value code { margin-right: 8px; }
+.fa-fact-source { font-weight: 400; }
+.fa-fact[data-agreed="disputed"] .fa-fact-flag { color: var(--risk); border: 1px solid currentColor; border-radius: 3px; padding: 0 4px; font-size: 0.8em; }
+.fa-fact[data-agreed="settled-by-run"] .fa-fact-agreed { color: var(--ok); }
+.fa-fact-agreed small { max-width: 34ch; }
+.fa-fact-action a { color: var(--muted); font-size: 0.85em; white-space: nowrap; }
+.fa-spec-two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
+.fa-circuit { margin: 0; }
+.fa-circuit img { width: 100%; max-width: 620px; background: var(--paper); border-radius: 4px; }
+.fa-circuit figcaption, .fa-trace figcaption { color: var(--muted); font-size: 0.88em; }
+.fa-files ul, .fa-gate-parts, .fa-trace ol, .fa-proposals-list { list-style: none; margin: 0 0 8px; padding: 0; }
+.fa-gate-verdict { font-weight: 700; margin: 4px 0; }
+.fa-gate-origin, .fa-gate-simulated { color: var(--muted); margin: 4px 0; }
+.fa-gate-parts li { padding: 3px 0; }
+.fa-gate-parts li[data-pass="true"] .fa-gate-lamp { color: var(--ok); }
+.fa-gate-parts li[data-pass="false"] .fa-gate-lamp { color: var(--fail); }
+.fa-trace { margin: 0; }
+.fa-trace ol { background: var(--well); padding: 10px 12px; border-radius: 4px; max-height: 300px; overflow: auto; }
+.fa-trace li[data-ack="false"] { color: var(--fail); }
+.fa-trace code { white-space: pre; }
+.fa-ledgerline[data-kind="charged"] b { color: var(--debit); }
+.fa-ledgerline[data-kind="reversed"] b { color: var(--reverse); }
+.fa-proposals form { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: end; margin: 8px 0; }
+.fa-proposals form select { max-width: 320px; }
+.fa-proposal { padding: 10px 0; border-top: 1px solid var(--line); }
+.fa-proposal p { margin: 4px 0; }
+.fa-proposal-status { color: var(--risk); }
+.fa-proposal[data-outcome="still-passes"] .fa-proposal-recheck b { color: var(--ok); }
+.fa-proposal[data-outcome="no-longer-passes"] .fa-proposal-recheck b { color: var(--fail); }
+.fa-spec-compact { width: 420px; padding: 12px; border: 1px solid var(--line); border-radius: 6px; }
+.fa-spec-compact .fa-spec-mpn { font-size: 20px; }
+.fa-spec-compact .fa-facts { font-size: 0.9em; }
+
+.fa-topnav { margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+.fa-alternatives { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--line); }
+.fa-alt-level { display: inline-block; border: 1px solid var(--line); border-radius: 3px; padding: 0 6px; font-size: 0.85em; font-weight: 700; text-transform: lowercase; }
+.fa-alt-level[data-level="drop-in"] { color: var(--ok); border-color: currentColor; }
+.fa-alt-level[data-level="footprint"] { color: var(--debit); border-color: currentColor; }
+.fa-alt-checks { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 0.88em; }
+.fa-alt-checks li[data-result="match"] { color: var(--ok); }
+.fa-alt-checks li[data-result="differs"] { color: var(--fail); }
+.fa-alt-checks li[data-result="unknown"] { color: var(--muted); }

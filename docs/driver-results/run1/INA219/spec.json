@@ -1,0 +1,268 @@
+{
+ "mpn": "INA219",
+ "manufacturer": "Texas Instruments",
+ "datasheet_url": "https://ti.com/lit/ds/symlink/ina219.pdf",
+ "datasheet_revision": "SBOS448G –AUGUST 2008–REVISED DECEMBER 2015",
+ "fetched_at": "2026-12-03T08:31:23.389Z",
+ "bus": "I2C",
+ "i2c_addresses": [
+  64,
+  65,
+  66,
+  67,
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79
+ ],
+ "protocol": "register_pointer",
+ "register_width_bits": 16,
+ "lsb_first": false,
+ "supply": {
+  "min_v": 3,
+  "max_v": 5.5
+ },
+ "registers": [
+  {
+   "name": "Configuration",
+   "address": 0,
+   "width_bits": 16,
+   "access": "R/W",
+   "reset_value": 14751,
+   "bit_fields": [
+    {
+     "name": "RST",
+     "msb": 15,
+     "lsb": 15,
+     "description": "Resets all registers to default values; this bit self-clears."
+    },
+    {
+     "name": "BRNG",
+     "msb": 13,
+     "lsb": 13,
+     "description": "Bus Voltage Range: 0 = 16V FSR, 1 = 32V FSR"
+    },
+    {
+     "name": "PG",
+     "msb": 12,
+     "lsb": 11,
+     "description": "Sets PGA gain and range"
+    },
+    {
+     "name": "BADC",
+     "msb": 10,
+     "lsb": 7,
+     "description": "Adjusts Bus ADC resolution or sets sample averaging"
+    },
+    {
+     "name": "SADC",
+     "msb": 6,
+     "lsb": 3,
+     "description": "Adjusts Shunt ADC resolution or sets sample averaging"
+    },
+    {
+     "name": "MODE",
+     "msb": 2,
+     "lsb": 0,
+     "description": "Selects continuous, triggered, or power-down mode of operation"
+    }
+   ]
+  },
+  {
+   "name": "Shunt voltage",
+   "address": 1,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": null,
+   "bit_fields": [
+    {
+     "name": "Shunt Voltage",
+     "msb": 15,
+     "lsb": 0,
+     "description": "Shunt voltage measurement data"
+    }
+   ]
+  },
+  {
+   "name": "Bus voltage",
+   "address": 2,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": null,
+   "bit_fields": [
+    {
+     "name": "Bus Voltage",
+     "msb": 15,
+     "lsb": 3,
+     "description": "Bus voltage measurement data"
+    },
+    {
+     "name": "CNVR",
+     "msb": 1,
+     "lsb": 1,
+     "description": "Conversion Ready bit"
+    },
+    {
+     "name": "OVF",
+     "msb": 0,
+     "lsb": 0,
+     "description": "Math Overflow Flag"
+    }
+   ]
+  },
+  {
+   "name": "Power",
+   "address": 3,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "Power",
+     "msb": 15,
+     "lsb": 0,
+     "description": "Power measurement data"
+    }
+   ]
+  },
+  {
+   "name": "Current",
+   "address": 4,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "Current",
+     "msb": 15,
+     "lsb": 0,
+     "description": "Current measurement data"
+    }
+   ]
+  },
+  {
+   "name": "Calibration",
+   "address": 5,
+   "width_bits": 16,
+   "access": "R/W",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "Calibration",
+     "msb": 15,
+     "lsb": 0,
+     "description": "Sets full-scale range and LSB of current and power measurements"
+    }
+   ]
+  }
+ ],
+ "commands": [],
+ "timings": {
+  "power_up_ms": 0,
+  "conversion_time_ms": 0.532
+ },
+ "start_writes": [],
+ "crc": null,
+ "crc_known": true,
+ "measurements": [
+  {
+   "quantity": "shunt_voltage",
+   "unit": "V",
+   "source": {
+    "register": 1
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 0,
+   "signed": true,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 0.00001,
+    "scale_denominator": 1,
+    "offset": 0
+   },
+   "id": "shunt_voltage"
+  },
+  {
+   "quantity": "bus_voltage",
+   "unit": "V",
+   "source": {
+    "register": 2
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 3,
+   "signed": false,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 0.004,
+    "scale_denominator": 1,
+    "offset": 0
+   },
+   "id": "bus_voltage"
+  }
+ ],
+ "worked_examples": [
+  {
+   "measurement_id": "bus_voltage",
+   "raw": 23960,
+   "raw_hex": "0x5D98",
+   "expected_value": 11.98,
+   "unit": "V",
+   "quote": "Bus 02h 5D98h 0BB3 2995 4 mV 11.98 V"
+  },
+  {
+   "measurement_id": "shunt_voltage",
+   "raw": 2000,
+   "raw_hex": "0x07D0",
+   "expected_value": 20,
+   "unit": "V",
+   "quote": "Shunt 01h 07D0h 2000 10 V 20 mV"
+  }
+ ],
+ "facts": {
+  "agreed": 55,
+  "disputed": 4
+ },
+ "disputed": [
+  {
+   "key": "meas:reg0x03@0",
+   "seen": [
+    "2|false|15|0|false|lin:0:0",
+    "2|false|15|0|false|lin:0.02:0"
+   ]
+  },
+  {
+   "key": "meas:reg0x04@0",
+   "seen": [
+    "2|false|15|0|true|lin:0:0",
+    "2|false|15|0|true|lin:0.001:0"
+   ]
+  },
+  {
+   "key": "ex:reg0x04|0x2710|10",
+   "seen": [
+    "agreed, but no single agreed measurement to attach it to"
+   ]
+  },
+  {
+   "key": "ex:reg0x03|0x1766|119.8",
+   "seen": [
+    "agreed, but no single agreed measurement to attach it to"
+   ]
+  }
+ ],
+ "source_url": "https://ti.com/lit/ds/symlink/ina219.pdf"
+}

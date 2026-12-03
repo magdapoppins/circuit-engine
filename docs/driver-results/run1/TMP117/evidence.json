@@ -1,0 +1,106 @@
+{
+ "mpn": "TMP117",
+ "proven": true,
+ "verdict": "proven against datasheet https://ti.com/lit/ds/symlink/tmp117.pdf in simulation, 2026-12-03",
+ "failed_step": null,
+ "reason": "11 datasheet examples decoded correctly through the simulated bus",
+ "datasheet_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+ "datasheet_revision": "SNOSD82D – JUNE 2018 – REVISED SEPTEMBER 2022",
+ "urls": [
+  {
+   "url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+   "score": 195,
+   "used": true
+  },
+  {
+   "url": "https://ti.com/lit/ug/snou161/snou161.pdf",
+   "score": 170,
+   "used": false
+  },
+  {
+   "url": "https://ti.com/document-viewer/TMP117/datasheet/GUID-15DF8DE7-E1E0-4EF8-8937-A40EA4F097CF",
+   "score": 145,
+   "used": false
+  },
+  {
+   "url": "https://cdn.sparkfun.com/assets/4/2/3/3/6/Datasheets_tmp117.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://mouser.com/datasheet/2/737/adafruit_tmp117_high_accuracy_i2c_temperature_moni-1952426.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://cdn.sparkfun.com/assets/9/e/5/1/8/tmp117.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://tr.ic-components.com/files/46/TMP117AIDRVR.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://pk.ic-components.com/files/bd/TMP117AIDRVR.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://github.com/sparkfun/SparkFun_TMP117_Arduino_Library/blob/master/src/SparkFun_TMP117.cpp",
+   "score": 20,
+   "used": false
+  },
+  {
+   "url": "https://raw.githubusercontent.com/adafruit/Adafruit_TMP117/master/Adafruit_TMP117.h",
+   "score": 20,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 70,
+  "disputed": 0
+ },
+ "extraction_runs": {
+  "identity": 3,
+  "operation": 2,
+  "measurements": 2,
+  "map": 2,
+  "examples": 2
+ },
+ "worked_examples": 11,
+ "examples_passed": 11,
+ "compiled": true,
+ "repair_rounds": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 24.549,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 11,
+   "examples_total": 11,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 65.1,
+  "llm": 24.5,
+  "build": 19.8,
+  "host": 3.5
+ },
+ "finished_at": "2026-12-03T08:32:09.676Z"
+}

@@ -1,0 +1,296 @@
+{
+  "source": "live agent",
+  "events": [
+    {
+      "id": "0c968e82-6a18-475e-9567-233ef0eff0ae",
+      "time": "2026-12-03T13:23:34.528Z",
+      "route": "POST /api/v1/events",
+      "status": 204,
+      "summary": "Started live agent.",
+      "creditsCharged": 0,
+      "creditsReversed": 0,
+      "display": {
+        "source": "live agent"
+      }
+    },
+    {
+      "id": "c5dfb538-cbe6-4fa4-b7e0-c11b35468d76",
+      "time": "2026-12-03T13:23:35.819Z",
+      "route": "GET /api/v1/parts/{mpn}/research",
+      "status": 200,
+      "summary": "Stored part research: proven in simulation · no charge.",
+      "creditsCharged": 0,
+      "creditsReversed": 0,
+      "display": {
+        "researchVerdict": "proven"
+      }
+    },
+    {
+      "id": "bb763154-e726-41cc-85b5-f8f694b520a1",
+      "time": "2026-12-03T13:23:37.151Z",
+      "route": "POST /api/v1/events",
+      "status": 204,
+      "summary": "Draft ready: TMP1075 + ESP32, firmware calls 0x48.",
+      "creditsCharged": 0,
+      "creditsReversed": 0,
+      "display": {
+        "cue": "draft-ready"
+      }
+    },
+    {
+      "id": "c177155b-c9d2-43ab-bd6c-80cf23794471",
+      "time": "2026-12-03T13:23:37.428Z",
+      "route": "POST /api/v1/order",
+      "status": 402,
+      "summary": "Mock order refused: no Order key.",
+      "creditsCharged": 0,
+      "creditsReversed": 0
+    },
+    {
+      "id": "51c7f0d7-9d91-464f-a231-ccfc89f40b2b",
+      "time": "2026-12-03T13:23:37.612Z",
+      "route": "GET /api/v1/parts/{mpn}/prompt",
+      "status": 200,
+      "summary": "Sourced prompt",
+      "creditsCharged": 0,
+      "creditsReversed": 0
+    },
+    {
+      "id": "bae0b68e-50c1-449a-9dff-81ecc899b68b",
+      "time": "2026-12-03T13:23:38.156Z",
+      "route": "GET /api/v1/parts/{mpn}/prompt",
+      "status": 200,
+      "summary": "Sourced prompt",
+      "creditsCharged": 0,
+      "creditsReversed": 0
+    },
+    {
+      "id": "9645b1a9-49b2-464d-8074-700deb5e60d0",
+      "time": "2026-12-03T13:23:38.963Z",
+      "route": "POST /api/v1/check",
+      "status": 402,
+      "summary": "Payment required: check costs 20 credits, nothing debited.",
+      "creditsCharged": 0,
+      "creditsReversed": 0
+    },
+    {
+      "id": "6fbfac2c-2749-43c1-a8ae-f2aed72ffc9c",
+      "time": "2026-12-03T13:23:39.442Z",
+      "route": "POST /api/v1/events",
+      "status": 204,
+      "summary": "Test credits added by the local payment stand-in; no money moved.",
+      "creditsCharged": 0,
+      "creditsReversed": 0,
+      "display": {
+        "cue": "test-funded"
+      }
+    },
+    {
+      "id": "cc4ad7f9-c909-4c36-a926-d7c1edf7dcf3",
+      "time": "2026-12-03T13:23:40.818Z",
+      "route": "GET /api/v1/balance",
+      "status": 200,
+      "summary": "Balance: 200 credits.",
+      "creditsCharged": 0,
+      "creditsReversed": 0,
+      "display": {
+        "balance": 200
+      }
+    },
+    {
+      "id": "4b70b4d0-1627-4fe6-a895-94dd23dbd5db",
+      "time": "2026-12-03T13:23:40.844Z",
+      "route": "GET /api/v1/ledger",
+      "status": 200,
+      "summary": "Credit ledger",
+      "creditsCharged": 0,
+      "creditsReversed": 0
+    },
+    {
+      "id": "3c3bba7a-0e0e-4c68-94a1-77638ace2bab",
+      "time": "2026-12-03T13:23:40.865Z",
+      "route": "POST /api/v1/events",
+      "status": 204,
+      "summary": "Starting a wiring and firmware check on the simulated bus…",
+      "creditsCharged": 0,
+      "creditsReversed": 0,
+      "display": {
+        "cue": "check-start"
+      }
+    },
+    {
+      "id": "9ef7262c-da70-4a02-b4cd-6421e9004613",
+      "time": "2026-12-03T13:24:12.552Z",
+      "route": "POST /api/v1/check",
+      "status": 200,
+      "summary": "0x48 NACK · circuit strapped to 0x49.",
+      "creditsCharged": 20,
+      "creditsReversed": 20,
+      "checkId": "chk_f0e8d1e4deb5a14c",
+      "display": {
+        "checkVerdict": "no_contact",
+        "trace": [
+          {
+            "direction": "W",
+            "address": 72,
+            "ack": false,
+            "phase": "loop"
+          },
+          {
+            "direction": "W",
+            "address": 72,
+            "ack": false,
+            "phase": "loop"
+          },
+          {
+            "direction": "W",
+            "address": 72,
+            "ack": false,
+            "phase": "loop"
+          }
+        ],
+        "strappedAddress": 73,
+        "targetCompiled": true
+      }
+    },
+    {
+      "id": "a03accc4-2bc3-4373-b63b-e32014a96bd7",
+      "time": "2026-12-03T13:24:12.857Z",
+      "route": "GET /api/v1/balance",
+      "status": 200,
+      "summary": "Balance: 200 credits.",
+      "creditsCharged": 0,
+      "creditsReversed": 0,
+      "display": {
+        "balance": 200
+      }
+    },
+    {
+      "id": "5b457e0d-5d35-42be-ada5-7a16f69a08ca",
+      "time": "2026-12-03T13:24:19.463Z",
+      "route": "POST /api/v1/events",
+      "status": 204,
+      "summary": "Edited board.net: moved TMP1075 A0 from VDD to GND; firmware unchanged.",
+      "creditsCharged": 0,
+      "creditsReversed": 0,
+      "display": {
+        "cue": "strap-fixed"
+      }
+    },
+    {
+      "id": "9e948b43-2d97-40f0-a9eb-972baa9953a8",
+      "time": "2026-12-03T13:24:20.767Z",
+      "route": "POST /api/v1/events",
+      "status": 204,
+      "summary": "Starting a wiring and firmware check on the simulated bus…",
+      "creditsCharged": 0,
+      "creditsReversed": 0,
+      "display": {
+        "cue": "check-start"
+      }
+    },
+    {
+      "id": "9d9031cb-3eff-478f-a80e-a49a522fd3cd",
+      "time": "2026-12-03T13:24:47.485Z",
+      "route": "POST /api/v1/orderkey",
+      "status": 200,
+      "summary": "Contact at 0x48 · 14/14 datasheet examples · Order key issued.",
+      "creditsCharged": 20,
+      "creditsReversed": 0,
+      "checkId": "chk_7092b5172c085f6f",
+      "display": {
+        "checkVerdict": "contact",
+        "trace": [
+          {
+            "direction": "W",
+            "address": 72,
+            "ack": true,
+            "phase": "loop"
+          },
+          {
+            "direction": "R",
+            "address": 72,
+            "ack": true,
+            "phase": "loop"
+          },
+          {
+            "direction": "W",
+            "address": 72,
+            "ack": true,
+            "phase": "loop"
+          },
+          {
+            "direction": "R",
+            "address": 72,
+            "ack": true,
+            "phase": "loop"
+          },
+          {
+            "direction": "W",
+            "address": 72,
+            "ack": true,
+            "phase": "loop"
+          },
+          {
+            "direction": "R",
+            "address": 72,
+            "ack": true,
+            "phase": "loop"
+          }
+        ],
+        "strappedAddress": 72,
+        "targetCompiled": true,
+        "examples": {
+          "decoded": 14,
+          "total": 14
+        },
+        "badge": "passed"
+      }
+    },
+    {
+      "id": "4cd2a192-5206-40be-a96b-9e9893d1cdd1",
+      "time": "2026-12-03T13:24:47.496Z",
+      "route": "POST /api/v1/order",
+      "status": 200,
+      "summary": "Mock order accepted; nothing is manufactured.",
+      "creditsCharged": 0,
+      "creditsReversed": 0,
+      "display": {
+        "order": "mock-accepted"
+      }
+    },
+    {
+      "id": "cf360e6d-d0ad-4e4a-9e83-8dee85d56edb",
+      "time": "2026-12-03T13:24:47.781Z",
+      "route": "GET /api/v1/balance",
+      "status": 200,
+      "summary": "Balance: 180 credits.",
+      "creditsCharged": 0,
+      "creditsReversed": 0,
+      "display": {
+        "balance": 180
+      }
+    },
+    {
+      "id": "3e3623ec-84f3-4840-9cc8-93a74b59ce02",
+      "time": "2026-12-03T13:24:49.652Z",
+      "route": "POST /api/v1/events",
+      "status": 204,
+      "summary": "Edited one byte in board.net: R1 4k7 → 4k8; reusing the same Order key.",
+      "creditsCharged": 0,
+      "creditsReversed": 0,
+      "display": {
+        "cue": "design-edited"
+      }
+    },
+    {
+      "id": "98669d0f-0f9c-4ac6-bd63-84a967bc4d08",
+      "time": "2026-12-03T13:24:50.774Z",
+      "route": "POST /api/v1/order",
+      "status": 409,
+      "summary": "Mock order refused: design changed since the check passed.",
+      "creditsCharged": 0,
+      "creditsReversed": 0
+    }
+  ]
+}

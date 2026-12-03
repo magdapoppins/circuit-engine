@@ -1,0 +1,107 @@
+{
+ "mpn": "TLE493D-P3I8",
+ "proven": false,
+ "verdict": "not proven: only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "failed_step": "examples",
+ "reason": "only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "datasheet_url": "https://download.mikroe.com/documents/datasheets/TLE493D-P3I8_datasheet.pdf",
+ "datasheet_revision": "Rev. 1.1",
+ "urls": [
+  {
+   "url": "https://infineon.com/assets/row/public/documents/30/49/infineon-tle493d-p3i8-datasheet-en.pdf",
+   "score": 195,
+   "used": false,
+   "error": "target_wrong_page: The fetch returned a different page, not the requested one"
+  },
+  {
+   "url": "https://download.mikroe.com/documents/datasheets/TLE493D-P3I8_datasheet.pdf",
+   "score": 95,
+   "used": true
+  },
+  {
+   "url": "https://mouser.com/catalog/specsheets/Infineon_4_cip00325_1.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://docs.rs-online.com/9415/A700000013463122.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://media.digikey.com/pdf/Data%20Sheets/Infineon%20PDFs/TLI493D-A2B6_v1.2_2-8-19.pdf",
+   "score": 50,
+   "used": false
+  },
+  {
+   "url": "https://docs.rs-online.com/c8fe/A700000013356212.pdf",
+   "score": 50,
+   "used": false
+  },
+  {
+   "url": "https://device.report/m/2156388e705dd225076b1ae814b3a3289e0e583d0908171700073d1b0e1f4a17",
+   "score": 20,
+   "used": false
+  },
+  {
+   "url": "https://electronics.stackexchange.com/questions/408318/avr-can-write-i2c-but-fails-to-read-fails-to-write-register-address",
+   "score": 0,
+   "used": false
+  },
+  {
+   "url": "https://community.infineon.com/t5/Knowledge-Base-Articles/XENSIV-TLx-493D-x2B6-I2C-Interface/ta-p/696897",
+   "score": -900,
+   "used": false
+  },
+  {
+   "url": "https://community.infineon.com/t5/3D-sensors/How-to-configure-and-read-Magnetic-Fields-from-the-TLV493D-A1B6-Sensor/td-p/918738",
+   "score": -900,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 107,
+  "disputed": 48
+ },
+ "extraction_runs": {
+  "identity": 5,
+  "operation": 3,
+  "measurements": 4,
+  "map": 2,
+  "examples": 3
+ },
+ "worked_examples": 0,
+ "examples_passed": 0,
+ "compiled": true,
+ "repair_rounds": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 33.333,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 0,
+   "examples_total": 0,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 83,
+  "llm": 33.3,
+  "build": 4.1,
+  "host": 1.3
+ },
+ "finished_at": "2026-12-03T08:51:08.456Z"
+}

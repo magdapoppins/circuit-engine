@@ -1,0 +1,342 @@
+{
+ "mpn": "MPU-6050",
+ "manufacturer": "InvenSense",
+ "datasheet_url": "https://cdn.sparkfun.com/datasheets/Sensors/Accelerometers/RM-MPU-6000A.pdf",
+ "datasheet_revision": "RM-MPU-6000A-00 rev 4.0",
+ "fetched_at": "2026-12-03T08:44:17.843Z",
+ "bus": "I2C",
+ "i2c_addresses": [
+  104,
+  105
+ ],
+ "protocol": "register_pointer",
+ "register_width_bits": 8,
+ "lsb_first": false,
+ "supply": {
+  "min_v": 2.375,
+  "max_v": 3.46
+ },
+ "registers": [
+  {
+   "name": "GYRO_CONFIG",
+   "address": 27,
+   "width_bits": 8,
+   "access": "RW",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "ACCEL_CONFIG",
+   "address": 28,
+   "width_bits": 8,
+   "access": "RW",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "ACCEL_XOUT_H",
+   "address": 59,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "ACCEL_XOUT_L",
+   "address": 60,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "ACCEL_YOUT_H",
+   "address": 61,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "ACCEL_YOUT_L",
+   "address": 62,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "ACCEL_ZOUT_H",
+   "address": 63,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "ACCEL_ZOUT_L",
+   "address": 64,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "TEMP_OUT_H",
+   "address": 65,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "TEMP_OUT_L",
+   "address": 66,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "GYRO_XOUT_H",
+   "address": 67,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "GYRO_XOUT_L",
+   "address": 68,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "GYRO_YOUT_H",
+   "address": 69,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "GYRO_YOUT_L",
+   "address": 70,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "GYRO_ZOUT_H",
+   "address": 71,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "GYRO_ZOUT_L",
+   "address": 72,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": []
+  },
+  {
+   "name": "PWR_MGMT_1",
+   "address": 107,
+   "width_bits": 8,
+   "access": "RW",
+   "reset_value": 64,
+   "bit_fields": [
+    {
+     "name": "SLEEP",
+     "msb": 6,
+     "lsb": 6,
+     "description": "1 = sleep mode; the device powers up asleep"
+    },
+    {
+     "name": "CLKSEL",
+     "msb": 2,
+     "lsb": 0,
+     "description": "clock source; 1 = gyro X PLL, recommended over the internal oscillator"
+    }
+   ]
+  },
+  {
+   "name": "WHO_AM_I",
+   "address": 117,
+   "width_bits": 8,
+   "access": "R",
+   "reset_value": 104,
+   "bit_fields": []
+  }
+ ],
+ "commands": [],
+ "timings": {
+  "power_up_ms": 100,
+  "conversion_time_ms": 30
+ },
+ "start_writes": [
+  {
+   "register": 107,
+   "mask": 71,
+   "value": 1,
+   "purpose": "leave sleep mode, clock from gyro X PLL"
+  }
+ ],
+ "crc": null,
+ "crc_known": true,
+ "measurements": [
+  {
+   "id": "acceleration_x",
+   "quantity": "acceleration_x",
+   "unit": "g",
+   "source": {
+    "register": 59
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 0,
+   "signed": true,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 1,
+    "scale_denominator": 16384,
+    "offset": 0
+   }
+  },
+  {
+   "id": "acceleration_y",
+   "quantity": "acceleration_y",
+   "unit": "g",
+   "source": {
+    "register": 61
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 0,
+   "signed": true,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 1,
+    "scale_denominator": 16384,
+    "offset": 0
+   }
+  },
+  {
+   "id": "acceleration_z",
+   "quantity": "acceleration_z",
+   "unit": "g",
+   "source": {
+    "register": 63
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 0,
+   "signed": true,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 1,
+    "scale_denominator": 16384,
+    "offset": 0
+   }
+  },
+  {
+   "id": "temperature",
+   "quantity": "temperature",
+   "unit": "C",
+   "source": {
+    "register": 65
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 0,
+   "signed": true,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 1,
+    "scale_denominator": 340,
+    "offset": 36.53
+   }
+  },
+  {
+   "id": "angular_velocity_x",
+   "quantity": "angular_velocity_x",
+   "unit": "deg/s",
+   "source": {
+    "register": 67
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 0,
+   "signed": true,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 1,
+    "scale_denominator": 131,
+    "offset": 0
+   }
+  },
+  {
+   "id": "angular_velocity_y",
+   "quantity": "angular_velocity_y",
+   "unit": "deg/s",
+   "source": {
+    "register": 69
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 0,
+   "signed": true,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 1,
+    "scale_denominator": 131,
+    "offset": 0
+   }
+  },
+  {
+   "id": "angular_velocity_z",
+   "quantity": "angular_velocity_z",
+   "unit": "deg/s",
+   "source": {
+    "register": 71
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 0,
+   "signed": true,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 1,
+    "scale_denominator": 131,
+    "offset": 0
+   }
+  }
+ ],
+ "worked_examples": [],
+ "facts": {
+  "agreed": 0,
+  "disputed": 0
+ },
+ "disputed": [],
+ "source_url": "https://cdn.sparkfun.com/datasheets/Sensors/Accelerometers/RM-MPU-6000A.pdf"
+}

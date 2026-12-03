@@ -1,0 +1,3375 @@
+{
+ "block": {
+  "backend": "verda-inference (inference.verda.com)",
+  "provider": "verda-inference",
+  "models": [
+   "kimi-k3-1-pro",
+   "glm-5-4"
+  ],
+  "mode": "both",
+  "source_url": "https://sensirion.com/media/documents/33FD6951/6555C40E/Sensirion_Datasheet_SHT4x.pdf",
+  "pages": [
+   {
+    "n": 1,
+    "kind": "examples"
+   },
+   {
+    "n": 3,
+    "kind": "formula"
+   },
+   {
+    "n": 10,
+    "kind": "timing"
+   },
+   {
+    "n": 11,
+    "kind": "formula"
+   },
+   {
+    "n": 12,
+    "kind": "register_map"
+   },
+   {
+    "n": 16,
+    "kind": "pinout"
+   },
+   {
+    "n": 21,
+    "kind": "examples"
+   }
+  ],
+  "readings": 6,
+  "grid": [
+   {
+    "page": 1,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "differs"
+   },
+   {
+    "page": 3,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "agrees"
+   },
+   {
+    "page": 10,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "differs"
+   },
+   {
+    "page": 11,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "read"
+   },
+   {
+    "page": 12,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "agrees"
+   },
+   {
+    "page": 16,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "agrees"
+   },
+   {
+    "page": 21,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "read"
+   },
+   {
+    "page": 1,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "differs"
+   },
+   {
+    "page": 3,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "agrees"
+   },
+   {
+    "page": 10,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "differs"
+   },
+   {
+    "page": 11,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "read"
+   },
+   {
+    "page": 12,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "agrees"
+   },
+   {
+    "page": 16,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "agrees"
+   },
+   {
+    "page": 21,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "read"
+   },
+   {
+    "page": 1,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "differs"
+   },
+   {
+    "page": 3,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "agrees"
+   },
+   {
+    "page": 10,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "differs"
+   },
+   {
+    "page": 11,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "read"
+   },
+   {
+    "page": 12,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "agrees"
+   },
+   {
+    "page": 16,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "agrees"
+   },
+   {
+    "page": 21,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "read"
+   },
+   {
+    "page": 1,
+    "reading": "glm-5-4#1",
+    "state": "differs"
+   },
+   {
+    "page": 3,
+    "reading": "glm-5-4#1",
+    "state": "agrees"
+   },
+   {
+    "page": 10,
+    "reading": "glm-5-4#1",
+    "state": "differs"
+   },
+   {
+    "page": 11,
+    "reading": "glm-5-4#1",
+    "state": "read"
+   },
+   {
+    "page": 12,
+    "reading": "glm-5-4#1",
+    "state": "agrees"
+   },
+   {
+    "page": 16,
+    "reading": "glm-5-4#1",
+    "state": "agrees"
+   },
+   {
+    "page": 21,
+    "reading": "glm-5-4#1",
+    "state": "read"
+   },
+   {
+    "page": 1,
+    "reading": "glm-5-4#2",
+    "state": "differs"
+   },
+   {
+    "page": 3,
+    "reading": "glm-5-4#2",
+    "state": "agrees"
+   },
+   {
+    "page": 10,
+    "reading": "glm-5-4#2",
+    "state": "differs"
+   },
+   {
+    "page": 11,
+    "reading": "glm-5-4#2",
+    "state": "read"
+   },
+   {
+    "page": 12,
+    "reading": "glm-5-4#2",
+    "state": "agrees"
+   },
+   {
+    "page": 16,
+    "reading": "glm-5-4#2",
+    "state": "agrees"
+   },
+   {
+    "page": 21,
+    "reading": "glm-5-4#2",
+    "state": "read"
+   },
+   {
+    "page": 1,
+    "reading": "glm-5-4#3",
+    "state": "differs"
+   },
+   {
+    "page": 3,
+    "reading": "glm-5-4#3",
+    "state": "agrees"
+   },
+   {
+    "page": 10,
+    "reading": "glm-5-4#3",
+    "state": "differs"
+   },
+   {
+    "page": 11,
+    "reading": "glm-5-4#3",
+    "state": "read"
+   },
+   {
+    "page": 12,
+    "reading": "glm-5-4#3",
+    "state": "agrees"
+   },
+   {
+    "page": 16,
+    "reading": "glm-5-4#3",
+    "state": "agrees"
+   },
+   {
+    "page": 21,
+    "reading": "glm-5-4#3",
+    "state": "read"
+   }
+  ],
+  "facts": [
+   {
+    "name": "manufacturer",
+    "value": "sensi",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "bus",
+    "value": "I2C",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "addr:0x44",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x45",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x46",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": true
+   },
+   {
+    "name": "addr_default",
+    "value": "0x44",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": true
+   },
+   {
+    "name": "register_width_bits",
+    "value": "16",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 10,
+    "feeds_code": true
+   },
+   {
+    "name": "lsb_first",
+    "value": "false",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 3,
+    "feeds_code": true
+   },
+   {
+    "name": "supply_min_v",
+    "value": "1.08",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "supply_max_v",
+    "value": "3.6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "datasheet_revision",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "version64november2023",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "kimi-k3-1-pro#2",
+       "kimi-k3-1-pro#3",
+       "glm-5-4#3",
+       "text#1",
+       "text#2"
+      ]
+     },
+     {
+      "value": "version6november2023",
+      "supporters": [
+       "glm-5-4#1",
+       "glm-5-4#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cmd:FD",
+    "value": "6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "cmd:F6",
+    "value": "6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "cmd:E0",
+    "value": "6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "cmd:89",
+    "value": "6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "cmd:94",
+    "value": "0",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "cmd:39",
+    "value": "6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "cmd:39:duration",
+    "value": "1000",
+    "settled_by": "vote",
+    "votes": {
+     "for": 4,
+     "of": 5
+    },
+    "page": 12,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "1000",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "glm-5-4#3",
+       "text#1",
+       "text#3"
+      ]
+     },
+     {
+      "value": "0",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cmd:32",
+    "value": "6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "cmd:32:duration",
+    "value": "100",
+    "settled_by": "vote",
+    "votes": {
+     "for": 4,
+     "of": 5
+    },
+    "page": 12,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "100",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "glm-5-4#3",
+       "text#1",
+       "text#3"
+      ]
+     },
+     {
+      "value": "0",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cmd:2F",
+    "value": "6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "cmd:2F:duration",
+    "value": "1000",
+    "settled_by": "vote",
+    "votes": {
+     "for": 4,
+     "of": 5
+    },
+    "page": 12,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "1000",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "glm-5-4#3",
+       "text#1",
+       "text#3"
+      ]
+     },
+     {
+      "value": "0",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cmd:24",
+    "value": "6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "cmd:24:duration",
+    "value": "100",
+    "settled_by": "vote",
+    "votes": {
+     "for": 4,
+     "of": 5
+    },
+    "page": 12,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "100",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "glm-5-4#3",
+       "text#1",
+       "text#3"
+      ]
+     },
+     {
+      "value": "0",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cmd:1E",
+    "value": "6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "cmd:1E:duration",
+    "value": "1000",
+    "settled_by": "vote",
+    "votes": {
+     "for": 4,
+     "of": 5
+    },
+    "page": 12,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "1000",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "glm-5-4#3",
+       "text#1",
+       "text#3"
+      ]
+     },
+     {
+      "value": "0",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cmd:15",
+    "value": "6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "cmd:15:duration",
+    "value": "100",
+    "settled_by": "vote",
+    "votes": {
+     "for": 4,
+     "of": 5
+    },
+    "page": 12,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "100",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "glm-5-4#3",
+       "text#1",
+       "text#3"
+      ]
+     },
+     {
+      "value": "0",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cmd:FD:duration",
+    "value": "10",
+    "settled_by": "vote",
+    "votes": {
+     "for": 3,
+     "of": 3
+    },
+    "page": null,
+    "feeds_code": true
+   },
+   {
+    "name": "cmd:F6:duration",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 3
+    },
+    "page": null,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "4.5",
+      "supporters": [
+       "text#1"
+      ]
+     },
+     {
+      "value": "0",
+      "supporters": [
+       "text#2"
+      ]
+     },
+     {
+      "value": "10",
+      "supporters": [
+       "text#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cmd:E0:duration",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 3
+    },
+    "page": null,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "1.6",
+      "supporters": [
+       "text#1"
+      ]
+     },
+     {
+      "value": "0",
+      "supporters": [
+       "text#2"
+      ]
+     },
+     {
+      "value": "10",
+      "supporters": [
+       "text#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cmd:89:duration",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 3
+    },
+    "page": null,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "1",
+      "supporters": [
+       "text#1"
+      ]
+     },
+     {
+      "value": "0",
+      "supporters": [
+       "text#2"
+      ]
+     },
+     {
+      "value": "10",
+      "supporters": [
+       "text#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "cmd:94:duration",
+    "value": "1",
+    "settled_by": "vote",
+    "votes": {
+     "for": 2,
+     "of": 3
+    },
+    "page": null,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "1",
+      "supporters": [
+       "text#1",
+       "text#3"
+      ]
+     },
+     {
+      "value": "0",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "power_up_ms",
+    "value": "1",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": 10,
+    "feeds_code": true
+   },
+   {
+    "name": "conversion_time_ms",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 9
+    },
+    "page": 10,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "8.3",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "kimi-k3-1-pro#2",
+       "kimi-k3-1-pro#3",
+       "glm-5-4#1",
+       "glm-5-4#2",
+       "glm-5-4#3",
+       "text#2"
+      ]
+     },
+     {
+      "value": "6.9",
+      "supporters": [
+       "text#1",
+       "text#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "start:none",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 9,
+     "of": 9
+    },
+    "page": null,
+    "feeds_code": true
+   },
+   {
+    "name": "crc",
+    "value": "0x31:0xFF:0x00",
+    "settled_by": "vote",
+    "votes": {
+     "for": 3,
+     "of": 3
+    },
+    "page": null,
+    "feeds_code": true
+   },
+   {
+    "name": "meas:cmdFD@0",
+    "value": "2 byte(s) MSB first, bits 15..0, unsigned, x 0.00267 + -45",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "meas:cmdFD@3",
+    "value": "2 byte(s) MSB first, bits 15..0, unsigned, x 0.001907 + -6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "ex:cmd|0xBEEF|0.92",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 2,
+     "of": 2
+    },
+    "page": null,
+    "feeds_code": true
+   },
+   {
+    "name": "circuit.pin:1",
+    "value": "SDA|i2c_sda",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 16,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.tie:1",
+    "value": "external",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 16,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pin:2",
+    "value": "SCL|i2c_scl",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 16,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.tie:2",
+    "value": "external",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 16,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pin:3",
+    "value": "VDD|supply",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 16,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.tie:3",
+    "value": "supply",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 16,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pin:4",
+    "value": "VSS|ground",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 16,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.tie:4",
+    "value": "ground",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 16,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pin_count",
+    "value": "4",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": null,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.supply:VDD",
+    "value": "1.08|3.6",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pullups_required",
+    "value": "true",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pullup_ohm",
+    "value": "10000",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.address_pins",
+    "value": "none",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x44",
+    "value": "fixed",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x45",
+    "value": "fixed",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x46",
+    "value": "fixed",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.decap:VDD",
+    "value": "1e-7",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   }
+  ],
+  "stats": {
+   "pages": 7,
+   "pages_in_document": 24,
+   "readings": 6,
+   "requests": 24,
+   "cached_requests": 15,
+   "failed_requests": 0,
+   "image_tokens": null,
+   "prompt_tokens": 265689,
+   "completion_tokens": 43159,
+   "tokens_per_second": 979,
+   "page_images_per_second": 0.27,
+   "seconds": 172.4,
+   "settled": {
+    "vote": 52,
+    "run": 0,
+    "unsettled": 5
+   },
+   "judge_runs": 0
+  },
+  "blocking": [
+   "cmd:F6:duration",
+   "cmd:E0:duration",
+   "cmd:89:duration",
+   "conversion_time_ms"
+  ]
+ },
+ "audit": {
+  "pdf_sha256": "c615676c5b1ddc7b1e389eb7c93345f20e4a88dadc36ebe2eb93074559cbc614",
+  "finished_at": "2026-12-03T10:52:40.163Z",
+  "pointers": [
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "manufacturer",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "datasheet_revision",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "bus",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x44",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x45",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x46",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr_default",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "register_width_bits",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "lsb_first",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "supply_min_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "supply_max_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "operation",
+    "key": "power_up_ms",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "operation",
+    "key": "conversion_time_ms",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "supply:VDD",
+    "page": 1,
+    "pointer": "Highlights and Functional Block Diagram"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "address_pins",
+    "page": 1,
+    "pointer": "Highlights and Functional Block Diagram"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "pullups_required",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "pullup_ohm",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x44",
+    "page": 1,
+    "pointer": "Device Overview table"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x45",
+    "page": 1,
+    "pointer": "Device Overview table, SHT40-xD1B row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x46",
+    "page": 1,
+    "pointer": "Device Overview table, SHT40-xD1B row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:FD",
+    "page": 12,
+    "pointer": "Table 8, row 1"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:F6",
+    "page": 12,
+    "pointer": "Table 8, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:E0",
+    "page": 12,
+    "pointer": "Table 8, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:89",
+    "page": 12,
+    "pointer": "Table 8, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:94",
+    "page": 12,
+    "pointer": "Table 8, row 5"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:39",
+    "page": 12,
+    "pointer": "Table 8, row 6"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:39:duration",
+    "page": 12,
+    "pointer": "Table 8, row 6"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:32",
+    "page": 12,
+    "pointer": "Table 8, row 7"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:32:duration",
+    "page": 12,
+    "pointer": "Table 8, row 7"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:2F",
+    "page": 12,
+    "pointer": "Table 8, row 8"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:2F:duration",
+    "page": 12,
+    "pointer": "Table 8, row 8"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:24",
+    "page": 12,
+    "pointer": "Table 8, row 9"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:24:duration",
+    "page": 12,
+    "pointer": "Table 8, row 9"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:1E",
+    "page": 12,
+    "pointer": "Table 8, row 10"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:1E:duration",
+    "page": 12,
+    "pointer": "Table 8, row 10"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:15",
+    "page": 12,
+    "pointer": "Table 8, row 11"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "cmd:15:duration",
+    "page": 12,
+    "pointer": "Table 8, row 11"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "pin:1",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 1"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "tie:1",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 1"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "pin:2",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "tie:2",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "pin:3",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "tie:3",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "pin:4",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "tie:4",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.decoupling",
+    "key": "decap:VDD",
+    "page": 3,
+    "pointer": "Figure 1, capacitor label"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "measurements",
+    "key": "meas:cmdFD@0",
+    "page": 12,
+    "pointer": "Section 4.6, equation (2); response layout in Table 8, command 0xFD"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "measurements",
+    "key": "meas:cmdFD@3",
+    "page": 12,
+    "pointer": "Section 4.6, equation (1); response layout in Table 8, command 0xFD"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "manufacturer",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "supply_max_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "supply_min_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "lsb_first",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "register_width_bits",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x44",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x45",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x46",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr_default",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "bus",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "datasheet_revision",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "operation",
+    "key": "power_up_ms",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "operation",
+    "key": "conversion_time_ms",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "supply:VDD",
+    "page": 1,
+    "pointer": "Highlights, VDD bullet"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "address_pins",
+    "page": 1,
+    "pointer": "Highlights, VDD bullet"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x44",
+    "page": 1,
+    "pointer": "Device Overview, SHT40-xD1B, SHT41-AD1B and SHT45-AD1B rows"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x45",
+    "page": 1,
+    "pointer": "Device Overview, SHT40-xD1B row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x46",
+    "page": 1,
+    "pointer": "Device Overview, SHT40-xD1B row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "pullup_ohm",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "pullups_required",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "cmd:FD",
+    "page": 12,
+    "pointer": "Table 8, row 1"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "cmd:F6",
+    "page": 12,
+    "pointer": "Table 8, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "cmd:E0",
+    "page": 12,
+    "pointer": "Table 8, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "cmd:89",
+    "page": 12,
+    "pointer": "Table 8, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "cmd:94",
+    "page": 12,
+    "pointer": "Table 8, row 5"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "cmd:39",
+    "page": 12,
+    "pointer": "Table 8, row 6"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "cmd:32",
+    "page": 12,
+    "pointer": "Table 8, row 7"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "cmd:2F",
+    "page": 12,
+    "pointer": "Table 8, row 8"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "cmd:24",
+    "page": 12,
+    "pointer": "Table 8, row 9"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "cmd:1E",
+    "page": 12,
+    "pointer": "Table 8, row 10"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "cmd:15",
+    "page": 12,
+    "pointer": "Table 8, row 11"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "pin:1",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 1"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "tie:1",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 1"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "pin:2",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "tie:2",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "pin:3",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "tie:3",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "pin:4",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "tie:4",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.decoupling",
+    "key": "decap:VDD",
+    "page": 3,
+    "pointer": "Figure 1, typical application circuit capacitor label"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "measurements",
+    "key": "meas:cmdFD@0",
+    "page": 12,
+    "pointer": "Section 4.6, equation (2); Table 8, 0xFD row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "measurements",
+    "key": "meas:cmdFD@3",
+    "page": 12,
+    "pointer": "Section 4.6, equation (1); Table 8, 0xFD row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "bus",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x44",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x45",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x46",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr_default",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "register_width_bits",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "lsb_first",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "supply_min_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "supply_max_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "manufacturer",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "datasheet_revision",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "operation",
+    "key": "power_up_ms",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "operation",
+    "key": "conversion_time_ms",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "pullup_ohm",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "address_pins",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x44",
+    "page": 1,
+    "pointer": "Device Overview table"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x45",
+    "page": 1,
+    "pointer": "Device Overview table, SHT40-xD1B row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x46",
+    "page": 1,
+    "pointer": "Device Overview table, SHT40-xD1B row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "supply:VDD",
+    "page": 1,
+    "pointer": "Highlights, VDD supply range"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "pullups_required",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "map",
+    "key": "cmd:FD",
+    "page": 12,
+    "pointer": "Table 8, row 1"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "map",
+    "key": "cmd:F6",
+    "page": 12,
+    "pointer": "Table 8, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "map",
+    "key": "cmd:E0",
+    "page": 12,
+    "pointer": "Table 8, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "map",
+    "key": "cmd:89",
+    "page": 12,
+    "pointer": "Table 8, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "map",
+    "key": "cmd:94",
+    "page": 12,
+    "pointer": "Table 8, row 5"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "map",
+    "key": "cmd:39",
+    "page": 12,
+    "pointer": "Table 8, row 6"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "map",
+    "key": "cmd:32",
+    "page": 12,
+    "pointer": "Table 8, row 7"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "map",
+    "key": "cmd:2F",
+    "page": 12,
+    "pointer": "Table 8, row 8"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "map",
+    "key": "cmd:24",
+    "page": 12,
+    "pointer": "Table 8, row 9"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "map",
+    "key": "cmd:1E",
+    "page": 12,
+    "pointer": "Table 8, row 10"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "map",
+    "key": "cmd:15",
+    "page": 12,
+    "pointer": "Table 8, row 11"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "pin:1",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 1"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "tie:1",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 1"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "pin:2",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "tie:2",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "pin:3",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "tie:3",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "pin:4",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "tie:4",
+    "page": 16,
+    "pointer": "Section 5.4, pin assignment table, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.decoupling",
+    "key": "decap:VDD",
+    "page": 3,
+    "pointer": "Figure 1, capacitor label"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "measurements",
+    "key": "meas:cmdFD@0",
+    "page": 12,
+    "pointer": "Section 4.6, equation (2); Table 8, command 0xFD"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "measurements",
+    "key": "meas:cmdFD@3",
+    "page": 12,
+    "pointer": "Section 4.6, equation (1); Table 8, command 0xFD"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "cmd:FD",
+    "page": 12,
+    "pointer": "Table 8, row 1"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "cmd:F6",
+    "page": 12,
+    "pointer": "Table 8, row 2"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "cmd:E0",
+    "page": 12,
+    "pointer": "Table 8, row 3"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "cmd:89",
+    "page": 12,
+    "pointer": "Table 8, row 4"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "cmd:94",
+    "page": 12,
+    "pointer": "Table 8, row 5"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "cmd:39",
+    "page": 12,
+    "pointer": "Table 8, row 6"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "cmd:32",
+    "page": 12,
+    "pointer": "Table 8, row 7"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "cmd:2F",
+    "page": 12,
+    "pointer": "Table 8, row 8"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "cmd:24",
+    "page": 12,
+    "pointer": "Table 8, row 9"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "cmd:1E",
+    "page": 12,
+    "pointer": "Table 8, row 10"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "cmd:15",
+    "page": 12,
+    "pointer": "Table 8, row 11"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "pin:1",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 1"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "tie:1",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 1"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "pin:2",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 2"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "tie:2",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 2"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "pin:3",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 3"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "tie:3",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 3"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "pin:4",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 4"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "tie:4",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 4"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.decoupling",
+    "key": "decap:VDD",
+    "page": 3,
+    "pointer": "Figure 1, capacitor label"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "identity",
+    "key": "manufacturer",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "identity",
+    "key": "datasheet_revision",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "identity",
+    "key": "bus",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "identity",
+    "key": "addr:0x44",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "identity",
+    "key": "addr:0x45",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "identity",
+    "key": "addr:0x46",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "identity",
+    "key": "addr_default",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "identity",
+    "key": "register_width_bits",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "identity",
+    "key": "lsb_first",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "identity",
+    "key": "supply_min_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "identity",
+    "key": "supply_max_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "operation",
+    "key": "power_up_ms",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "operation",
+    "key": "conversion_time_ms",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.bus",
+    "key": "supply:VDD",
+    "page": 1,
+    "pointer": "Highlights bullet 'VDD = 1.08 V ... 3.6 V'"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.bus",
+    "key": "address_pins",
+    "page": 1,
+    "pointer": "Highlights bullet 'VDD = 1.08 V ... 3.6 V'"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.bus",
+    "key": "pullups_required",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.bus",
+    "key": "pullup_ohm",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x44",
+    "page": 1,
+    "pointer": "Device Overview table, rows SHT40-xD1B, SHT41-AD1B and SHT45-AD1B"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x45",
+    "page": 1,
+    "pointer": "Device Overview table, row SHT40-xD1B"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x46",
+    "page": 1,
+    "pointer": "Device Overview table, row SHT40-xD1B"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "measurements",
+    "key": "meas:cmdFD@0",
+    "page": 12,
+    "pointer": "Section 4.6, equation (2); raw word position per Table 8, row 0xFD and Figure 1 "
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "measurements",
+    "key": "meas:cmdFD@3",
+    "page": 12,
+    "pointer": "Section 4.6, equation (1); raw word position per Table 8, row 0xFD and Figure 1 "
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "manufacturer",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "supply_max_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "supply_min_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "lsb_first",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "register_width_bits",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x44",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x45",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x46",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr_default",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "bus",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "datasheet_revision",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "operation",
+    "key": "power_up_ms",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "operation",
+    "key": "conversion_time_ms",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "supply:VDD",
+    "page": 1,
+    "pointer": "Highlights list, VDD bullet"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "address_pins",
+    "page": 1,
+    "pointer": "Highlights list, VDD bullet"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x44",
+    "page": 1,
+    "pointer": "Device Overview table, SHT40-xD1B / SHT41-AD1B / SHT45-AD1B rows"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x45",
+    "page": 1,
+    "pointer": "Device Overview table, SHT40-xD1B row"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x46",
+    "page": 1,
+    "pointer": "Device Overview table, SHT40-xD1B row"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "pullup_ohm",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "pullups_required",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "cmd:FD",
+    "page": 12,
+    "pointer": "Table 8, row 1"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "cmd:F6",
+    "page": 12,
+    "pointer": "Table 8, row 2"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "cmd:E0",
+    "page": 12,
+    "pointer": "Table 8, row 3"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "cmd:89",
+    "page": 12,
+    "pointer": "Table 8, row 4"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "cmd:94",
+    "page": 12,
+    "pointer": "Table 8, row 5"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "cmd:39",
+    "page": 12,
+    "pointer": "Table 8, row 6"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "cmd:32",
+    "page": 12,
+    "pointer": "Table 8, row 7"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "cmd:2F",
+    "page": 12,
+    "pointer": "Table 8, row 8"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "cmd:24",
+    "page": 12,
+    "pointer": "Table 8, row 9"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "cmd:1E",
+    "page": 12,
+    "pointer": "Table 8, row 10"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "cmd:15",
+    "page": 12,
+    "pointer": "Table 8, row 11"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "pin:1",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 1; Figure 18 pin-1 indicator"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "tie:1",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 1; Figure 18 pin-1 indicator"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "pin:2",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 2; Figure 18 pin 2"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "tie:2",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 2; Figure 18 pin 2"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "pin:3",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 3; Figure 18 pin 3"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "tie:3",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 3; Figure 18 pin 3"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "pin:4",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 4; Figure 18 pin 4"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "tie:4",
+    "page": 16,
+    "pointer": "Section 5.4 pin table, row 4; Figure 18 pin 4"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.decoupling",
+    "key": "decap:VDD",
+    "page": 3,
+    "pointer": "Figure 1 typical application circuit, capacitor label between VDD and GND"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "measurements",
+    "key": "meas:cmdFD@0",
+    "page": 12,
+    "pointer": "Section 4.6, equation (2); response layout in Table 8 row 0xFD and Section 4.3 ("
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "measurements",
+    "key": "meas:cmdFD@3",
+    "page": 12,
+    "pointer": "Section 4.6, equation (1); response layout in Table 8 row 0xFD and Section 4.3 ("
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "bus",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x44",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x45",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x46",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr_default",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "register_width_bits",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "lsb_first",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "supply_min_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "supply_max_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "manufacturer",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "datasheet_revision",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "operation",
+    "key": "power_up_ms",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "operation",
+    "key": "conversion_time_ms",
+    "page": 10,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "pullup_ohm",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "address_pins",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x44",
+    "page": 1,
+    "pointer": "Device Overview table, SHT40-xD1B, SHT41-AD1B and SHT45-AD1B rows"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x45",
+    "page": 1,
+    "pointer": "Device Overview table, SHT40-xD1B row, possible I2C addr. column"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x46",
+    "page": 1,
+    "pointer": "Device Overview table, SHT40-xD1B row, possible I2C addr. column"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "supply:VDD",
+    "page": 1,
+    "pointer": "Highlights bullet, VDD = 1.08 V ... 3.6 V"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "pullups_required",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:FD",
+    "page": 12,
+    "pointer": "Table 8, row 1"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:F6",
+    "page": 12,
+    "pointer": "Table 8, row 2"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:E0",
+    "page": 12,
+    "pointer": "Table 8, row 3"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:89",
+    "page": 12,
+    "pointer": "Table 8, row 4"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:94",
+    "page": 12,
+    "pointer": "Table 8, row 5"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:39",
+    "page": 12,
+    "pointer": "Table 8, row 6"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:39:duration",
+    "page": 12,
+    "pointer": "Table 8, row 6"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:32",
+    "page": 12,
+    "pointer": "Table 8, row 7"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:32:duration",
+    "page": 12,
+    "pointer": "Table 8, row 7"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:2F",
+    "page": 12,
+    "pointer": "Table 8, row 8"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:2F:duration",
+    "page": 12,
+    "pointer": "Table 8, row 8"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:24",
+    "page": 12,
+    "pointer": "Table 8, row 9"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:24:duration",
+    "page": 12,
+    "pointer": "Table 8, row 9"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:1E",
+    "page": 12,
+    "pointer": "Table 8, row 10"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:1E:duration",
+    "page": 12,
+    "pointer": "Table 8, row 10"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:15",
+    "page": 12,
+    "pointer": "Table 8, row 11"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "cmd:15:duration",
+    "page": 12,
+    "pointer": "Table 8, row 11"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "pin:1",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 1"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "tie:1",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 1"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "pin:2",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 2"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "tie:2",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 2"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "pin:3",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 3"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "tie:3",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 3"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "pin:4",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 4"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "tie:4",
+    "page": 16,
+    "pointer": "Section 5.4 pin assignment table, row 4"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.decoupling",
+    "key": "decap:VDD",
+    "page": 3,
+    "pointer": "Figure 1, typical application circuit, capacitor label between VDD and GND"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "measurements",
+    "key": "meas:cmdFD@0",
+    "page": 12,
+    "pointer": "Section 4.6, equation (2); response layout in Table 8"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "measurements",
+    "key": "meas:cmdFD@3",
+    "page": 12,
+    "pointer": "Section 4.6, equation (1); response layout in Table 8"
+   }
+  ],
+  "judged": [],
+  "requests": [
+   {
+    "question": "bus",
+    "reading": "kimi-k3-1-pro#1",
+    "pages": [
+     1,
+     3,
+     10
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 12445,
+     "completion_tokens": 914,
+     "seconds": 263.649
+    }
+   },
+   {
+    "question": "map",
+    "reading": "kimi-k3-1-pro#1",
+    "pages": [
+     12,
+     21
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 7151,
+     "completion_tokens": 779,
+     "seconds": 242.238
+    }
+   },
+   {
+    "question": "convert",
+    "reading": "kimi-k3-1-pro#1",
+    "pages": [
+     1,
+     3,
+     10,
+     11,
+     12,
+     21
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 19739,
+     "completion_tokens": 590,
+     "seconds": 108.615
+    }
+   },
+   {
+    "question": "circuit",
+    "reading": "kimi-k3-1-pro#1",
+    "pages": [
+     3,
+     16
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 7398,
+     "completion_tokens": 345,
+     "seconds": 179.096
+    }
+   },
+   {
+    "question": "bus",
+    "reading": "kimi-k3-1-pro#2",
+    "pages": [
+     1,
+     10,
+     3
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 12433,
+     "completion_tokens": 917,
+     "seconds": 257.305
+    }
+   },
+   {
+    "question": "map",
+    "reading": "kimi-k3-1-pro#2",
+    "pages": [
+     12,
+     21
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 7153,
+     "completion_tokens": 659,
+     "seconds": 116.52
+    }
+   },
+   {
+    "question": "convert",
+    "reading": "kimi-k3-1-pro#2",
+    "pages": [
+     1,
+     21,
+     12,
+     11,
+     10,
+     3
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 19724,
+     "completion_tokens": 487,
+     "seconds": 115.635
+    }
+   },
+   {
+    "question": "circuit",
+    "reading": "kimi-k3-1-pro#2",
+    "pages": [
+     3,
+     16
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 7394,
+     "completion_tokens": 414,
+     "seconds": 147.712
+    }
+   },
+   {
+    "question": "bus",
+    "reading": "kimi-k3-1-pro#3",
+    "pages": [
+     10,
+     1,
+     3
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 12439,
+     "completion_tokens": 957,
+     "seconds": 254.699
+    }
+   },
+   {
+    "question": "map",
+    "reading": "kimi-k3-1-pro#3",
+    "pages": [
+     12,
+     21
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 7142,
+     "completion_tokens": 631,
+     "seconds": 252.214
+    }
+   },
+   {
+    "question": "convert",
+    "reading": "kimi-k3-1-pro#3",
+    "pages": [
+     10,
+     11,
+     12,
+     21,
+     1,
+     3
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 19736,
+     "completion_tokens": 430,
+     "seconds": 115.19
+    }
+   },
+   {
+    "question": "circuit",
+    "reading": "kimi-k3-1-pro#3",
+    "pages": [
+     3,
+     16
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 7407,
+     "completion_tokens": 434,
+     "seconds": 143.374
+    }
+   },
+   {
+    "question": "bus",
+    "reading": "glm-5-4#1",
+    "pages": [
+     1,
+     3,
+     10
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 10506,
+     "completion_tokens": 3726,
+     "seconds": 105.642
+    }
+   },
+   {
+    "question": "map",
+    "reading": "glm-5-4#1",
+    "pages": [
+     12,
+     21
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 6410,
+     "completion_tokens": 1101,
+     "seconds": 103.17
+    }
+   },
+   {
+    "question": "convert",
+    "reading": "glm-5-4#1",
+    "pages": [
+     1,
+     3,
+     10,
+     11,
+     12,
+     21
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 18389,
+     "completion_tokens": 5410,
+     "seconds": 154.288
+    }
+   },
+   {
+    "question": "circuit",
+    "reading": "glm-5-4#1",
+    "pages": [
+     3,
+     16
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 6549,
+     "completion_tokens": 1040,
+     "seconds": 108.112
+    }
+   },
+   {
+    "question": "bus",
+    "reading": "glm-5-4#2",
+    "pages": [
+     1,
+     10,
+     3
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 10496,
+     "completion_tokens": 5430,
+     "seconds": 256.144
+    }
+   },
+   {
+    "question": "map",
+    "reading": "glm-5-4#2",
+    "pages": [
+     12,
+     21
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 6411,
+     "completion_tokens": 1083,
+     "seconds": 177.103
+    }
+   },
+   {
+    "question": "convert",
+    "reading": "glm-5-4#2",
+    "pages": [
+     1,
+     21,
+     12,
+     11,
+     10,
+     3
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 18373,
+     "completion_tokens": 1822,
+     "seconds": 125.731
+    }
+   },
+   {
+    "question": "circuit",
+    "reading": "glm-5-4#2",
+    "pages": [
+     3,
+     16
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 6546,
+     "completion_tokens": 1049,
+     "seconds": 130.238
+    }
+   },
+   {
+    "question": "bus",
+    "reading": "glm-5-4#3",
+    "pages": [
+     10,
+     1,
+     3
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 10503,
+     "completion_tokens": 6756,
+     "seconds": 275.662
+    }
+   },
+   {
+    "question": "map",
+    "reading": "glm-5-4#3",
+    "pages": [
+     12,
+     21
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 6400,
+     "completion_tokens": 2151,
+     "seconds": 96.529
+    }
+   },
+   {
+    "question": "convert",
+    "reading": "glm-5-4#3",
+    "pages": [
+     10,
+     11,
+     12,
+     21,
+     1,
+     3
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 18386,
+     "completion_tokens": 5105,
+     "seconds": 161.64
+    }
+   },
+   {
+    "question": "circuit",
+    "reading": "glm-5-4#3",
+    "pages": [
+     3,
+     16
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 6559,
+     "completion_tokens": 929,
+     "seconds": 15.455
+    }
+   }
+  ]
+ }
+}

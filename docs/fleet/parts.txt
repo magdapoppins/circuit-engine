@@ -1,0 +1,26 @@
+# MPN only, with source notes after #. Alternate established/new so a short run samples both.
+# Datasheet links below select the cohort; they are not passed to the kit's datasheet finder.
+TMP117 # established | TI | https://www.ti.com/lit/ds/symlink/tmp117.pdf
+TMP113 # new | TI | first datasheet 2024-12 | https://www.ti.com/product/TMP113 | https://www.ti.com/lit/ds/symlink/tmp113.pdf
+TMP1075 # established | TI | https://www.ti.com/lit/ds/symlink/tmp1075.pdf
+STCC4 # new | Sensirion | global distribution 2025-08 | https://sensirion.com/company/news/press-releases-and-news/article/minimal-size-maximize-the-potential-sensirions-revolutionary-miniature-co2-sensor-available-worldwide | https://sensirion.com/resource/datasheet/STCC4
+SHT40 # established | Sensirion | https://sensirion.com/products/catalog/SHT40
+BMA530 # new | Bosch | orders Q1 2024 | https://www.bosch-presse.de/pressportal/de/media/dam_images/pi11777/pi11777_en.pdf | https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bma530-ds000.pdf
+SHT45 # established | Sensirion | https://sensirion.com/products/catalog/SHT45
+LSM6DSV320X # new | ST | announced 2025-05 | https://newsroom.st.com/media-center/press-item.html/p4693.html | https://www.st.com/resource/en/datasheet/lsm6dsv320x.pdf
+INA219 # established | TI | https://www.ti.com/lit/ds/symlink/ina219.pdf
+PASCO2V15 # new | Infineon | announced 2024-09 | https://www.infineon.com/technology-news/2024/infpss202409-141 | https://www.infineon.com/assets/row/public/documents/30/49/infineon-pasco2v15-datasheet-en.pdf
+INA226 # established | TI | https://www.ti.com/lit/ds/symlink/ina226.pdf
+MLX90642 # new | Melexis | announced 2025-04 | https://www.melexis.com/bg/news/2025/10apr2025-melexis-redefines-thermographic-sensing-with-the-mlx90642-32x24-ir-array | https://www.melexis.com/-/media/files/documents/datasheets/mlx90642-datasheet-melexis.pdf
+INA228 # established | TI | https://www.ti.com/lit/ds/symlink/ina228.pdf
+SCD43 # new | Sensirion | global distribution 2025-12 | https://sensirion.com/company/news/press-releases-and-news/article/sensirion-launches-scd43-co-sensor-with-stringent-building-standard-compability | https://sensirion.com/cn/media/documents/48C4B7FB/67FE0194/CD_DS_SCD4x_Datasheet_D1.pdf
+BME280 # established | Bosch | https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bme280-ds002.pdf
+BMA580 # new | Bosch | orders Q1 2024 | https://www.bosch-presse.de/pressportal/de/media/dam_images/pi11777/pi11777_en.pdf | https://www.bosch-sensortec.com/media/boschsensortec/downloads/datasheets/bst-bma580-ds000.pdf
+VEML7700 # established | Vishay | https://www.vishay.com/docs/84286/veml7700.pdf
+ISM6HG256X # new | ST | introduced 2025-11 | https://blog.st.com/ism6hg256x-iis2dulpx/ | https://www.st.com/resource/en/datasheet/ism6hg256x.pdf
+ADS1115 # established | TI | https://www.ti.com/lit/ds/symlink/ads1115.pdf
+TMP4719 # new | TI | first datasheet 2025-10 | https://www.ti.com/product/TMP4719 | https://www.ti.com/lit/ds/symlink/tmp4719.pdf
+LIS3DH # established | ST | https://www.st.com/resource/en/datasheet/lis3dh.pdf
+TLE493D-P3B6-A0 # new | Infineon | family launch 2025-07 | https://www.infineon.com/technology-news/2025/infatv202507-125 | https://www.infineon.com/assets/row/public/documents/30/49/infineon-tle493d-p3b6-datasheet-en.pdf
+MCP9808 # established | Microchip | https://www.microchip.com/en-us/product/mcp9808
+SHT41-AD1P-R2 # new | Sensirion | covered variant globally distributed 2025-06 | https://sensirion.com/company/news/press-releases-and-news/article/sensirion-launches-new-digital-humidity-and-temperature-sensors-with-protective-cover | https://sensirion.com/media/documents/33FD6951/6A7C10A0/HT_DS_Datasheet_SHT4x_V7.3.pdf

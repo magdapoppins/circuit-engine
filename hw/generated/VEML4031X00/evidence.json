@@ -1,0 +1,106 @@
+{
+ "mpn": "VEML4031X00",
+ "proven": false,
+ "verdict": "not proven: only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "failed_step": "examples",
+ "reason": "only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "datasheet_url": "https://vishay.com/docs/80348/veml4031x00.pdf",
+ "datasheet_revision": "Rev. 1.2, 08-May-2025",
+ "urls": [
+  {
+   "url": "https://vishay.com/docs/80348/veml4031x00.pdf",
+   "score": 170,
+   "used": true
+  },
+  {
+   "url": "https://vishay.com/docs/80622/sensorboardguideveml4031x00.pdf",
+   "score": 170,
+   "used": false
+  },
+  {
+   "url": "https://ir.vishay.com/news-releases/news-release-details/vishay-intertechnology-veml4031x00-ambient-light-sensor-honored",
+   "score": 120,
+   "used": false
+  },
+  {
+   "url": "https://vishay.com/docs/80519/designingveml4031x00.pdf",
+   "score": 110,
+   "used": false
+  },
+  {
+   "url": "https://download.mikroe.com/documents/datasheets/VEML4031X00_datasheet.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://icbase.com/File/PDF/VIS/VIS27892505.pdf",
+   "score": 50,
+   "used": false
+  },
+  {
+   "url": "https://docs.rs-online.com/63d9/A700000014254268.pdf",
+   "score": 50,
+   "used": false
+  },
+  {
+   "url": "https://rlocman.ru/datasheet/pdf.html?di=184471&p=6",
+   "score": 45,
+   "used": false
+  },
+  {
+   "url": "https://radiolocman.com/datasheet/pdf.html?di=184471",
+   "score": 45,
+   "used": false
+  },
+  {
+   "url": "https://aetrixelec.com/products/detail/veml4031x00-11351269",
+   "score": 20,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 70,
+  "disputed": 5
+ },
+ "extraction_runs": {
+  "identity": 2,
+  "operation": 3,
+  "measurements": 4,
+  "examples": 2,
+  "map": 2
+ },
+ "worked_examples": 0,
+ "examples_passed": 0,
+ "compiled": true,
+ "repair_rounds": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 29.18,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 0,
+   "examples_total": 0,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 57.1,
+  "llm": 29.2,
+  "build": 10.5,
+  "host": 1.5
+ },
+ "finished_at": "2026-12-03T08:49:07.191Z"
+}

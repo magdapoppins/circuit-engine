@@ -1,0 +1,106 @@
+{
+ "mpn": "LSM6DSV320X",
+ "proven": false,
+ "verdict": "not proven: only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "failed_step": "examples",
+ "reason": "only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "datasheet_url": "https://st.com/resource/en/datasheet/lsm6dsv320x.pdf",
+ "datasheet_revision": "DS14623 - Rev 3 - October 2025",
+ "urls": [
+  {
+   "url": "https://st.com/resource/en/datasheet/lsm6dsv320x.pdf",
+   "score": 195,
+   "used": true
+  },
+  {
+   "url": "https://st.com/resource/en/datasheet/lsm6dsv32x.pdf",
+   "score": 175,
+   "used": false
+  },
+  {
+   "url": "https://st.com/resource/en/application_note/an6119-lsm6dsv320x-6axis-imu-with-ai-highg-accelerometer-and-embedded-sensor-fusion-for-highend-applications-car-crash-detection-stmicroelectronics.pdf",
+   "score": 170,
+   "used": false
+  },
+  {
+   "url": "https://st.com/resource/en/application_note/an6292-lsm6dsv320x-machine-learning-core-stmicroelectronics.pdf",
+   "score": 170,
+   "used": false
+  },
+  {
+   "url": "https://st.com/resource/en/application_note/an6016-lsm6dsv32x-6axis-imu-with-embedded-sensor-fusion-ai-qvar-for-highend-applications-stmicroelectronics.pdf",
+   "score": 150,
+   "used": false
+  },
+  {
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/9033/DS_lsm6dsv320x.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://download.mikroe.com/documents/datasheets/LSM6DSV320X_datasheet.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6722/LSM6DSV320XTR.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://docs.rs-online.com/e4ec/A700000013287965.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://docs.zephyrproject.org/latest/build/dts/api/bindings/sensor/st%2Clsm6dsv320x-i2c.html",
+   "score": 20,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 14,
+  "disputed": 1
+ },
+ "extraction_runs": {
+  "identity": 2,
+  "operation": 2,
+  "measurements": 4,
+  "examples": 2,
+  "map": 3
+ },
+ "worked_examples": 0,
+ "examples_passed": 0,
+ "compiled": true,
+ "repair_rounds": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 19.095,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 0,
+   "examples_total": 0,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 93.8,
+  "llm": 19.1,
+  "build": 6.7,
+  "host": 1.7
+ },
+ "finished_at": "2026-12-03T08:52:21.698Z"
+}

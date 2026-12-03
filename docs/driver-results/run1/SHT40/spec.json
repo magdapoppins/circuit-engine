@@ -1,0 +1,182 @@
+{
+ "mpn": "SHT40",
+ "manufacturer": "Sensirion",
+ "datasheet_url": "https://sensirion.com/media/documents/33FD6951/6555C40E/Sensirion_Datasheet_SHT4x.pdf",
+ "datasheet_revision": "Version 6.4 – November 2023",
+ "fetched_at": "2026-12-03T08:31:20.429Z",
+ "bus": "I2C",
+ "i2c_addresses": [
+  68,
+  69,
+  70
+ ],
+ "protocol": "command",
+ "register_width_bits": 16,
+ "lsb_first": false,
+ "supply": {
+  "min_v": 1.08,
+  "max_v": 3.6
+ },
+ "registers": [],
+ "commands": [
+  {
+   "name": "measure T & RH with high precision (high repeatability)",
+   "code": [
+    253
+   ],
+   "response_bytes": 6,
+   "max_duration_ms": 10
+  },
+  {
+   "name": "measure T & RH with medium precision (medium repeatability)",
+   "code": [
+    246
+   ],
+   "response_bytes": 6,
+   "max_duration_ms": 0
+  },
+  {
+   "name": "measure T & RH with lowest precision (low repeatability)",
+   "code": [
+    224
+   ],
+   "response_bytes": 6,
+   "max_duration_ms": 0
+  },
+  {
+   "name": "read serial number",
+   "code": [
+    137
+   ],
+   "response_bytes": 6,
+   "max_duration_ms": 0
+  },
+  {
+   "name": "soft reset",
+   "code": [
+    148
+   ],
+   "response_bytes": 0,
+   "max_duration_ms": 0
+  },
+  {
+   "name": "activate heater with 200mW for 1s, including a high precision measurement just before deactivation",
+   "code": [
+    57
+   ],
+   "response_bytes": 6,
+   "max_duration_ms": 0
+  },
+  {
+   "name": "activate heater with 200mW for 0.1s including a high precision measurement just before deactivation",
+   "code": [
+    50
+   ],
+   "response_bytes": 6,
+   "max_duration_ms": 0
+  },
+  {
+   "name": "activate heater with 110mW for 1s including a high precision measurement just before deactivation",
+   "code": [
+    47
+   ],
+   "response_bytes": 6,
+   "max_duration_ms": 0
+  },
+  {
+   "name": "activate heater with 110mW for 0.1s including a high precision measurement just before deactivation",
+   "code": [
+    36
+   ],
+   "response_bytes": 6,
+   "max_duration_ms": 0
+  },
+  {
+   "name": "activate heater with 20mW for 1s including a high precision measurement just before deactivation",
+   "code": [
+    30
+   ],
+   "response_bytes": 6,
+   "max_duration_ms": 0
+  },
+  {
+   "name": "activate heater with 20mW for 0.1s including a high precision measurement just before deactivation",
+   "code": [
+    21
+   ],
+   "response_bytes": 6,
+   "max_duration_ms": 0
+  }
+ ],
+ "timings": {
+  "power_up_ms": 1,
+  "conversion_time_ms": 6.9
+ },
+ "start_writes": [],
+ "crc": {
+  "polynomial": 49,
+  "init": 255,
+  "xor_out": 0
+ },
+ "crc_known": true,
+ "measurements": [
+  {
+   "quantity": "temperature",
+   "unit": "C",
+   "source": {
+    "command": [
+     253
+    ]
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 0,
+   "signed": false,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 175,
+    "scale_denominator": 65535,
+    "offset": -45
+   },
+   "id": "temperature"
+  },
+  {
+   "quantity": "relative_humidity",
+   "unit": "%RH",
+   "source": {
+    "command": [
+     253
+    ]
+   },
+   "byte_offset": 3,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 0,
+   "signed": false,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 125,
+    "scale_denominator": 65535,
+    "offset": -6
+   },
+   "id": "relative_humidity"
+  }
+ ],
+ "worked_examples": [],
+ "facts": {
+  "agreed": 39,
+  "disputed": 1
+ },
+ "disputed": [
+  {
+   "key": "ex:cmd|0xBEEF|0.92",
+   "seen": [
+    "present"
+   ]
+  }
+ ],
+ "source_url": "https://sensirion.com/media/documents/33FD6951/6555C40E/Sensirion_Datasheet_SHT4x.pdf"
+}

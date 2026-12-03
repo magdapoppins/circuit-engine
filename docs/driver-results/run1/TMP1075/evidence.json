@@ -1,0 +1,106 @@
+{
+ "mpn": "TMP1075",
+ "proven": true,
+ "verdict": "proven against datasheet https://ti.com/lit/ds/symlink/tmp1075.pdf in simulation, 2026-12-03",
+ "failed_step": null,
+ "reason": "14 datasheet examples decoded correctly through the simulated bus",
+ "datasheet_url": "https://ti.com/lit/ds/symlink/tmp1075.pdf",
+ "datasheet_revision": "SBOS854F – MARCH 2018 – REVISED JUNE 2024",
+ "urls": [
+  {
+   "url": "https://ti.com/lit/ds/symlink/tmp1075.pdf",
+   "score": 195,
+   "used": true
+  },
+  {
+   "url": "https://ti.com/document-viewer/TMP1075/datasheet/GUID-B7090F49-8948-4361-A471-1E2297B7E27F.html",
+   "score": 145,
+   "used": false
+  },
+  {
+   "url": "https://ti.com/lit/pdf/snvaa89",
+   "score": 120,
+   "used": false
+  },
+  {
+   "url": "https://ti.com/product/TMP1075",
+   "score": 120,
+   "used": false
+  },
+  {
+   "url": "https://ti.com/product/TMP1075?DCM=yes&ds_k=TMP1075",
+   "score": 120,
+   "used": false
+  },
+  {
+   "url": "https://mouser.com/datasheet/2/405/1/tmp1075_pdf_3fts_3d1717089323879_26ref_url_3dhttps-2892591.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://datasheets.pl/elementy_czynne/IC/TMP/TMP1075.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://mouser.com/datasheet/2/405/1/tmp1075-2892591.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://visvie.com/static/upload/file/20221013/1665632179253078.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://ti.com.cn/document-viewer/TMP1075/datasheet",
+   "score": 45,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 83,
+  "disputed": 0
+ },
+ "extraction_runs": {
+  "identity": 2,
+  "map": 2,
+  "operation": 3,
+  "measurements": 2,
+  "examples": 2
+ },
+ "worked_examples": 14,
+ "examples_passed": 14,
+ "compiled": true,
+ "repair_rounds": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 32.35,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 14,
+   "examples_total": 14,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 68.7,
+  "llm": 32.4,
+  "build": 18.7,
+  "host": 9
+ },
+ "finished_at": "2026-12-03T08:33:23.410Z"
+}

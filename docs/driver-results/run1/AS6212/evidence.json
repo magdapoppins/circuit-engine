@@ -1,0 +1,106 @@
+{
+ "mpn": "AS6212",
+ "proven": true,
+ "verdict": "proven against datasheet https://look.ams-osram.com/m/1ba28fca2425c59a/original/AS621x-DS000677.pdf in simulation, 2026-12-03",
+ "failed_step": null,
+ "reason": "11 datasheet examples decoded correctly through the simulated bus",
+ "datasheet_url": "https://look.ams-osram.com/m/1ba28fca2425c59a/original/AS621x-DS000677.pdf",
+ "datasheet_revision": "DS000677 • v6-00 • 2025-May-22",
+ "urls": [
+  {
+   "url": "https://look.ams-osram.com/m/1ba28fca2425c59a/original/AS621x-DS000677.pdf",
+   "score": 195,
+   "used": true
+  },
+  {
+   "url": "https://cdn.sparkfun.com/assets/f/a/6/c/8/AS621x_DS000677_2-00.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://mouser.com/datasheet/2/588/AS621x_DS000677_2_00-1855580.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://robu-prod-media.s3.ap-south-1.amazonaws.com/uploads/2023/12/Datasheet-AS6212.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "http://farnell.com/datasheets/4535409.pdf",
+   "score": 75,
+   "used": false
+  },
+  {
+   "url": "https://docs.rs-online.com/a9c6/A700000007241000.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://docs.rs-online.com/90a9/A700000013357061.pdf",
+   "score": 50,
+   "used": false
+  },
+  {
+   "url": "https://learn.sparkfun.com/tutorials/digital-temperature-sensor-breakout---as6212-qwiic-hookup-guide/all",
+   "score": 20,
+   "used": false
+  },
+  {
+   "url": "https://github.com/sparkfun/SparkFun_AS6212_Qwiic_Arduino_Library/commit/744c919a3343152f97014ba7bb983faf7c8ffcd4",
+   "score": 20,
+   "used": false
+  },
+  {
+   "url": "https://littlebirdelectronics.com.au/products/sparkfun-digital-temperature-sensor-breakout-as6212-qwiic?collection=breakouts",
+   "score": 20,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 53,
+  "disputed": 1
+ },
+ "extraction_runs": {
+  "identity": 2,
+  "map": 3,
+  "operation": 3,
+  "measurements": 2,
+  "examples": 2
+ },
+ "worked_examples": 11,
+ "examples_passed": 11,
+ "compiled": true,
+ "repair_rounds": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 28.458,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 11,
+   "examples_total": 11,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 52.8,
+  "llm": 28.5,
+  "build": 6.4,
+  "host": 2
+ },
+ "finished_at": "2026-12-03T08:34:16.308Z"
+}

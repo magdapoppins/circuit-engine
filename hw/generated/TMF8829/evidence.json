@@ -1,0 +1,106 @@
+{
+ "mpn": "TMF8829",
+ "proven": false,
+ "verdict": "not proven: only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "failed_step": "examples",
+ "reason": "only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "datasheet_url": "https://look.ams-osram.com/asset/8da17612-465c-40aa-923f-32bbc82cc400/TMF8829-Time-of-flight-sensor.pdf",
+ "datasheet_revision": "DS001140 • v2-00 • 2025-Nov-12",
+ "urls": [
+  {
+   "url": "https://look.ams-osram.com/asset/8da17612-465c-40aa-923f-32bbc82cc400/TMF8829-Time-of-flight-sensor.pdf",
+   "score": 170,
+   "used": true
+  },
+  {
+   "url": "https://look.ams-osram.com/m/4e718be661792a2b/original/TMF8829-Host-driver-communication.pdf",
+   "score": 170,
+   "used": false
+  },
+  {
+   "url": "https://look.ams-osram.com/m/4215c1ea1a30e283/original/TMF8829-Time-of-flight-sensor.pdf",
+   "score": 170,
+   "used": false
+  },
+  {
+   "url": "https://my.avnet.com/wcm/connect/111ba616-3472-4ef6-8079-d8df11dbfbcf/ams-OSRAM-TMF8829_DS_ebv26056.pdf?CACHE=NONE&CVID=pOprTaY&ContentCache=NONE&MOD=AJPERES",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://download.mikroe.com/documents/datasheets/TMF8829_datasheet.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "http://farnell.com/datasheets/4643698.pdf",
+   "score": 75,
+   "used": false
+  },
+  {
+   "url": "https://partsplanai.com/datasheet/ca5a7b53e1a59e8f0a8c29e37c20270499a641f42a6e9c15f9d38a6f3167fba4/ams-osram-tmf8829-1a/3",
+   "score": 45,
+   "used": false
+  },
+  {
+   "url": "https://partsplanai.com/datasheet/ca5a7b53e1a59e8f0a8c29e37c20270499a641f42a6e9c15f9d38a6f3167fba4/ams-osram-tmf8829-1a/2",
+   "score": 45,
+   "used": false
+  },
+  {
+   "url": "https://github.com/ams-OSRAM/tmf8829_driver_linux",
+   "score": 20,
+   "used": false
+  },
+  {
+   "url": "https://github.com/Protocentral/protocentral_tmf8829_arduino",
+   "score": 20,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 13,
+  "disputed": 0
+ },
+ "extraction_runs": {
+  "identity": 3,
+  "operation": 2,
+  "measurements": 3,
+  "examples": 2,
+  "map": 3
+ },
+ "worked_examples": 0,
+ "examples_passed": 0,
+ "compiled": true,
+ "repair_rounds": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 22.931,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 0,
+   "examples_total": 0,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 111.4,
+  "llm": 22.9,
+  "build": 9,
+  "host": 2.2
+ },
+ "finished_at": "2026-12-03T08:49:22.546Z"
+}

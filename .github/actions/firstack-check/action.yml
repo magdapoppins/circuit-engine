@@ -1,0 +1,41 @@
+name: CIRCUIT ENGINE check
+description: Check a KiCad netlist and firmware in simulation, and upload the resulting order key on contact.
+inputs:
+  netlist:
+    description: Workspace-relative path to the exported KiCad netlist.
+    required: true
+  firmware-dir:
+    description: Workspace-relative firmware directory.
+    required: true
+  part:
+    description: REF=MPN mapping, one per line (for example U3=TMP1075).
+    required: true
+  api-url:
+    description: Trusted CIRCUIT ENGINE HTTPS base URL (HTTP loopback for local testing only).
+    required: true
+  api-key:
+    description: CIRCUIT ENGINE customer API key; pass as a GitHub Actions secret.
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+    - name: Run CIRCUIT ENGINE check
+      id: check
+      shell: bash
+      env:
+        FIRSTACK_NETLIST: ${{ inputs.netlist }}
+        FIRSTACK_FIRMWARE_DIR: ${{ inputs.firmware-dir }}
+        FIRSTACK_PART: ${{ inputs.part }}
+        FIRSTACK_URL: ${{ inputs.api-url }}
+        FIRSTACK_API_KEY: ${{ inputs.api-key }}
+      run: node "$GITHUB_ACTION_PATH/check.mjs"
+    - name: Upload order key
+      if: ${{ success() && steps.check.outputs.key_path != '' }}
+      uses: actions/upload-artifact@v4
+      with:
+        name: firstack-key.json
+        path: ${{ steps.check.outputs.key_path }}
+        if-no-files-found: error

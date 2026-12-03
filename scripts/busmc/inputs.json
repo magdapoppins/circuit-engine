@@ -1,0 +1,20 @@
+{
+  "pullup": {"nominal_ohm": 4700, "tolerance_fraction": 0.05, "basis": "Fixture R7/R8 are 4k7 to +3V3 (test/fixtures/orderkey/tmp1075node.net); 5% assumed because the netlist does not specify a resistor MPN/tolerance. Workstation scenario borrows fixture pull-ups."},
+  "rail": {"nominal_v": 3.3, "tolerance_fraction": 0.015, "basis": "AP2112-3.3, DS39724 Rev. 2-2 p. 8, VOUT accuracy at VIN=4.3 V, IOUT=1–30 mA, TA=25 °C. Workstation scenario borrows the same rail; this is not a regulator/load/temperature analysis.", "source": "https://www.diodes.com/assets/Datasheets/AP2112.pdf"},
+  "trace": {"length_cm_range": [5, 30], "pf_per_cm_range": [0.8, 2.5], "pin_typical_range_multiplier": [0.5, 1.5], "basis": "Assumed routing sweep per line, not measured variation. For scale, C'=1/(Z0*vp) gives about 1.33 pF/cm at 50 ohm and 150 mm/ns; the broad interval is not a PCB stack-up extraction. Pin spread is an assumed ±50% of each datasheet typical, not a min/max specification."},
+  "i2c": {"source": "https://www.nxp.com/docs/en/user-guide/UM10204.pdf", "basis": "UM10204 Rev. 7.0 tables 10–11. Sink values are driver requirements at 0.4 V; compared here to pull-up load, not a demonstration of driver capability.", "vol_v": 0.4, "modes": [
+    {"id": "standard", "clock_khz": 100, "rise_min_ns": 0, "rise_max_ns": 1000, "sink_ma_at_spec_vol": 3, "line_cap_max_pf": 400},
+    {"id": "fast", "clock_khz": 400, "rise_min_ns": 20, "rise_max_ns": 300, "sink_ma_at_spec_vol": 3, "line_cap_max_pf": 400},
+    {"id": "fast_plus", "clock_khz": 1000, "rise_min_ns": 0, "rise_max_ns": 120, "sink_ma_at_spec_vol": 20, "line_cap_max_pf": 550}
+  ]},
+  "parts": {
+    "TMP1075": {"cap_typ_pf": 5, "vil_max_vdd": 0.3, "vih_min_vdd": 0.7, "sink": {"vol_v": 0.4, "ma": 3, "lines": ["SDA"], "typical_only": false}, "source": "https://www.ti.com/lit/ds/symlink/tmp1075.pdf", "basis": "SBOS854F §§6.5, 6.7 (TMP1075, not TMP1075N). High-speed mode uses a different protocol; not Fast-mode Plus."},
+    "TMP117": {"cap_typ_pf": 4, "vil_max_vdd": 0.3, "vih_min_vdd": 0.7, "sink": {"vol_v": 0.4, "ma": 3, "lines": ["SDA"], "typical_only": false}, "source": "https://www.ti.com/lit/ds/symlink/tmp117.pdf", "basis": "SNOSD82D §§6.5–6.6; 400 kHz max."},
+    "ESP32-C3-WROOM-02": {"cap_typ_pf": 2, "vil_max_vdd": 0.25, "vih_min_vdd": 0.75, "sink": {"vol_v": 0.495, "ma": 28, "lines": ["SDA", "SCL"], "typical_only": true}, "source": "https://www.espressif.com/sites/default/files/documentation/esp32-c3-wroom-02_datasheet_en.pdf", "basis": "v1.7 §6.3; IOL typical at 3.3 V and PAD_DRIVER=3. Listed VOL max of 0.1×VDD is under high-impedance load, not at IOL."},
+    "ESP32-WROOM-32E": {"cap_typ_pf": 2, "vil_max_vdd": 0.25, "vih_min_vdd": 0.75, "sink": {"vol_v": 0.495, "ma": 28, "lines": ["SDA", "SCL"], "typical_only": true}, "source": "https://www.espressif.com/sites/default/files/documentation/esp32-wroom-32e_esp32-wroom-32ue_datasheet_en.pdf", "basis": "v2.1 §6.3 table 15; IOL typical at 3.3 V and maximum drive strength. The separate VOL row is not specified at IOL."}
+  },
+  "scenarios": [
+    {"id": "order_fixture", "parts": ["TMP1075", "ESP32-C3-WROOM-02"], "basis": "Order key fixture netlist and mapping U3=TMP1075, U2=ESP32-C3-WROOM-02; no PCB layout or resistor BOM."},
+    {"id": "workstation_illustrative", "parts": ["TMP1075", "TMP117", "ESP32-WROOM-32E"], "basis": "Illustrative, not a measured board; workstation plan extended to two sensors on one rail with one borrowed 4k7 pull-up per line. This analysis does not check address straps."}
+  ]
+}

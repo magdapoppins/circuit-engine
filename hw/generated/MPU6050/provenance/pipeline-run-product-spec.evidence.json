@@ -1,0 +1,106 @@
+{
+ "mpn": "MPU-6050",
+ "proven": false,
+ "verdict": "not proven: only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "failed_step": "examples",
+ "reason": "only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "datasheet_url": "https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/mpu-6000-datasheet1.pdf",
+ "datasheet_revision": "3.4",
+ "urls": [
+  {
+   "url": "https://product.tdk.com/system/files/dam/doc/product/sensor/mortion-inertial/imu/data_sheet/mpu-6000-datasheet1.pdf",
+   "score": 175,
+   "used": true
+  },
+  {
+   "url": "https://cdn.sparkfun.com/datasheets/Sensors/Accelerometers/RM-MPU-6000A.pdf",
+   "score": 75,
+   "used": false
+  },
+  {
+   "url": "https://people.ece.cornell.edu/land/courses/ece4760/FinalProjects/f2014/rdv28_mjl256/webpage/datasheets/RM-MPU-6000A.pdf",
+   "score": 75,
+   "used": false
+  },
+  {
+   "url": "https://cdn-learn.adafruit.com/downloads/pdf/mpu6050-6-axis-accelerometer-and-gyro.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://tme.com/Document/9f497ebdafa6727c64afcc5c6d26508e/MOD-MPU6050.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://partsplanai.com/datasheet/a4fdf69590b8cbab1cf0a5bcd359327b0ac022061fb233855aff2e191e7e3584/tdk-invensense-mpu-6050/2",
+   "score": 45,
+   "used": false
+  },
+  {
+   "url": "https://github.com/ayushgaud/MPU6050/blob/master/MPU6050.h",
+   "score": 20,
+   "used": false
+  },
+  {
+   "url": "https://pkg.go.dev/tinygo.org/x/drivers/mpu6050",
+   "score": 20,
+   "used": false
+  },
+  {
+   "url": "https://sheetsdata.com/parts/MPU-6050",
+   "score": 20,
+   "used": false
+  },
+  {
+   "url": "https://docs.sim86.com/components/mpu6050",
+   "score": 20,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 14,
+  "disputed": 1
+ },
+ "extraction_runs": {
+  "identity": 2,
+  "map": 2,
+  "examples": 2,
+  "operation": 2,
+  "measurements": 4
+ },
+ "worked_examples": 0,
+ "examples_passed": 0,
+ "compiled": true,
+ "repair_rounds": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 26.285,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 0,
+   "examples_total": 0,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 54.8,
+  "llm": 26.3,
+  "build": 6.7,
+  "host": 1.1
+ },
+ "finished_at": "2026-12-03T08:41:00.514Z"
+}

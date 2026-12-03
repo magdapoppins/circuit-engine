@@ -1,0 +1,61 @@
+{
+ "mpn": "MPU-6050",
+ "proven": false,
+ "verdict": "not proven: only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "failed_step": "examples",
+ "reason": "only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "datasheet_url": "https://cdn.sparkfun.com/datasheets/Sensors/Accelerometers/RM-MPU-6000A.pdf",
+ "datasheet_revision": "4.0",
+ "urls": [
+  {
+   "url": "https://cdn.sparkfun.com/datasheets/Sensors/Accelerometers/RM-MPU-6000A.pdf",
+   "score": 1000,
+   "used": true
+  }
+ ],
+ "facts": {
+  "agreed": 14,
+  "disputed": 1
+ },
+ "extraction_runs": {
+  "identity": 3,
+  "operation": 2,
+  "measurements": 2,
+  "examples": 2,
+  "map": 3
+ },
+ "worked_examples": 0,
+ "examples_passed": 0,
+ "compiled": true,
+ "repair_rounds": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 17.455,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 0,
+   "examples_total": 0,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 91.1,
+  "llm": 17.5,
+  "build": 6.7,
+  "host": 1.4
+ },
+ "finished_at": "2026-12-03T08:43:08.705Z"
+}

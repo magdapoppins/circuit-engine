@@ -1,0 +1,106 @@
+{
+ "mpn": "OPT4001",
+ "proven": false,
+ "verdict": "not proven: only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "failed_step": "examples",
+ "reason": "only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "datasheet_url": "https://ti.com/lit/ds/symlink/opt4001.pdf",
+ "datasheet_revision": "REVISED DECEMBER 2022",
+ "urls": [
+  {
+   "url": "https://ti.com/lit/ds/symlink/opt4001.pdf",
+   "score": 195,
+   "used": true
+  },
+  {
+   "url": "https://ti.com/lit/ds/symlink/opt4001-q1.pdf?ref_url=https://www.ti.com/product/OPT4001-Q1&ts=1767772169447",
+   "score": 195,
+   "used": false
+  },
+  {
+   "url": "https://community.nxp.com/pwmxy87654/attachments/pwmxy87654/imxrt/27934/1/Ambient%20Light%20Sensor.pdf",
+   "score": 170,
+   "used": false
+  },
+  {
+   "url": "https://ti.com/document-viewer/opt4001/datasheet",
+   "score": 145,
+   "used": false
+  },
+  {
+   "url": "https://ti.com/product/OPT4001",
+   "score": 120,
+   "used": false
+  },
+  {
+   "url": "https://ti.com/document-viewer/lit/html/SBOSA93E/GUID-B0B325F3-BC6C-4DDD-8020-89088ED1BB05.html",
+   "score": 100,
+   "used": false
+  },
+  {
+   "url": "https://mouser.com/datasheet/2/405/1/opt4001_q1-3378835.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://ti.com.cn/cn/lit/ds/symlink/opt4001-q1.pdf?ref_url=https%253A%252F%252Fwww.ti.com.cn%252Fsitesearch%252Fzh-cn%252Fdocs%252Funiversalsearch.tsp%253FlangPref%253Dzh-CN%2526nr%253D7%2526searchTerm%253DOPT4001DNPRQ1&ts=1739432808468",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://mouser.lt/datasheet/2/405/1/opt4001-2930543.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://oss.origin-ic.com/productPdfs/opt4001.pdf",
+   "score": 70,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 88,
+  "disputed": 0
+ },
+ "extraction_runs": {
+  "identity": 2,
+  "operation": 3,
+  "measurements": 2,
+  "examples": 2,
+  "map": 2
+ },
+ "worked_examples": 0,
+ "examples_passed": 0,
+ "compiled": true,
+ "repair_rounds": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 30.805,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 0,
+   "examples_total": 0,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 68.4,
+  "llm": 30.8,
+  "build": 18.4,
+  "host": 2.3
+ },
+ "finished_at": "2026-12-03T08:33:21.982Z"
+}

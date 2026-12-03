@@ -1,0 +1,106 @@
+{
+ "mpn": "STTS22H",
+ "proven": false,
+ "verdict": "not proven: only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "failed_step": "examples",
+ "reason": "only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+ "datasheet_url": "https://st.com/resource/en/datasheet/stts22h.pdf",
+ "datasheet_revision": "DS12606 - Rev 8 - March 2026",
+ "urls": [
+  {
+   "url": "https://st.com/resource/en/datasheet/stts22h.pdf",
+   "score": 195,
+   "used": true
+  },
+  {
+   "url": "https://cdn.sparkfun.com/assets/3/0/b/7/6/STTS22h-Datasheet.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://mouser.com/datasheet/2/389/stts22h-1663205.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://download.mikroe.com/documents/datasheets/stts22h_datasheet.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/0559/1970/6265/files/STTS22h-Datasheet-2.pdf?v=1765524704",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://docs.sparkfun.com/SparkFun_Temperature_Sensor-STTS22H/assets/SparkFun_Temperature_Sensor-STTS22H-hookup_guide.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://tme.com/Document/00ba565dc694d09d00c311630461c34a/stts22h.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://docs.rs-online.com/0a33/A700000006545929.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://tme.eu/Document/00ba565dc694d09d00c311630461c34a/stts22h.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://github.com/STMicroelectronics/stm32-stts22h/blob/main/stts22h_reg.h",
+   "score": 20,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 45,
+  "disputed": 3
+ },
+ "extraction_runs": {
+  "identity": 2,
+  "map": 2,
+  "operation": 2,
+  "measurements": 3,
+  "examples": 3
+ },
+ "worked_examples": 0,
+ "examples_passed": 0,
+ "compiled": true,
+ "repair_rounds": 0,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 37.428,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 0,
+   "examples_total": 0,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 71.1,
+  "llm": 37.4,
+  "build": 17.5,
+  "host": 5.2
+ },
+ "finished_at": "2026-12-03T08:33:21.984Z"
+}

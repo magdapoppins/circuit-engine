@@ -1,0 +1,908 @@
+{
+ "mpn": "TMP1075",
+ "spec": {
+  "mpn": "TMP1075",
+  "manufacturer": "Texas Instruments",
+  "datasheet_url": "https://ti.com/lit/ds/symlink/tmp1075.pdf",
+  "datasheet_revision": "SBOS854F – MARCH 2018 – REVISED JUNE 2024",
+  "fetched_at": "2026-12-03T10:00:13.827Z",
+  "bus": "I2C",
+  "i2c_addresses": [
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82,
+   83,
+   84,
+   85,
+   86,
+   87,
+   88,
+   89,
+   90,
+   91,
+   92,
+   93,
+   94,
+   95,
+   96,
+   97,
+   98,
+   99,
+   100,
+   101,
+   102,
+   103
+  ],
+  "protocol": "register_pointer",
+  "register_width_bits": 16,
+  "lsb_first": false,
+  "supply": {
+   "min_v": 1.62,
+   "max_v": 5.5
+  },
+  "registers": [
+   {
+    "name": "Temperature",
+    "address": 0,
+    "width_bits": 16,
+    "access": "R",
+    "reset_value": 0,
+    "bit_fields": [
+     {
+      "name": "T[11:0]",
+      "msb": 15,
+      "lsb": 4,
+      "description": "12-bit, read-only register that stores the most recent temperature conversion results."
+     },
+     {
+      "name": "—",
+      "msb": 3,
+      "lsb": 0,
+      "description": "Not used"
+     }
+    ]
+   },
+   {
+    "name": "Configuration",
+    "address": 1,
+    "width_bits": 16,
+    "access": "RW",
+    "reset_value": 255,
+    "bit_fields": [
+     {
+      "name": "OS",
+      "msb": 15,
+      "lsb": 15,
+      "description": "One-shot conversion mode. Writing 1, starts a single temperature conversion. Read returns 0."
+     },
+     {
+      "name": "R[1:0]",
+      "msb": 14,
+      "lsb": 13,
+      "description": "Conversion rate setting when device is in continuous conversion mode"
+     },
+     {
+      "name": "F[1:0]",
+      "msb": 12,
+      "lsb": 11,
+      "description": "Consecutive fault measurements to trigger the alert function"
+     },
+     {
+      "name": "POL",
+      "msb": 10,
+      "lsb": 10,
+      "description": "Polarity of the output pin"
+     },
+     {
+      "name": "TM",
+      "msb": 9,
+      "lsb": 9,
+      "description": "Selects the function of the ALERT pin"
+     },
+     {
+      "name": "SD",
+      "msb": 8,
+      "lsb": 8,
+      "description": "Sets the device in shutdown mode to conserve power"
+     },
+     {
+      "name": "—",
+      "msb": 7,
+      "lsb": 0,
+      "description": "Not used"
+     }
+    ]
+   },
+   {
+    "name": "Low limit",
+    "address": 2,
+    "width_bits": 16,
+    "access": "RW",
+    "reset_value": 19200,
+    "bit_fields": [
+     {
+      "name": "L[11:0]",
+      "msb": 15,
+      "lsb": 4,
+      "description": "12-bit, read-write register that stores the low limit for comparison with temperature results."
+     },
+     {
+      "name": "—",
+      "msb": 3,
+      "lsb": 0,
+      "description": "Not used"
+     }
+    ]
+   },
+   {
+    "name": "High limit",
+    "address": 3,
+    "width_bits": 16,
+    "access": "RW",
+    "reset_value": 20480,
+    "bit_fields": [
+     {
+      "name": "H[11:0]",
+      "msb": 15,
+      "lsb": 4,
+      "description": "12-bit, read-write register that stores the high limit for comparison with temperature results."
+     },
+     {
+      "name": "—",
+      "msb": 3,
+      "lsb": 0,
+      "description": "Not used"
+     }
+    ]
+   },
+   {
+    "name": "Device ID",
+    "address": 15,
+    "width_bits": 16,
+    "access": "R",
+    "reset_value": 29952,
+    "bit_fields": [
+     {
+      "name": "DID[15:0]",
+      "msb": 15,
+      "lsb": 0,
+      "description": "16-bit, read-only register that stores the die ID for the device. The MSB reads the static value 75h to indicate the device name for TMP1075"
+     }
+    ]
+   }
+  ],
+  "commands": [],
+  "timings": {
+   "power_up_ms": 0.3,
+   "conversion_time_ms": 27.5
+  },
+  "start_writes": [],
+  "crc": null,
+  "crc_known": true,
+  "measurements": [
+   {
+    "quantity": "temperature",
+    "unit": "C",
+    "source": {
+     "register": 0
+    },
+    "byte_offset": 0,
+    "n_bytes": 2,
+    "lsb_first": false,
+    "field_msb": 15,
+    "field_lsb": 4,
+    "signed": true,
+    "conversion": {
+     "linear": true,
+     "scale_numerator": 0.0625,
+     "scale_denominator": 1,
+     "offset": 0
+    },
+    "id": "temperature"
+   }
+  ],
+  "worked_examples": [
+   {
+    "measurement_id": "temperature",
+    "raw": 0,
+    "raw_hex": "0x0000",
+    "expected_value": 0,
+    "unit": "C",
+    "quote": "0 0000 0000 0000 0000 0000"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 16,
+    "raw_hex": "0x0010",
+    "expected_value": 0.0625,
+    "unit": "C",
+    "quote": "0.0625 0000 0000 0001 0000 0010"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 64,
+    "raw_hex": "0x0040",
+    "expected_value": 0.25,
+    "unit": "C",
+    "quote": "0.25 0000 0000 0100 0000 0040"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 6400,
+    "raw_hex": "0x1900",
+    "expected_value": 25,
+    "unit": "C",
+    "quote": "25 0001 1001 0000 0000 1900"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 12800,
+    "raw_hex": "0x3200",
+    "expected_value": 50,
+    "unit": "C",
+    "quote": "50 0011 0010 0000 0000 3200"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 19200,
+    "raw_hex": "0x4B00",
+    "expected_value": 75,
+    "unit": "C",
+    "quote": "75 0100 1011 0000 0000 4B00"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 20480,
+    "raw_hex": "0x5000",
+    "expected_value": 80,
+    "unit": "C",
+    "quote": "80 0101 0000 0000 0000 5000"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 25600,
+    "raw_hex": "0x6400",
+    "expected_value": 100,
+    "unit": "C",
+    "quote": "100 0110 0100 0000 0000 6400"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 32752,
+    "raw_hex": "0x7FF0",
+    "expected_value": 127.9375,
+    "unit": "C",
+    "quote": "127.9375 0111 1111 1111 0000 7FF0"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 32768,
+    "raw_hex": "0x8000",
+    "expected_value": -128,
+    "unit": "C",
+    "quote": "–128 1000 000 0000 0000 8000"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 52736,
+    "raw_hex": "0xCE00",
+    "expected_value": -50,
+    "unit": "C",
+    "quote": "–50 1100 1110 0000 0000 CE00"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 59136,
+    "raw_hex": "0xE700",
+    "expected_value": -25,
+    "unit": "C",
+    "quote": "–25 1110 0111 0000 0000 E700"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 65472,
+    "raw_hex": "0xFFC0",
+    "expected_value": -0.25,
+    "unit": "C",
+    "quote": "–0.25 1111 1111 1100 0000 FFC0"
+   },
+   {
+    "measurement_id": "temperature",
+    "raw": 65520,
+    "raw_hex": "0xFFF0",
+    "expected_value": -0.0625,
+    "unit": "C",
+    "quote": "–0.0625 1111 1111 1111 0000 FFF0"
+   }
+  ],
+  "facts": {
+   "agreed": 83,
+   "disputed": 0
+  },
+  "disputed": [],
+  "source_url": "https://ti.com/lit/ds/symlink/tmp1075.pdf"
+ },
+ "files": [
+  {
+   "path": "DeviceX.h",
+   "content": "#ifndef DEVICE_X_H\n#define DEVICE_X_H\n\n#include <Arduino.h>\n#include <Wire.h>\n\nclass DeviceX {\npublic:\n    DeviceX();\n\n    // Call wire.begin() before this. Returns false if the device does not\n    // acknowledge, the ID cannot be read, or the ID is not 0x7500.\n    bool begin(TwoWire &wire = Wire, uint8_t address = 0x48);\n\n    // Reads the latest temperature conversion result, in degrees C.\n    // Returns false on a bus error or if begin() has not succeeded.\n    // value is left unchanged on failure.\n    bool read_temperature(float &value);\n\nprivate:\n    bool readRegister(TwoWire &wire, uint8_t address, uint8_t reg, uint16_t &word);\n\n    TwoWire *_wire;\n    uint8_t _address;\n};\n\n#endif\n"
+  },
+  {
+   "path": "DeviceX.cpp",
+   "content": "#include \"DeviceX.h\"\n\nnamespace {\n\nconst uint8_t REG_TEMPERATURE = 0x00;\nconst uint8_t REG_DEVICE_ID = 0x0F;\n\nconst uint16_t DEVICE_ID_VALUE = 0x7500;\n\n// Power-up time of 0.3 ms, rounded up, plus 1 ms.\nconst unsigned long POWER_UP_DELAY_MS = 2;\n// Conversion time of 27.5 ms, rounded up, plus 1 ms.\nconst unsigned long CONVERSION_DELAY_MS = 29;\n\n}  // namespace\n\nDeviceX::DeviceX() : _wire(nullptr), _address(0x48) {}\n\nbool DeviceX::begin(TwoWire &wire, uint8_t address) {\n    _wire = nullptr;\n\n    delay(POWER_UP_DELAY_MS);\n\n    wire.beginTransmission(address);\n    if (wire.endTransmission() != 0) {\n        return false;\n    }\n\n    uint16_t id = 0;\n    if (!readRegister(wire, address, REG_DEVICE_ID, id)) {\n        return false;\n    }\n    if (id != DEVICE_ID_VALUE) {\n        return false;\n    }\n\n    // No start-up writes are needed. Allow time for a first conversion so\n    // that data read right after begin() is valid.\n    delay(CONVERSION_DELAY_MS);\n\n    _wire = &wire;\n    _address = address;\n    return true;\n}\n\nbool DeviceX::read_temperature(float &value) {\n    if (_wire == nullptr) {\n        return false;\n    }\n\n    uint16_t word = 0;\n    if (!readRegister(*_wire, _address, REG_TEMPERATURE, word)) {\n        return false;\n    }\n\n    // The temperature is the signed 12-bit field in bits 15..4.\n    int16_t field = static_cast<int16_t>((word >> 4) & 0x0FFF);\n    if (field & 0x0800) {\n        field -= 0x1000;\n    }\n\n    value = static_cast<float>(field) * 0.0625f;\n    return true;\n}\n\nbool DeviceX::readRegister(TwoWire &wire, uint8_t address, uint8_t reg, uint16_t &word) {\n    wire.beginTransmission(address);\n    if (wire.write(reg) != 1) {\n        wire.endTransmission();\n        return false;\n    }\n    if (wire.endTransmission() != 0) {\n        return false;\n    }\n\n    const uint8_t count = 2;\n    if (wire.requestFrom(address, count) != count) {\n        return false;\n    }\n    if (wire.available() < count) {\n        return false;\n    }\n\n    const int msb = wire.read();\n    const int lsb = wire.read();\n    if (msb < 0 || lsb < 0) {\n        return false;\n    }\n\n    word = static_cast<uint16_t>((static_cast<uint16_t>(msb) << 8) |\n                                 static_cast<uint16_t>(lsb));\n    return true;\n}\n"
+  },
+  {
+   "path": "examples/Basic/Basic.ino",
+   "content": "#include <Arduino.h>\n#include <Wire.h>\n#include <DeviceX.h>\n\nDeviceX sensor;\nbool ready = false;\n\nvoid setup() {\n    Serial.begin(115200);\n    Wire.begin();\n\n    ready = sensor.begin();\n    if (!ready) {\n        Serial.println(\"DEVICE_X not found\");\n    }\n}\n\nvoid loop() {\n    if (!ready) {\n        ready = sensor.begin();\n    }\n\n    float temperature = 0.0f;\n    if (ready && sensor.read_temperature(temperature)) {\n        Serial.print(\"Temperature: \");\n        Serial.print(temperature, 4);\n        Serial.println(\" C\");\n    } else {\n        Serial.println(\"Temperature read failed\");\n    }\n\n    delay(1000);\n}\n"
+  },
+  {
+   "path": "README.md",
+   "content": "# DeviceX\n\nAn Arduino library for ESP32 that reads the temperature from TMP1075, an I2C temperature sensor.\n\n## Wiring\n\n| TMP1075 | ESP32 |\n|----------|-------|\n| SDA      | GPIO21 |\n| SCL      | GPIO22 |\n| VCC      | Supply from 1.62 V to 5.5 V (for example 3V3) |\n| GND      | GND |\n\nI2C needs pull-up resistors on SDA and SCL. Pull them up to 3.3 V, because ESP32 pins are not 5 V tolerant. This also applies if TMP1075 is powered from more than 3.3 V.\n\n## Usage\n\n```cpp\n#include <Wire.h>\n#include <DeviceX.h>\n\nDeviceX sensor;\n\nvoid setup() {\n    Serial.begin(115200);\n    Wire.begin();\n    if (!sensor.begin(Wire, 0x48)) {\n        Serial.println(\"TMP1075 not found\");\n    }\n}\n\nvoid loop() {\n    float temperature;\n    if (sensor.read_temperature(temperature)) {\n        Serial.println(temperature, 4);\n    }\n    delay(1000);\n}\n```\n\n- `begin(wire, address)` does not call `wire.begin()`, so the sketch must do that first. It returns `false` if the device does not acknowledge, the ID read fails, or the ID does not match.\n- `read_temperature(value)` stores the temperature in degrees C. It returns `false` on a bus error or if `begin()` has not succeeded. In that case `value` is unchanged.\n\n## Device facts the library relies on\n\n### Address\n\nThe valid I2C addresses are 0x48 to 0x67. The default is 0x48.\n\n### Protocol\n\nThe device uses a register pointer with 16-bit registers, sent most significant byte first. To read, the library writes the register address, ends the transmission, and then requests 2 bytes. No CRC is used.\n\n### Registers\n\n| Address | Name | Access | Reset value | Use in this library |\n|---------|------|--------|-------------|---------------------|\n| 0x00 | Temperature | R | 0x0000 | Read for each measurement |\n| 0x01 | Configuration | RW | 0x00FF | Not written |\n| 0x02 | Low limit | RW | 0x4B00 | Not used |\n| 0x03 | High limit | RW | 0x5000 | Not used |\n| 0x0F | Device ID | R | 0x7500 | `begin()` requires 0x7500 |\n\nThe library performs no register writes. It expects the device to be in its reset configuration (shutdown bit SD = 0, continuous conversion). If other code has put the device in shutdown mode, the library does not wake it, and reads return the last stored result.\n\n### Timings\n\n| Timing | Specified | Delay used |\n|--------|-----------|------------|\n| Power-up | 0.3 ms | 2 ms, at the start of `begin()` |\n| Conversion time | 27.5 ms | 29 ms, at the end of a successful `begin()` |\n\nThe datasheet also states that a single conversion takes up to 7 ms. The library does not start one-shot conversions, and its 29 ms wait covers this time too.\n\n`read_temperature()` returns the most recent result in the temperature register. It does not start or wait for a new conversion, so reading faster than the device converts can return the same result again.\n\n### Conversion\n\nThe temperature is a signed (two's complement) 12-bit value in bits 15 to 4 of register 0x00. Bits 3 to 0 are not used.\n\n    temperature in C = field * 0.0625\n\n| Raw word | Temperature |\n|----------|-------------|\n| 0x1900 | 25 C |\n| 0x7FF0 | 127.9375 C |\n| 0xFFF0 | -0.0625 C |\n| 0xE700 | -25 C |\n| 0x8000 | -128 C |\n\n## Datasheet facts this driver was built from\n\nSource: https://ti.com/lit/ds/symlink/tmp1075.pdf (SBOS854F – MARCH 2018 – REVISED JUNE 2024), read 2026-12-03.\nEach fact was extracted at least twice and kept only when two runs agreed.\n\n- I2C address: 0x48, 0x49, 0x4A, 0x4B, 0x4C, 0x4D, 0x4E, 0x4F, 0x50, 0x51, 0x52, 0x53, 0x54, 0x55, 0x56, 0x57, 0x58, 0x59, 0x5A, 0x5B, 0x5C, 0x5D, 0x5E, 0x5F, 0x60, 0x61, 0x62, 0x63, 0x64, 0x65, 0x66, 0x67\n- Supply: 1.62 V to 5.5 V\n- Conversion time: 27.5 ms\n- temperature [C]: register 0x00, 2 byte(s), bits 15..4, value = raw * 0.0625 / 1 + 0\n- Datasheet example: temperature raw 0x0000 = 0 C\n- Datasheet example: temperature raw 0x0010 = 0.0625 C\n- Datasheet example: temperature raw 0x0040 = 0.25 C\n- Datasheet example: temperature raw 0x1900 = 25 C\n- Datasheet example: temperature raw 0x3200 = 50 C\n- Datasheet example: temperature raw 0x4B00 = 75 C\n- Datasheet example: temperature raw 0x5000 = 80 C\n- Datasheet example: temperature raw 0x6400 = 100 C\n- Datasheet example: temperature raw 0x7FF0 = 127.9375 C\n- Datasheet example: temperature raw 0x8000 = -128 C\n- Datasheet example: temperature raw 0xCE00 = -50 C\n- Datasheet example: temperature raw 0xE700 = -25 C\n- Datasheet example: temperature raw 0xFFC0 = -0.25 C\n- Datasheet example: temperature raw 0xFFF0 = -0.0625 C\n- Facts the runs did not agree on (not used): 0\n"
+  }
+ ],
+ "driver_evidence": {
+  "mpn": "TMP1075",
+  "proven": true,
+  "verdict": "proven against datasheet https://ti.com/lit/ds/symlink/tmp1075.pdf in simulation, 2026-12-03",
+  "failed_step": null,
+  "reason": "14 datasheet examples decoded correctly through the simulated bus",
+  "datasheet_url": "https://ti.com/lit/ds/symlink/tmp1075.pdf",
+  "datasheet_revision": "SBOS854F – MARCH 2018 – REVISED JUNE 2024",
+  "urls": [
+   {
+    "url": "https://ti.com/lit/ds/symlink/tmp1075.pdf",
+    "score": 195,
+    "used": true
+   },
+   {
+    "url": "https://ti.com/document-viewer/TMP1075/datasheet/GUID-B7090F49-8948-4361-A471-1E2297B7E27F.html",
+    "score": 145,
+    "used": false
+   },
+   {
+    "url": "https://ti.com/lit/pdf/snvaa89",
+    "score": 120,
+    "used": false
+   },
+   {
+    "url": "https://ti.com/product/TMP1075",
+    "score": 120,
+    "used": false
+   },
+   {
+    "url": "https://ti.com/product/TMP1075?DCM=yes&ds_k=TMP1075",
+    "score": 120,
+    "used": false
+   },
+   {
+    "url": "https://mouser.com/datasheet/2/405/1/tmp1075_pdf_3fts_3d1717089323879_26ref_url_3dhttps-2892591.pdf",
+    "score": 95,
+    "used": false
+   },
+   {
+    "url": "https://datasheets.pl/elementy_czynne/IC/TMP/TMP1075.pdf",
+    "score": 95,
+    "used": false
+   },
+   {
+    "url": "https://mouser.com/datasheet/2/405/1/tmp1075-2892591.pdf",
+    "score": 95,
+    "used": false
+   },
+   {
+    "url": "https://visvie.com/static/upload/file/20221013/1665632179253078.pdf",
+    "score": 70,
+    "used": false
+   },
+   {
+    "url": "https://ti.com.cn/document-viewer/TMP1075/datasheet",
+    "score": 45,
+    "used": false
+   }
+  ],
+  "facts": {
+   "agreed": 83,
+   "disputed": 0
+  },
+  "extraction_runs": {
+   "identity": 3,
+   "map": 2,
+   "operation": 3,
+   "measurements": 2,
+   "examples": 2
+  },
+  "worked_examples": 14,
+  "examples_passed": 14,
+  "compiled": true,
+  "repair_rounds": 0,
+  "rounds": [
+   {
+    "round": 0,
+    "llm_seconds": 29.432,
+    "files_ok": true,
+    "compiled": true,
+    "host_built": true,
+    "examples_passed": 14,
+    "examples_total": 14,
+    "checks_failed": [],
+    "feedback": null
+   }
+  ],
+  "checks": [
+   {
+    "kind": "check",
+    "name": "no_device",
+    "pass": true,
+    "detail": "begin() returned false with no device on the bus"
+   },
+   {
+    "kind": "check",
+    "name": "device_id",
+    "pass": true,
+    "detail": "begin() must read the datasheet device ID and reject a different one"
+   },
+   {
+    "kind": "check",
+    "name": "begin_preserves_configuration",
+    "pass": true,
+    "detail": "begin() modified a limit or EEPROM register outside the agreed setup"
+   },
+   {
+    "kind": "check",
+    "name": "oracle_0",
+    "pass": true,
+    "detail": "255 independent raw-word vectors decoded correctly"
+   }
+  ],
+  "prompt_names_part": false,
+  "llm_command": "default",
+  "seconds": {
+   "total": 54.3,
+   "extract": 18.5,
+   "llm": 29.4,
+   "build": 6.4,
+   "host": 3
+  },
+  "keenable": {
+   "usd": 0.052,
+   "calls": 13,
+   "failed_calls": 0
+  },
+  "finished_at": "2026-12-03T10:00:49.693Z"
+ },
+ "driver_dir": "/home/aapolipponen/arctic-wt/integ/out/kit/_driver/TMP1075",
+ "circuit_facts": {
+  "mpn": "TMP1075",
+  "source_url": "https://ti.com/lit/ds/symlink/tmp1075.pdf",
+  "fetched_at": "2026-12-03T10:01:04.595Z",
+  "package": null,
+  "pins": [
+   {
+    "number": "1",
+    "name": "SDA",
+    "role": "i2c_sda",
+    "function": "Serial data. Open-drain output that requires a pullup resistor",
+    "tie": "external"
+   },
+   {
+    "number": "2",
+    "name": "SCL",
+    "role": "i2c_scl",
+    "function": "Serial clock",
+    "tie": "external"
+   },
+   {
+    "number": "3",
+    "name": "ALERT",
+    "role": "other",
+    "function": "Overtemperature alert; Open-drain output that requires a pullup resistor",
+    "tie": "external"
+   },
+   {
+    "number": "4",
+    "name": "GND",
+    "role": "ground",
+    "function": "Ground",
+    "tie": "ground"
+   },
+   {
+    "number": "5",
+    "name": "A2",
+    "role": "address",
+    "function": "Address select A2: Connect to GND or V+",
+    "tie": "ground"
+   },
+   {
+    "number": "6",
+    "name": "A1",
+    "role": "address",
+    "function": "Address select A1: Connect to GND, V+, SDA, or SCL",
+    "tie": "ground"
+   },
+   {
+    "number": "7",
+    "name": "A0",
+    "role": "address",
+    "function": "Address select A0: Connect to GND, V+, SDA, or SCL",
+    "tie": "ground"
+   },
+   {
+    "number": "8",
+    "name": "V+",
+    "role": "supply",
+    "function": "Supply voltage, 1.7 V to 5.5 V (TMP1075); 1.62 V to 3.6 V (TMP1075N)",
+    "tie": "supply"
+   }
+  ],
+  "supply": [
+   {
+    "pin": "V+",
+    "min_v": 1.7,
+    "max_v": 5.5,
+    "abs_max_v": 6.5
+   }
+  ],
+  "pullups_required": true,
+  "pullup_ohm": 5000,
+  "address_pins": [
+   "A2",
+   "A1",
+   "A0"
+  ],
+  "address_table": [
+   {
+    "address": 64,
+    "straps": {
+     "A2": "GND",
+     "A1": "GND",
+     "A0": "SDA"
+    },
+    "variant": null
+   },
+   {
+    "address": 65,
+    "straps": {
+     "A2": "GND",
+     "A1": "GND",
+     "A0": "SCL"
+    },
+    "variant": null
+   },
+   {
+    "address": 66,
+    "straps": {
+     "A2": "GND",
+     "A1": "SUPPLY",
+     "A0": "SDA"
+    },
+    "variant": null
+   },
+   {
+    "address": 67,
+    "straps": {
+     "A2": "GND",
+     "A1": "SUPPLY",
+     "A0": "SCL"
+    },
+    "variant": null
+   },
+   {
+    "address": 68,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "GND",
+     "A0": "SDA"
+    },
+    "variant": null
+   },
+   {
+    "address": 69,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "GND",
+     "A0": "SCL"
+    },
+    "variant": null
+   },
+   {
+    "address": 70,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "SUPPLY",
+     "A0": "SDA"
+    },
+    "variant": null
+   },
+   {
+    "address": 71,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "SUPPLY",
+     "A0": "SCL"
+    },
+    "variant": null
+   },
+   {
+    "address": 72,
+    "straps": {
+     "A2": "GND",
+     "A1": "GND",
+     "A0": "GND"
+    },
+    "variant": null
+   },
+   {
+    "address": 73,
+    "straps": {
+     "A2": "GND",
+     "A1": "GND",
+     "A0": "SUPPLY"
+    },
+    "variant": null
+   },
+   {
+    "address": 74,
+    "straps": {
+     "A2": "GND",
+     "A1": "SUPPLY",
+     "A0": "GND"
+    },
+    "variant": null
+   },
+   {
+    "address": 75,
+    "straps": {
+     "A2": "GND",
+     "A1": "SUPPLY",
+     "A0": "SUPPLY"
+    },
+    "variant": null
+   },
+   {
+    "address": 76,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "GND",
+     "A0": "GND"
+    },
+    "variant": null
+   },
+   {
+    "address": 77,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "GND",
+     "A0": "SUPPLY"
+    },
+    "variant": null
+   },
+   {
+    "address": 78,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "SUPPLY",
+     "A0": "GND"
+    },
+    "variant": null
+   },
+   {
+    "address": 79,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "SUPPLY",
+     "A0": "SUPPLY"
+    },
+    "variant": null
+   },
+   {
+    "address": 80,
+    "straps": {
+     "A2": "GND",
+     "A1": "SDA",
+     "A0": "SDA"
+    },
+    "variant": null
+   },
+   {
+    "address": 81,
+    "straps": {
+     "A2": "GND",
+     "A1": "SDA",
+     "A0": "SCL"
+    },
+    "variant": null
+   },
+   {
+    "address": 82,
+    "straps": {
+     "A2": "GND",
+     "A1": "SCL",
+     "A0": "SDA"
+    },
+    "variant": null
+   },
+   {
+    "address": 83,
+    "straps": {
+     "A2": "GND",
+     "A1": "SCL",
+     "A0": "SCL"
+    },
+    "variant": null
+   },
+   {
+    "address": 84,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "SDA",
+     "A0": "SDA"
+    },
+    "variant": null
+   },
+   {
+    "address": 85,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "SDA",
+     "A0": "SCL"
+    },
+    "variant": null
+   },
+   {
+    "address": 86,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "SCL",
+     "A0": "SDA"
+    },
+    "variant": null
+   },
+   {
+    "address": 87,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "SCL",
+     "A0": "SCL"
+    },
+    "variant": null
+   },
+   {
+    "address": 88,
+    "straps": {
+     "A2": "GND",
+     "A1": "SDA",
+     "A0": "GND"
+    },
+    "variant": null
+   },
+   {
+    "address": 89,
+    "straps": {
+     "A2": "GND",
+     "A1": "SDA",
+     "A0": "SUPPLY"
+    },
+    "variant": null
+   },
+   {
+    "address": 90,
+    "straps": {
+     "A2": "GND",
+     "A1": "SCL",
+     "A0": "GND"
+    },
+    "variant": null
+   },
+   {
+    "address": 91,
+    "straps": {
+     "A2": "GND",
+     "A1": "SCL",
+     "A0": "SUPPLY"
+    },
+    "variant": null
+   },
+   {
+    "address": 92,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "SDA",
+     "A0": "GND"
+    },
+    "variant": null
+   },
+   {
+    "address": 93,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "SDA",
+     "A0": "SUPPLY"
+    },
+    "variant": null
+   },
+   {
+    "address": 94,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "SCL",
+     "A0": "GND"
+    },
+    "variant": null
+   },
+   {
+    "address": 95,
+    "straps": {
+     "A2": "SUPPLY",
+     "A1": "SCL",
+     "A0": "SUPPLY"
+    },
+    "variant": null
+   }
+  ],
+  "decoupling": [
+   {
+    "pin": "V+",
+    "farad": 1e-8
+   }
+  ],
+  "agreed": 55,
+  "disputed": [
+   {
+    "key": "package",
+    "seen": [
+     "SOIC8",
+     "SOIC8VSSOP8WSON8",
+     "SOICVSSOPWSON"
+    ]
+   }
+  ]
+ },
+ "circuit_error": null,
+ "seconds": {
+  "driver": 54.3,
+  "circuit_facts": 14.9
+ },
+ "keenable_usd": {
+  "driver": 0.052,
+  "circuit": 0.028
+ },
+ "ato_cache": {
+  "text": "# Generated from https://ti.com/lit/ds/symlink/tmp1075.pdf, fetched 2026-12-03T10:01:04.595Z\n# TMP1075. Draft: not reviewed, no footprints. atopile language (MIT, github.com/atopile/atopile).\n# I2C address as wired: 0x48 (A2 = GND, A1 = GND, A0 = GND)\nimport ElectricPower\nimport Electrical\nimport I2C\nimport Resistor\nimport Capacitor\n\ncomponent TMP1075_IC:\n    signal SDA ~ pin 1  # i2c_sda: Serial data. Open-drain output that requires a pullup resistor\n    signal SCL ~ pin 2  # i2c_scl: Serial clock\n    signal ALERT ~ pin 3  # other: Overtemperature alert; Open-drain output that requires a pullup resist\n    signal GND ~ pin 4  # ground: Ground\n    signal A2 ~ pin 5  # address: Address select A2: Connect to GND or V+\n    signal A1 ~ pin 6  # address: Address select A1: Connect to GND, V+, SDA, or SCL\n    signal A0 ~ pin 7  # address: Address select A0: Connect to GND, V+, SDA, or SCL\n    signal VP ~ pin 8  # supply: Supply voltage, 1.7 V to 5.5 V (TMP1075); 1.62 V to 3.6 V (TMP1075N)\n\nmodule TMP1075_Module:\n    power = new ElectricPower\n    i2c = new I2C\n    ic = new TMP1075_IC\n    n_ext_alert = new Electrical\n    i2c.sda.line ~ ic.SDA  # I2C data\n    i2c.scl.line ~ ic.SCL  # I2C clock\n    n_ext_alert ~ ic.ALERT  # brought out for the application (not needed for first contact)\n    power.lv ~ ic.GND  # ground\n    power.lv ~ ic.A2  # address strap: GND selects 0x48 with the other address pins\n    power.lv ~ ic.A1  # address strap: GND selects 0x48 with the other address pins\n    power.lv ~ ic.A0  # address strap: GND selects 0x48 with the other address pins\n    power.hv ~ ic.VP  # supply pin on the ESP32 3V3 rail\n    # C1: decoupling for V+ (datasheet value)\n    c1 = new Capacitor\n    c1.capacitance = 10nF +/- 20%\n    power.hv ~> c1 ~> power.lv\n    # R1: pullup (datasheet value)\n    r1 = new Resistor\n    r1.resistance = 5kohm +/- 5%\n    power.hv ~> r1 ~> i2c.sda.line\n    # R2: pullup (datasheet value)\n    r2 = new Resistor\n    r2.resistance = 5kohm +/- 5%\n    power.hv ~> r2 ~> i2c.scl.line\n    assert power.voltage within 1.7V to 5.5V  # datasheet supply range of V+\n\nmodule ESP32_Stub:\n    # interface stand-in for an ESP32 module; not a real footprint\n    power_rail = new ElectricPower\n    i2c = new I2C\n\nmodule Example:\n    esp32 = new ESP32_Stub\n    esp32.power_rail.voltage = 3.3V +/- 5%\n    dev = new TMP1075_Module\n    esp32.power_rail ~ dev.power\n    esp32.i2c ~ dev.i2c  # SDA = GPIO21, SCL = GPIO22\n",
+  "result": {
+   "pass": true,
+   "installed": true,
+   "stages_passed": [
+    "Resolving dependencies",
+    "Initializing build context",
+    "Modify type graph",
+    "Instantiate app",
+    "Preparing build",
+    "Verify instance graph",
+    "Modify instance graph",
+    "Verify electrical design",
+    "Loading PCB"
+   ],
+   "stage_failed": [
+    "Picking parts"
+   ],
+   "solver": "ok",
+   "detail": "ato build: 9 stages passed up to the sign-in-gated part picker; atopile's solver finds the supply assertion satisfiable",
+   "seconds": 5.489
+  }
+ },
+ "document": {
+  "title": "TMP1075 Temperature Sensor With I2C and SMBus Interface in Industry Standard LM75 Form Factor and Pinout | TMP1075 Temperature Sensor With I2 C and SMBus Interface in Industry Standard LM75 Form Factor and Pinout datasheet (Rev. F)",
+  "part_numbers": [
+   "TMP1075"
+  ],
+  "url": "https://ti.com/lit/ds/symlink/tmp1075.pdf"
+ }
+}

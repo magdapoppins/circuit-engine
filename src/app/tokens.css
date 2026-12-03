@@ -1,0 +1,87 @@
+/* Design tokens for the kit screen. Restyle here; src/app/screen.css only refers to these.
+   Colours follow docs/brand/identity.md (branch hack/arctic/arda-brand). */
+:root {
+  /* surfaces */
+  --bg: #0f1218;
+  --panel: #171c26;
+  --panel-2: #1d2330; /* raised rows inside a panel */
+  --well: #0a0d12; /* console, inputs */
+  --line: #2a3242;
+  --paper: #ffffff; /* behind the circuit drawing */
+
+  /* text */
+  --text: #e8ecf3;
+  --muted: #8a93a6;
+  --on-accent: #08110c; /* text on a filled ok / debit button */
+
+  /* meaning */
+  --ok: #3fbf7f; /* proven, charged, agreed */
+  --ok-soft: #1d3d2c;
+  --risk: #e0a93a; /* disputed, running, "break it" */
+  --risk-soft: #43361a;
+  --fail: #ff6b5e; /* a gate that failed */
+  --fail-soft: #46211f;
+  --unknown: #7b8496; /* unproven, not charged, unknown */
+  --unknown-soft: #2a2f3b;
+  --debit: #5aa9ff; /* credit debited */
+  --debit-soft: #1b304a;
+  --reverse: #c96bd9; /* credit returned */
+  --reverse-soft: #3b2342;
+  --keenable: #f2c14e; /* the source: found and read through Keenable */
+  --keenable-soft: #2b2718;
+
+  /* circuit drawing (on --paper) */
+  --c-ink: #1b1f27; /* outlines, passives, labels */
+  --c-dim: #5b6577; /* values, unconnected pins */
+  --c-rail: #c0392b; /* 3V3 */
+  --c-gnd: #2c3e50;
+  --c-sda: #1f6fb2;
+  --c-scl: #1a8f5a;
+  --c-fault: #e0102f; /* the one thing a break button changed */
+  --c-mcu: #eaf2f8; /* ESP32 body */
+  --c-ic: #fdf6e3; /* the part's body */
+  --c-wire: 3px;
+  --c-wire-fault: 6px;
+  --fs-circuit: 19px; /* smallest text in the drawing, in drawing units (viewBox 680 x 520) */
+  --fs-circuit-title: 23px;
+  --fs-circuit-note: 24px;
+  --fs-circuit-tag: 36px; /* "0x48 → 0x49" on a flipped strap */
+
+  /* QR code of the checkout link */
+  --qr-paper: #ffffff;
+  --qr-ink: #000000;
+  --qr-size: 112px;
+
+  /* type */
+  --font-head: "Barlow Condensed", "Roboto Condensed", "Arial Narrow", "DejaVu Sans Condensed", system-ui, sans-serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", "Inter", "DejaVu Sans", sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", "DejaVu Sans Mono", ui-monospace, Menlo, Consolas, monospace;
+  --fs-label: 12px; /* uppercase labels */
+  --fs-small: 13px;
+  --fs-body: 16px;
+  --fs-value: 17px; /* fact values, lamp names */
+  --fs-title: 15px; /* panel titles */
+  --fs-big: 26px; /* brand, ledger moves */
+  --fs-badge: 50px; /* the verdict: the largest thing on screen when it lands */
+  --fs-move: 27px; /* the debit and its reversal */
+  --fs-trace: 18px; /* bus trace lines */
+  --fs-caption: 15px; /* the always-on caption */
+  --fs-total: 30px; /* ledger totals */
+  --track: 0.12em; /* letter-spacing of uppercase labels */
+
+  /* space and shape */
+  --gap: 10px;
+  --pad: 12px;
+  --radius: 6px;
+  --lamp: 22px;
+
+  /* layout of the one screen (1440 x 900) */
+  --h-top: 62px;
+  --h-ledger: 172px;
+  --h-trace-min: 98px; /* the bus trace keeps three lines whatever the lamps say */
+  --w-facts: 344px;
+  --w-run: 414px;
+
+  /* motion */
+  --t-in: 320ms;
+}

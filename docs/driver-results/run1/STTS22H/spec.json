@@ -1,0 +1,272 @@
+{
+ "mpn": "STTS22H",
+ "manufacturer": "STMicroelectronics",
+ "datasheet_url": "https://st.com/resource/en/datasheet/stts22h.pdf",
+ "datasheet_revision": "DS12606 - Rev 8 - March 2026",
+ "fetched_at": "2026-12-03T08:32:27.036Z",
+ "bus": "I2C",
+ "i2c_addresses": [
+  56,
+  60,
+  62,
+  63
+ ],
+ "protocol": "register_pointer",
+ "register_width_bits": 8,
+ "lsb_first": false,
+ "supply": {
+  "min_v": 1.5,
+  "max_v": 3.6
+ },
+ "registers": [
+  {
+   "name": "WHOAMI",
+   "address": 1,
+   "width_bits": 8,
+   "access": "RO",
+   "reset_value": 160,
+   "bit_fields": [
+    {
+     "name": "whoami",
+     "msb": 7,
+     "lsb": 0,
+     "description": "whoami7"
+    }
+   ]
+  },
+  {
+   "name": "TEMP_H_LIMIT",
+   "address": 2,
+   "width_bits": 8,
+   "access": "RW",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "TEMP_H_LIMIT",
+     "msb": 7,
+     "lsb": 0,
+     "description": "THL7 to THL0"
+    }
+   ]
+  },
+  {
+   "name": "TEMP_L_LIMIT",
+   "address": 3,
+   "width_bits": 8,
+   "access": "RW",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "TEMP_L_LIMIT",
+     "msb": 7,
+     "lsb": 0,
+     "description": "TLL7 to TLL0"
+    }
+   ]
+  },
+  {
+   "name": "CTRL",
+   "address": 4,
+   "width_bits": 8,
+   "access": "RW",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "LOW_ODR_START",
+     "msb": 7,
+     "lsb": 7,
+     "description": "Enables 1 Hz ODR operating mode"
+    },
+    {
+     "name": "BDU",
+     "msb": 6,
+     "lsb": 6,
+     "description": "BDU disabled or enabled"
+    },
+    {
+     "name": "AVG[1:0]",
+     "msb": 5,
+     "lsb": 4,
+     "description": "Number of averages configuration"
+    },
+    {
+     "name": "IF_ADD_INC",
+     "msb": 3,
+     "lsb": 3,
+     "description": "Automatic address increment enabled"
+    },
+    {
+     "name": "FREERUN",
+     "msb": 2,
+     "lsb": 2,
+     "description": "Enables freerun mode"
+    },
+    {
+     "name": "TIME_OUT_DIS",
+     "msb": 1,
+     "lsb": 1,
+     "description": "Timeout function of SMBus disabled"
+    },
+    {
+     "name": "ONE_SHOT",
+     "msb": 0,
+     "lsb": 0,
+     "description": "A new one-shot temperature acquisition is executed"
+    }
+   ]
+  },
+  {
+   "name": "STATUS",
+   "address": 5,
+   "width_bits": 8,
+   "access": "RO",
+   "reset_value": null,
+   "bit_fields": [
+    {
+     "name": "OVER_THH",
+     "msb": 2,
+     "lsb": 2,
+     "description": "High limit temperature status"
+    },
+    {
+     "name": "UNDER_THL",
+     "msb": 1,
+     "lsb": 1,
+     "description": "Low limit temperature status"
+    },
+    {
+     "name": "BUSY",
+     "msb": 0,
+     "lsb": 0,
+     "description": "Conversion progress status"
+    }
+   ]
+  },
+  {
+   "name": "TEMP_L_OUT",
+   "address": 6,
+   "width_bits": 8,
+   "access": "RO",
+   "reset_value": null,
+   "bit_fields": [
+    {
+     "name": "T[7:0]",
+     "msb": 7,
+     "lsb": 0,
+     "description": "Temperature data out lower bits"
+    }
+   ]
+  },
+  {
+   "name": "TEMP_H_OUT",
+   "address": 7,
+   "width_bits": 8,
+   "access": "RO",
+   "reset_value": null,
+   "bit_fields": [
+    {
+     "name": "T[15:8]",
+     "msb": 7,
+     "lsb": 0,
+     "description": "Temperature data out higher bits"
+    }
+   ]
+  }
+ ],
+ "commands": [],
+ "timings": {
+  "power_up_ms": 12,
+  "conversion_time_ms": 12
+ },
+ "start_writes": [],
+ "crc": null,
+ "crc_known": true,
+ "measurements": [
+  {
+   "quantity": "temperature",
+   "unit": "C",
+   "source": {
+    "register": 2
+   },
+   "byte_offset": 0,
+   "n_bytes": 1,
+   "lsb_first": false,
+   "field_msb": 7,
+   "field_lsb": 0,
+   "signed": false,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 0.64,
+    "scale_denominator": 1,
+    "offset": -40.32
+   },
+   "id": "temperature"
+  },
+  {
+   "quantity": "temperature",
+   "unit": "C",
+   "source": {
+    "register": 3
+   },
+   "byte_offset": 0,
+   "n_bytes": 1,
+   "lsb_first": false,
+   "field_msb": 7,
+   "field_lsb": 0,
+   "signed": false,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 0.64,
+    "scale_denominator": 1,
+    "offset": -40.32
+   },
+   "id": "temperature_2"
+  },
+  {
+   "quantity": "temperature",
+   "unit": "C",
+   "source": {
+    "register": 6
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 0,
+   "signed": true,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 1,
+    "scale_denominator": 100,
+    "offset": 0
+   },
+   "id": "temperature_3"
+  }
+ ],
+ "worked_examples": [],
+ "facts": {
+  "agreed": 45,
+  "disputed": 3
+ },
+ "disputed": [
+  {
+   "key": "ex:reg0x02|0x00FF|122.9",
+   "seen": [
+    "present"
+   ]
+  },
+  {
+   "key": "ex:reg0x02|0x003F|0",
+   "seen": [
+    "present"
+   ]
+  },
+  {
+   "key": "ex:reg0x02|0x0001|-39.68",
+   "seen": [
+    "present"
+   ]
+  }
+ ],
+ "source_url": "https://st.com/resource/en/datasheet/stts22h.pdf"
+}

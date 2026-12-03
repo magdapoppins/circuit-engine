@@ -1,0 +1,15 @@
+{
+  "part": "TMP1075",
+  "datasheet_revision": "SBOS854F",
+  "artifact_root": "packages/ti-tmp1075",
+  "ato_version": "0.15.9",
+  "command": "ato build --verbose -j2 --target post-instantiation-design-check --exclude-target default --build example packages/ti-tmp1075",
+  "checked_on": "2026-12-03",
+  "exit_code": 0,
+  "observed": ["Running solver for addressor: Example.device.addressor", "Verify electrical design", "Build successful!"],
+  "sha256": {
+    "ato.yaml": "0175a09e6a9ad26de3650b3e6e9918d265ebc39e53890306f09f47953d84b27a",
+    "tmp1075.ato": "ccca10ac0992e872b1de66bbe9286344e64c95eec9e2bf593e67475d21eaa4fa"
+  },
+  "scope": "Exact electrical-only Example build; part picker, footprints, layout, and real hardware were not checked."
+}

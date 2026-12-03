@@ -1,0 +1,223 @@
+{
+ "part": "VEML7700",
+ "source_url": "https://mouser.com/datasheet/3/1500/1/veml7700.pdf",
+ "manufacturer_domain": false,
+ "fetch_meta": {
+  "basics": {
+   "truncated": false,
+   "total_chars": 25103
+  },
+  "map": {
+   "truncated": false,
+   "total_chars": 25103
+  },
+  "math": {
+   "truncated": false,
+   "total_chars": 25103
+  }
+ },
+ "fetched_at": "2026-12-03T07:42:55+00:00",
+ "candidates": [
+  "https://vishay.com/docs/84286/veml7700.pdf",
+  "https://vishay.com/docs/84323/designingveml7700.pdf",
+  "https://mouser.com/datasheet/3/1500/1/veml7700.pdf",
+  "https://cdn.sparkfun.com/assets/c/a/5/0/6/VEML7700_Datasheet.pdf",
+  "https://mouser.com/datasheet/2/427/veml7700-1767629.pdf"
+ ],
+ "usage": [
+  {
+   "call": "/search",
+   "http": 200,
+   "seconds": 0.8,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 4.8,
+   "usd": null
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 10.1,
+   "usd": null
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 2.4,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 4.9,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 2.8,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 2.2,
+   "usd": 0.004
+  }
+ ],
+ "seconds": 27.9,
+ "spec": {
+  "bus": "I2C",
+  "checksum": "none",
+  "device_id": "register address 07h and expected value 0x81 (low byte)",
+  "i2c_addresses": [
+   "0x10"
+  ],
+  "init_sequence": "Command code 0 default value is 01 = device is shut down; set ALS_SD to 0 (ALS power on) before measurement",
+  "manufacturer": "Vishay Semiconductors",
+  "measurement_timing": "25 ms, 50 ms, 100 ms, 200 ms, 400 ms, 800 ms",
+  "part_number": "VEML7700",
+  "supply_voltage_max_v": 3.6,
+  "supply_voltage_min_v": 2.5,
+  "commands": [
+   {
+    "code_hex": "00h",
+    "duration_ms": "null",
+    "name": "ALS_CONF_0",
+    "response_bytes": "16"
+   },
+   {
+    "code_hex": "01h",
+    "duration_ms": "null",
+    "name": "ALS_WH",
+    "response_bytes": "16"
+   },
+   {
+    "code_hex": "02h",
+    "duration_ms": "null",
+    "name": "ALS_WL",
+    "response_bytes": "16"
+   },
+   {
+    "code_hex": "03h",
+    "duration_ms": "null",
+    "name": "Power saving",
+    "response_bytes": "16"
+   },
+   {
+    "code_hex": "04h",
+    "duration_ms": "null",
+    "name": "ALS",
+    "response_bytes": "16"
+   },
+   {
+    "code_hex": "05h",
+    "duration_ms": "null",
+    "name": "WHITE",
+    "response_bytes": "16"
+   },
+   {
+    "code_hex": "06h",
+    "duration_ms": "null",
+    "name": "ALS_INT",
+    "response_bytes": "16"
+   },
+   {
+    "code_hex": "07h",
+    "duration_ms": "null",
+    "name": "ID",
+    "response_bytes": "16"
+   }
+  ],
+  "register_width_bits": "16-bit",
+  "registers": [
+   {
+    "access": "R / W",
+    "address_hex": "00",
+    "bit_fields": "Reserved (15:13): Set 000b; ALS_GAIN (12:11): Gain selection (00 = ALS gain x 1, 01 = ALS gain x 2, 10 = ALS gain x (1/8), 11 = ALS gain x (1/4)); reserved (10): Set 0b; ALS_IT (9:6): ALS integration time setting (1100 = 25 ms, 1000 = 50 ms, 0000 = 100 ms, 0001 = 200 ms, 0010 = 400 ms, 0011 = 800 ms); ALS_PERS (5:4): ALS persistence protect number setting (00 = 1, 01 = 2, 10 = 4, 11 = 8); Reserved (3:2): Set 00b; ALS_INT_EN (1): ALS interrupt enable setting (0 = ALS INT disable, 1 = ALS INT enable); ALS_SD (0): ALS shut down setting (0 = ALS power on, 1 = ALS shut down)",
+    "name": "ALS_CONF_0",
+    "reset_value_hex": "01"
+   },
+   {
+    "access": "R / W",
+    "address_hex": "01",
+    "bit_fields": "ALS high threshold window setting (15:8 MSB 8 bits of whole 16 bits), ALS high threshold window setting (7:0 LSB 8 bits of whole 16 bits)",
+    "name": "ALS_WH",
+    "reset_value_hex": "null"
+   },
+   {
+    "access": "R / W",
+    "address_hex": "02",
+    "bit_fields": "ALS low threshold window setting (15:8 MSB 8 bits of whole 16 bits), ALS low threshold window setting (7:0 LSB 8 bits of whole 16 bits)",
+    "name": "ALS_WL",
+    "reset_value_hex": "null"
+   },
+   {
+    "access": "R / W",
+    "address_hex": "03",
+    "bit_fields": "Set (15:3) 0000 0000 0000 0b; PSM (2:1): Power saving mode (00 = mode 1, 01 = mode 2, 10 = mode 3, 11 = mode 4); PSM_EN (0): Power saving mode enable setting (0 = disable, 1 = enable)",
+    "name": "Power saving",
+    "reset_value_hex": "null"
+   },
+   {
+    "access": "R",
+    "address_hex": "04",
+    "bit_fields": "MSB 8 bits data of whole ALS 16 bits (15:8), LSB 8 bits data of whole ALS 16 bits (7:0)",
+    "name": "ALS",
+    "reset_value_hex": "null"
+   },
+   {
+    "access": "R",
+    "address_hex": "05",
+    "bit_fields": "MSB 8 bits data of whole WHITE 16 bits (15:8), LSB 8 bits data of whole WHITE 16 bits (7:0)",
+    "name": "WHITE",
+    "reset_value_hex": "null"
+   },
+   {
+    "access": "R",
+    "address_hex": "06",
+    "bit_fields": "int_th_low (15): Indicated a low threshold exceed; int_th_high (14): Indicated a high threshold exceed; reserved (13 to 0)",
+    "name": "ALS_INT",
+    "reset_value_hex": "null"
+   },
+   {
+    "access": "R",
+    "address_hex": "07",
+    "bit_fields": "Slave address option code (15:8): Slave address specific ID (For slave address option 0x20: 0xC4, For slave address option 0x90: 0xD4); Device ID code (7:0): Fixed device ID 0x81",
+    "name": "ID",
+    "reset_value_hex": "null"
+   }
+  ],
+  "calibration_coefficients": [],
+  "compensation_code": "Light level [lx] is (ALS OUTPUT DATA [dec.] / ALS Gain x responsivity)",
+  "conversion_formulas": [
+   {
+    "applies_to": "ALS OUTPUT DATA",
+    "formula": "ALS OUTPUT DATA [dec.] / ALS Gain x responsivity",
+    "quantity": "Light level [lx]"
+   }
+  ],
+  "lux_resolution_table": "ALS_GAIN x2, ALS_IT 800 ms: 0.0042 lx/step",
+  "worked_examples": []
+ },
+ "fetch_errors": [
+  {
+   "url": "https://vishay.com/docs/84286/veml7700.pdf",
+   "pass": "basics",
+   "error": "target_wrong_page"
+  },
+  {
+   "url": "https://vishay.com/docs/84323/designingveml7700.pdf",
+   "pass": "basics",
+   "error": "target_wrong_page"
+  }
+ ],
+ "extra": {
+  "byte_order": "LSB",
+  "correction_formula": "Light level [lx] is (ALS OUTPUT DATA [dec.] / ALS Gain x responsivity)",
+  "resolution_table": "x2, Mode 1, 100, 600, 8, 0.0336; x2, Mode 2, 100, 1100, 5, 0.0336; x2, Mode 3, 100, 2100, 3, 0.0336; x2, Mode 4, 100, 4100, 2, 0.0336; x2, Mode 1, 200, 700, 13, 0.0168; x2, Mode 2, 200, 1200, 8, 0.0168; x2, Mode 3, 200, 2200, 5, 0.0168; x2, Mode 4, 200, 4200, 3, 0.0168; x2, Mode 1, 400, 900, 20, 0.0084; x2, Mode 2, 400, 1400, 13, 0.0084; x2, Mode 3, 400, 2400, 8, 0.0084; x2, Mode 4, 400, 4400, 5, 0.0084; x2, Mode 1, 800, 1300, 28, 0.0042; x2, Mode 2, 800, 1800, 20, 0.0042; x2, Mode 3, 800, 2800, 13, 0.0042; x2, Mode 4, 800, 4800, 8, 0.0042"
+ }
+}

@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "stop": "dispatch_cap",
+  "dispatches": 24,
+  "rows": [
+    {
+      "part": "TMP117",
+      "status": "proven",
+      "proven": true,
+      "first_failing_gate": null,
+      "wall_seconds": 151.777,
+      "mutation_score": {
+        "rejected": 3,
+        "planted": 5
+      },
+      "datasheet_revision": "REVISED SEPTEMBER 2022"
+    },
+    {
+      "part": "TMP113",
+      "status": "proven",
+      "proven": true,
+      "first_failing_gate": null,
+      "wall_seconds": 152.89,
+      "mutation_score": {
+        "rejected": 1,
+        "planted": 4
+      },
+      "datasheet_revision": "SBOSAJ5"
+    },
+    {
+      "part": "TMP1075",
+      "status": "proven",
+      "proven": true,
+      "first_failing_gate": null,
+      "wall_seconds": 148.735,
+      "mutation_score": {
+        "rejected": 2,
+        "planted": 4
+      },
+      "datasheet_revision": "SBOS854F"
+    },
+    {
+      "part": "STCC4",
+      "status": "not_proven",
+      "proven": false,
+      "first_failing_gate": "checks",
+      "wall_seconds": 304.383,
+      "mutation_score": {
+        "rejected": 1,
+        "planted": 2
+      },
+      "datasheet_revision": "1"
+    },
+    {
+      "part": "SHT40",
+      "status": "not_proven",
+      "proven": false,
+      "first_failing_gate": "checks",
+      "wall_seconds": 155.328,
+      "mutation_score": {
+        "rejected": 2,
+        "planted": 2
+      },
+      "datasheet_revision": "6.4"
+    },
+    {
+      "part": "BMA530",
+      "status": "not_eligible",
+      "proven": false,
+      "first_failing_gate": "examples",
+      "wall_seconds": 194.997,
+      "mutation_score": {
+        "rejected": 1,
+        "planted": 2
+      },
+      "datasheet_revision": "Document revision 1.1"
+    },
+    {
+      "part": "SHT45",
+      "status": "not_proven",
+      "proven": false,
+      "first_failing_gate": "checks",
+      "wall_seconds": 146.866,
+      "mutation_score": {
+        "rejected": 2,
+        "planted": 2
+      },
+      "datasheet_revision": "6.4"
+    },
+    {
+      "part": "LSM6DSV320X",
+      "status": "not_eligible",
+      "proven": false,
+      "first_failing_gate": "firstContact",
+      "wall_seconds": 174.117,
+      "mutation_score": {
+        "rejected": 0,
+        "planted": 1
+      },
+      "datasheet_revision": "DS14623 - Rev 3 - October 2025"
+    },
+    {
+      "part": "INA219",
+      "status": "proven",
+      "proven": true,
+      "first_failing_gate": null,
+      "wall_seconds": 142.747,
+      "mutation_score": {
+        "rejected": 4,
+        "planted": 4
+      },
+      "datasheet_revision": "SBOS448G"
+    },
+    {
+      "part": "PASCO2V15",
+      "status": "not_eligible",
+      "proven": false,
+      "first_failing_gate": "firstContact",
+      "wall_seconds": 148.092,
+      "mutation_score": {
+        "rejected": 0,
+        "planted": 2
+      },
+      "datasheet_revision": "V1.3 2024-11-27"
+    },
+    {
+      "part": "INA226",
+      "status": "not_proven",
+      "proven": false,
+      "first_failing_gate": "examples",
+      "wall_seconds": 101.244,
+      "mutation_score": {
+        "rejected": 2,
+        "planted": 3
+      },
+      "datasheet_revision": "SBOS547C"
+    },
+    {
+      "part": "MLX90642",
+      "status": "not_proven",
+      "proven": false,
+      "first_failing_gate": "firstContact",
+      "wall_seconds": 220.209,
+      "mutation_score": {
+        "rejected": 0,
+        "planted": 2
+      },
+      "datasheet_revision": "Rev 003"
+    },
+    {
+      "part": "INA228",
+      "status": "not_eligible",
+      "proven": false,
+      "first_failing_gate": "examples",
+      "wall_seconds": 114.95,
+      "mutation_score": {
+        "rejected": 2,
+        "planted": 2
+      },
+      "datasheet_revision": "REVISED MAY 2022"
+    },
+    {
+      "part": "SCD43",
+      "status": "not_proven",
+      "proven": false,
+      "first_failing_gate": "checks",
+      "wall_seconds": 114.203,
+      "mutation_score": {
+        "rejected": 1,
+        "planted": 2
+      },
+      "datasheet_revision": "1.7"
+    },
+    {
+      "part": "BME280",
+      "status": "not_eligible",
+      "proven": false,
+      "first_failing_gate": "firstContact",
+      "wall_seconds": 96.952,
+      "mutation_score": {
+        "rejected": 0,
+        "planted": 2
+      },
+      "datasheet_revision": "Revision 1.24"
+    },
+    {
+      "part": "BMA580",
+      "status": "not_eligible",
+      "proven": false,
+      "first_failing_gate": "firstContact",
+      "wall_seconds": 249.565,
+      "mutation_score": {
+        "rejected": 0,
+        "planted": 1
+      },
+      "datasheet_revision": "Document revision 1.1"
+    },
+    {
+      "part": "VEML7700",
+      "status": "not_eligible",
+      "proven": false,
+      "first_failing_gate": "examples",
+      "wall_seconds": 92.631,
+      "mutation_score": {
+        "rejected": 1,
+        "planted": 3
+      },
+      "datasheet_revision": "Rev. 1.4, 20-Sep-2019"
+    },
+    {
+      "part": "ISM6HG256X",
+      "status": "not_eligible",
+      "proven": false,
+      "first_failing_gate": "firstContact",
+      "wall_seconds": 138.528,
+      "mutation_score": {
+        "rejected": 0,
+        "planted": 1
+      },
+      "datasheet_revision": "DS15034 - Rev 2 - October 2025"
+    },
+    {
+      "part": "ADS1115",
+      "status": "not_eligible",
+      "proven": false,
+      "first_failing_gate": "examples",
+      "wall_seconds": 80.187,
+      "mutation_score": {
+        "rejected": 0,
+        "planted": 2
+      },
+      "datasheet_revision": "SBAS444E"
+    },
+    {
+      "part": "TMP4719",
+      "status": "not_proven",
+      "proven": false,
+      "first_failing_gate": "examples",
+      "wall_seconds": 204.532,
+      "mutation_score": {
+        "rejected": 1,
+        "planted": 2
+      },
+      "datasheet_revision": "REVISED DECEMBER 2025"
+    },
+    {
+      "part": "LIS3DH",
+      "status": "not_eligible",
+      "proven": false,
+      "first_failing_gate": "firstContact",
+      "wall_seconds": 114.614,
+      "mutation_score": {
+        "rejected": 0,
+        "planted": 2
+      },
+      "datasheet_revision": "Rev 2"
+    },
+    {
+      "part": "TLE493D-P3B6-A0",
+      "status": "not_eligible",
+      "proven": false,
+      "first_failing_gate": "firstContact",
+      "wall_seconds": 67.135,
+      "mutation_score": {
+        "rejected": 0,
+        "planted": 0
+      },
+      "datasheet_revision": "Revision 1.0"
+    },
+    {
+      "part": "MCP9808",
+      "status": "not_eligible",
+      "proven": false,
+      "first_failing_gate": "firstContact",
+      "wall_seconds": 75.058,
+      "mutation_score": {
+        "rejected": 0,
+        "planted": 1
+      },
+      "datasheet_revision": "DS20005095B"
+    },
+    {
+      "part": "SHT41-AD1P-R2",
+      "status": "not_proven",
+      "proven": false,
+      "first_failing_gate": "firstContact",
+      "wall_seconds": 67.98,
+      "mutation_score": null,
+      "datasheet_revision": null
+    }
+  ]
+}

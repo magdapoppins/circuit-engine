@@ -1,0 +1,330 @@
+{
+ "mpn": "TMP1075",
+ "manufacturer": "Texas Instruments",
+ "datasheet_url": "https://ti.com/lit/ds/symlink/tmp1075.pdf",
+ "datasheet_revision": "SBOS854F – MARCH 2018 – REVISED JUNE 2024",
+ "fetched_at": "2026-12-03T08:32:32.377Z",
+ "bus": "I2C",
+ "i2c_addresses": [
+  72,
+  73,
+  74,
+  75,
+  76,
+  77,
+  78,
+  79,
+  80,
+  81,
+  82,
+  83,
+  84,
+  85,
+  86,
+  87,
+  88,
+  89,
+  90,
+  91,
+  92,
+  93,
+  94,
+  95,
+  96,
+  97,
+  98,
+  99,
+  100,
+  101,
+  102,
+  103
+ ],
+ "protocol": "register_pointer",
+ "register_width_bits": 16,
+ "lsb_first": false,
+ "supply": {
+  "min_v": 1.62,
+  "max_v": 5.5
+ },
+ "registers": [
+  {
+   "name": "Temperature",
+   "address": 0,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "T[11:0]",
+     "msb": 15,
+     "lsb": 4,
+     "description": "12-bit, read-only register that stores the most recent temperature conversion results."
+    },
+    {
+     "name": "—",
+     "msb": 3,
+     "lsb": 0,
+     "description": "Not used"
+    }
+   ]
+  },
+  {
+   "name": "Configuration",
+   "address": 1,
+   "width_bits": 16,
+   "access": "R/W",
+   "reset_value": 255,
+   "bit_fields": [
+    {
+     "name": "OS",
+     "msb": 15,
+     "lsb": 15,
+     "description": "One-shot conversion mode. Writing 1, starts a single temperature conversion. Read returns 0."
+    },
+    {
+     "name": "R[1:0]",
+     "msb": 14,
+     "lsb": 13,
+     "description": "Conversion rate setting when device is in continuous conversion mode"
+    },
+    {
+     "name": "F[1:0]",
+     "msb": 12,
+     "lsb": 11,
+     "description": "Consecutive fault measurements to trigger the alert function"
+    },
+    {
+     "name": "POL",
+     "msb": 10,
+     "lsb": 10,
+     "description": "Polarity of the output pin"
+    },
+    {
+     "name": "TM",
+     "msb": 9,
+     "lsb": 9,
+     "description": "Selects the function of the ALERT pin"
+    },
+    {
+     "name": "SD",
+     "msb": 8,
+     "lsb": 8,
+     "description": "Sets the device in shutdown mode to conserve power"
+    },
+    {
+     "name": "—",
+     "msb": 7,
+     "lsb": 0,
+     "description": "Not used"
+    }
+   ]
+  },
+  {
+   "name": "Low Limit",
+   "address": 2,
+   "width_bits": 16,
+   "access": "R/W",
+   "reset_value": 19200,
+   "bit_fields": [
+    {
+     "name": "L[11:0]",
+     "msb": 15,
+     "lsb": 4,
+     "description": "12-bit, read-write register that stores the low limit for comparison with temperature results."
+    },
+    {
+     "name": "—",
+     "msb": 3,
+     "lsb": 0,
+     "description": "Not used"
+    }
+   ]
+  },
+  {
+   "name": "High Limit",
+   "address": 3,
+   "width_bits": 16,
+   "access": "R/W",
+   "reset_value": 20480,
+   "bit_fields": [
+    {
+     "name": "H[11:0]",
+     "msb": 15,
+     "lsb": 4,
+     "description": "12-bit, read-write register that stores the high limit for comparison with temperature results."
+    },
+    {
+     "name": "—",
+     "msb": 3,
+     "lsb": 0,
+     "description": "Not used"
+    }
+   ]
+  },
+  {
+   "name": "Device ID",
+   "address": 15,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": 29952,
+   "bit_fields": [
+    {
+     "name": "DID[15:0]",
+     "msb": 15,
+     "lsb": 0,
+     "description": "16-bit, read-only register that stores the die ID for the device."
+    }
+   ]
+  }
+ ],
+ "commands": [],
+ "timings": {
+  "power_up_ms": 0.3,
+  "conversion_time_ms": 27.5
+ },
+ "start_writes": [],
+ "crc": null,
+ "crc_known": true,
+ "measurements": [
+  {
+   "quantity": "temperature",
+   "unit": "C",
+   "source": {
+    "register": 0
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 4,
+   "signed": true,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 0.0625,
+    "scale_denominator": 1,
+    "offset": 0
+   },
+   "id": "temperature"
+  }
+ ],
+ "worked_examples": [
+  {
+   "measurement_id": "temperature",
+   "raw": 0,
+   "raw_hex": "0x0000",
+   "expected_value": 0,
+   "unit": "C",
+   "quote": "0 0000 0000 0000 0000 0000"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 16,
+   "raw_hex": "0x0010",
+   "expected_value": 0.0625,
+   "unit": "C",
+   "quote": "0.0625 0000 0000 0001 0000 0010"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 64,
+   "raw_hex": "0x0040",
+   "expected_value": 0.25,
+   "unit": "C",
+   "quote": "0.25 0000 0000 0100 0000 0040"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 6400,
+   "raw_hex": "0x1900",
+   "expected_value": 25,
+   "unit": "C",
+   "quote": "25 0001 1001 0000 0000 1900"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 12800,
+   "raw_hex": "0x3200",
+   "expected_value": 50,
+   "unit": "C",
+   "quote": "50 0011 0010 0000 0000 3200"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 19200,
+   "raw_hex": "0x4B00",
+   "expected_value": 75,
+   "unit": "C",
+   "quote": "75 0100 1011 0000 0000 4B00"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 20480,
+   "raw_hex": "0x5000",
+   "expected_value": 80,
+   "unit": "C",
+   "quote": "80 0101 0000 0000 0000 5000"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 25600,
+   "raw_hex": "0x6400",
+   "expected_value": 100,
+   "unit": "C",
+   "quote": "100 0110 0100 0000 0000 6400"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 32752,
+   "raw_hex": "0x7FF0",
+   "expected_value": 127.9375,
+   "unit": "C",
+   "quote": "127.9375 0111 1111 1111 0000 7FF0"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 32768,
+   "raw_hex": "0x8000",
+   "expected_value": -128,
+   "unit": "C",
+   "quote": "–128 1000 000 0000 0000 8000"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 52736,
+   "raw_hex": "0xCE00",
+   "expected_value": -50,
+   "unit": "C",
+   "quote": "–50 1100 1110 0000 0000 CE00"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 59136,
+   "raw_hex": "0xE700",
+   "expected_value": -25,
+   "unit": "C",
+   "quote": "–25 1110 0111 0000 0000 E700"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 65472,
+   "raw_hex": "0xFFC0",
+   "expected_value": -0.25,
+   "unit": "C",
+   "quote": "–0.25 1111 1111 1100 0000 FFC0"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 65520,
+   "raw_hex": "0xFFF0",
+   "expected_value": -0.0625,
+   "unit": "C",
+   "quote": "–0.0625 1111 1111 1111 0000 FFF0"
+  }
+ ],
+ "facts": {
+  "agreed": 83,
+  "disputed": 0
+ },
+ "disputed": [],
+ "source_url": "https://ti.com/lit/ds/symlink/tmp1075.pdf"
+}

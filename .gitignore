@@ -1,0 +1,12 @@
+/.hack/
+/.claude/settings.local.json
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+data/
+out-*/
+/build/

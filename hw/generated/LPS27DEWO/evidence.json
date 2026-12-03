@@ -1,0 +1,139 @@
+{
+ "mpn": "LPS27DEWO",
+ "proven": false,
+ "verdict": "not proven: 1 of 3 datasheet examples decoded wrongly (pressure raw 0x30F58D: got 1188.36633, datasheet says 2376.7)",
+ "failed_step": "host_test",
+ "reason": "1 of 3 datasheet examples decoded wrongly (pressure raw 0x30F58D: got 1188.36633, datasheet says 2376.7)",
+ "datasheet_url": "https://st.com/resource/en/datasheet/lps27dewo.pdf",
+ "datasheet_revision": "DS14762 - Rev 1 - August 2026",
+ "urls": [
+  {
+   "url": "https://st.com/resource/en/datasheet/lps27dewo.pdf",
+   "score": 195,
+   "used": true
+  },
+  {
+   "url": "https://st.com/resource/en/application_note/an6516-lps27dewo-dual-fullscale-1260-hpa-and-6060-hpa-absolute-digital-output-barometer-in-a-waterresistant-package-stmicroelectronics.pdf",
+   "score": 170,
+   "used": false
+  },
+  {
+   "url": "https://st.com/resource/en/application_note/an6541-lps27dewo-digital-pressure-sensor-guidelines-for-system-integration-stmicroelectronics.pdf",
+   "score": 170,
+   "used": false
+  },
+  {
+   "url": "https://st.com/resource/en/product_presentation/accurate-pressure-sensing-for-altitude-tracking-and-underwater-depth.pdf",
+   "score": 150,
+   "used": false
+  },
+  {
+   "url": "https://st.com/en/mems-and-sensors/lps27dewo.html?icmp=tt51268_gl_pron_oct2026",
+   "score": 120,
+   "used": false
+  },
+  {
+   "url": "https://community.st.com/other-hardware-and-tools-166/high-accuracy-two-in-one-altitude-and-underwater-depth-sensor-for-wearables-and-sports-cameras-168883",
+   "score": 100,
+   "used": false
+  },
+  {
+   "url": "https://components101.com/sites/default/files/2026-10/DS_lps27dewo.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://partsplanai.com/datasheet/538c8fe45b6647a438eeb63ccdd71007097703b09f2576c7e0877bc527d83906/stmicroelectronics-lps27dewo/2",
+   "score": 45,
+   "used": false
+  },
+  {
+   "url": "https://partsplanai.com/datasheet/538c8fe45b6647a438eeb63ccdd71007097703b09f2576c7e0877bc527d83906/stmicroelectronics-lps27dewo",
+   "score": 45,
+   "used": false
+  },
+  {
+   "url": "https://igorslab.de/en/stmicroelectronics-lps27dewo-mems-sensor-altitude-water-depth-over-50-meters",
+   "score": 20,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 130,
+  "disputed": 4
+ },
+ "extraction_runs": {
+  "identity": 2,
+  "operation": 3,
+  "measurements": 2,
+  "examples": 2,
+  "map": 3
+ },
+ "worked_examples": 3,
+ "examples_passed": 2,
+ "compiled": true,
+ "repair_rounds": 3,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 39.213,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 0,
+   "examples_total": 3,
+   "checks_failed": [],
+   "feedback": "3 of 3 datasheet examples FAILED on the simulated device:\n- read_pressure with raw word 0x30F58D on the bus: begin()=true, read returned true, value -2768.10083, datasheet value 1188.3 (tolerance 5.9415)\n- read_pressure with raw word 0x30F58D on the bus: begin()=true, read returned true, value -2768.10083, datasheet value 2376.7 (tolerance 11.8835)\n- read_temperature with raw word 0x09C4 on the bus: begin()=true, read returned true, value -153.509995, datasheet value 25 (tolerance 0.125)\n\nDevice model notes and bus trace of the first failing example:\nNOTE example 0 bus: t=60011.10 ms W addr 0x5C ACK \nNOTE example 0 bus: t=60011.40 ms W addr 0x5C ACK  11 01\nNOTE example 0 bus: t=61012.60 ms W addr 0x5C ACK  28\nNOTE example 0 bus: t=61013.00 ms R addr 0x5C ACK  30 F5 8D"
+  },
+  {
+   "round": 1,
+   "llm_seconds": 30.208,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 2,
+   "examples_total": 3,
+   "checks_failed": [],
+   "feedback": "1 of 3 datasheet examples FAILED on the simulated device:\n- read_pressure with raw word 0x30F58D on the bus: begin()=true, read returned true, value 1188.36633, datasheet value 2376.7 (tolerance 11.8835)\n\nDevice model notes and bus trace of the first failing example:\nNOTE example 1 bus: t=60011.10 ms W addr 0x5C ACK \nNOTE example 1 bus: t=60011.40 ms W addr 0x5C ACK  11 01\nNOTE example 1 bus: t=61012.60 ms W addr 0x5C ACK  28\nNOTE example 1 bus: t=61013.00 ms R addr 0x5C ACK  30 F5 8D"
+  },
+  {
+   "round": 2,
+   "llm_seconds": 34.972,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 2,
+   "examples_total": 3,
+   "checks_failed": [],
+   "feedback": "1 of 3 datasheet examples FAILED on the simulated device:\n- read_pressure with raw word 0x30F58D on the bus: begin()=true, read returned true, value 1188.36633, datasheet value 2376.7 (tolerance 11.8835)\n\nDevice model notes and bus trace of the first failing example:\nNOTE example 1 bus: t=60011.10 ms W addr 0x5C ACK \nNOTE example 1 bus: t=60011.40 ms W addr 0x5C ACK  11 01\nNOTE example 1 bus: t=61012.60 ms W addr 0x5C ACK  28\nNOTE example 1 bus: t=61013.00 ms R addr 0x5C ACK  30 F5 8D"
+  },
+  {
+   "round": 3,
+   "llm_seconds": 39.694,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 2,
+   "examples_total": 3,
+   "checks_failed": [],
+   "feedback": "1 of 3 datasheet examples FAILED on the simulated device:\n- read_pressure with raw word 0x30F58D on the bus: begin()=true, read returned true, value 1188.36633, datasheet value 2376.7 (tolerance 11.8835)\n\nDevice model notes and bus trace of the first failing example:\nNOTE example 1 bus: t=60011.10 ms W addr 0x5C ACK \nNOTE example 1 bus: t=60011.40 ms W addr 0x5C ACK  11 01\nNOTE example 1 bus: t=61012.60 ms W addr 0x5C ACK  28\nNOTE example 1 bus: t=61013.00 ms R addr 0x5C ACK  30 F5 8D"
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 195.7,
+  "llm": 144.1,
+  "build": 18.4,
+  "host": 9.2
+ },
+ "finished_at": "2026-12-03T08:50:46.873Z"
+}

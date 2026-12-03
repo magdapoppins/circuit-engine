@@ -1,0 +1,123 @@
+{
+ "mpn": "STCC4",
+ "proven": true,
+ "verdict": "proven against datasheet https://sensirion.com/resource/datasheet/STCC4 in simulation, 2026-12-03",
+ "failed_step": null,
+ "reason": "3 datasheet examples decoded correctly through the simulated bus",
+ "datasheet_url": "https://sensirion.com/resource/datasheet/STCC4",
+ "datasheet_revision": "Version 1 – June 2025",
+ "urls": [
+  {
+   "url": "https://sensirion.com/resource/datasheet/STCC4",
+   "score": 145,
+   "used": true
+  },
+  {
+   "url": "https://sensirion.com/products/catalog/STCC4",
+   "score": 120,
+   "used": false
+  },
+  {
+   "url": "https://cdn.shopify.com/s/files/1/2156/7147/files/CD_DS_STCC4_D1_3.pdf?v=1761305810",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://download.mikroe.com/documents/datasheets/STCC4_datasheet.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://bmf-systemparts.com/wp-content/uploads/2026/03/CD_DS_STCC4_D1.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://dfimg.dfrobot.com/wiki/24074/SEN0678_gravity-stcc4-co2-sensor_datasheet_V1.0.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://laskakit.cz/user/related_files/cd_ds_stcc4_d1_3-1.pdf",
+   "score": 95,
+   "used": false
+  },
+  {
+   "url": "https://media.soselectronic.com/KatList/Sensirion/STCC4.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://docs.sparkfun.com/SparkFun_CO2_Sensor_STCC4_SHT40_Qwiic/assets/files/STCC4-c35b05d84bce376abcc6d9f3a98f71f6.pdf",
+   "score": 70,
+   "used": false
+  },
+  {
+   "url": "https://glyn.de/media/hfxbboi5/stcc4.pdf",
+   "score": 70,
+   "used": false
+  }
+ ],
+ "facts": {
+  "agreed": 52,
+  "disputed": 5
+ },
+ "extraction_runs": {
+  "identity": 2,
+  "map": 2,
+  "operation": 3,
+  "measurements": 2,
+  "examples": 3
+ },
+ "worked_examples": 3,
+ "examples_passed": 3,
+ "compiled": true,
+ "repair_rounds": 1,
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 25.756,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 0,
+   "examples_total": 3,
+   "checks_failed": [],
+   "feedback": "3 of 3 datasheet examples FAILED on the simulated device:\n- read_co2_concentration with raw word 0x01F4 on the bus: begin()=true, read returned false, value null, datasheet value 500 (tolerance 2.5)\n- read_relative_humidity with raw word 0x72B0 on the bus: begin()=true, read returned false, value null, datasheet value 50 (tolerance 0.25)\n- read_temperature with raw word 0x6666 on the bus: begin()=true, read returned false, value null, datasheet value 25 (tolerance 0.125)\n\nDevice model notes and bus trace of the first failing example:\nNOTE example 0 bus: t=60011.10 ms W addr 0x64 ACK \nNOTE example 0 bus: t=60011.40 ms W addr 0x64 ACK  21 9D\nNOTE example 0 bus: t=60512.70 ms W addr 0x64 ACK  EC 05\nNOTE example 0 bus: t=60516.00 ms R addr 0x64 ACK  01 F4 33 00 00 81 00 00 81 00 00 00"
+  },
+  {
+   "round": 1,
+   "llm_seconds": 29.273,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 3,
+   "examples_total": 3,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "checks": [
+  {
+   "kind": "check",
+   "name": "no_device",
+   "pass": true,
+   "detail": "begin() returned false with no device on the bus"
+  },
+  {
+   "kind": "check",
+   "name": "crc_corrupt",
+   "pass": true,
+   "detail": "read returned false for a frame with a wrong CRC"
+  }
+ ],
+ "prompt_names_part": false,
+ "llm_command": "default",
+ "seconds": {
+  "total": 83,
+  "llm": 55,
+  "build": 13,
+  "host": 5.5
+ },
+ "finished_at": "2026-12-03T08:48:54.151Z"
+}

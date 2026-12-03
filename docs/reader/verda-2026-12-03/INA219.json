@@ -1,0 +1,5673 @@
+{
+ "block": {
+  "backend": "verda-inference (inference.verda.com)",
+  "provider": "verda-inference",
+  "models": [
+   "kimi-k3-1-pro",
+   "glm-5-4"
+  ],
+  "mode": "both",
+  "source_url": "https://ti.com/lit/ds/symlink/ina219.pdf",
+  "pages": [
+   {
+    "n": 1,
+    "kind": "formula"
+   },
+   {
+    "n": 3,
+    "kind": "pinout"
+   },
+   {
+    "n": 5,
+    "kind": "formula"
+   },
+   {
+    "n": 12,
+    "kind": "formula"
+   },
+   {
+    "n": 14,
+    "kind": "address"
+   },
+   {
+    "n": 16,
+    "kind": "formula"
+   },
+   {
+    "n": 18,
+    "kind": "register_map"
+   },
+   {
+    "n": 19,
+    "kind": "register_map"
+   },
+   {
+    "n": 20,
+    "kind": "examples"
+   },
+   {
+    "n": 25,
+    "kind": "application"
+   },
+   {
+    "n": 26,
+    "kind": "formula"
+   },
+   {
+    "n": 29,
+    "kind": "formula"
+   }
+  ],
+  "readings": 6,
+  "grid": [
+   {
+    "page": 1,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "agrees"
+   },
+   {
+    "page": 3,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "differs"
+   },
+   {
+    "page": 5,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "differs"
+   },
+   {
+    "page": 12,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "agrees"
+   },
+   {
+    "page": 14,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "agrees"
+   },
+   {
+    "page": 16,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "read"
+   },
+   {
+    "page": 18,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "agrees"
+   },
+   {
+    "page": 19,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "agrees"
+   },
+   {
+    "page": 20,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "read"
+   },
+   {
+    "page": 25,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "agrees"
+   },
+   {
+    "page": 26,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "agrees"
+   },
+   {
+    "page": 29,
+    "reading": "kimi-k3-1-pro#1",
+    "state": "read"
+   },
+   {
+    "page": 1,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "agrees"
+   },
+   {
+    "page": 3,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "differs"
+   },
+   {
+    "page": 5,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "differs"
+   },
+   {
+    "page": 12,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "agrees"
+   },
+   {
+    "page": 14,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "agrees"
+   },
+   {
+    "page": 16,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "agrees"
+   },
+   {
+    "page": 18,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "agrees"
+   },
+   {
+    "page": 19,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "agrees"
+   },
+   {
+    "page": 20,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "read"
+   },
+   {
+    "page": 25,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "agrees"
+   },
+   {
+    "page": 26,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "agrees"
+   },
+   {
+    "page": 29,
+    "reading": "kimi-k3-1-pro#2",
+    "state": "read"
+   },
+   {
+    "page": 1,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "agrees"
+   },
+   {
+    "page": 3,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "differs"
+   },
+   {
+    "page": 5,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "differs"
+   },
+   {
+    "page": 12,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "agrees"
+   },
+   {
+    "page": 14,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "agrees"
+   },
+   {
+    "page": 16,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "agrees"
+   },
+   {
+    "page": 18,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "read"
+   },
+   {
+    "page": 19,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "read"
+   },
+   {
+    "page": 20,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "read"
+   },
+   {
+    "page": 25,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "differs"
+   },
+   {
+    "page": 26,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "agrees"
+   },
+   {
+    "page": 29,
+    "reading": "kimi-k3-1-pro#3",
+    "state": "read"
+   },
+   {
+    "page": 1,
+    "reading": "glm-5-4#1",
+    "state": "failed"
+   },
+   {
+    "page": 3,
+    "reading": "glm-5-4#1",
+    "state": "differs"
+   },
+   {
+    "page": 5,
+    "reading": "glm-5-4#1",
+    "state": "read"
+   },
+   {
+    "page": 12,
+    "reading": "glm-5-4#1",
+    "state": "read"
+   },
+   {
+    "page": 14,
+    "reading": "glm-5-4#1",
+    "state": "read"
+   },
+   {
+    "page": 16,
+    "reading": "glm-5-4#1",
+    "state": "failed"
+   },
+   {
+    "page": 18,
+    "reading": "glm-5-4#1",
+    "state": "agrees"
+   },
+   {
+    "page": 19,
+    "reading": "glm-5-4#1",
+    "state": "read"
+   },
+   {
+    "page": 20,
+    "reading": "glm-5-4#1",
+    "state": "failed"
+   },
+   {
+    "page": 25,
+    "reading": "glm-5-4#1",
+    "state": "agrees"
+   },
+   {
+    "page": 26,
+    "reading": "glm-5-4#1",
+    "state": "read"
+   },
+   {
+    "page": 29,
+    "reading": "glm-5-4#1",
+    "state": "failed"
+   },
+   {
+    "page": 1,
+    "reading": "glm-5-4#2",
+    "state": "agrees"
+   },
+   {
+    "page": 3,
+    "reading": "glm-5-4#2",
+    "state": "differs"
+   },
+   {
+    "page": 5,
+    "reading": "glm-5-4#2",
+    "state": "differs"
+   },
+   {
+    "page": 12,
+    "reading": "glm-5-4#2",
+    "state": "read"
+   },
+   {
+    "page": 14,
+    "reading": "glm-5-4#2",
+    "state": "agrees"
+   },
+   {
+    "page": 16,
+    "reading": "glm-5-4#2",
+    "state": "read"
+   },
+   {
+    "page": 18,
+    "reading": "glm-5-4#2",
+    "state": "agrees"
+   },
+   {
+    "page": 19,
+    "reading": "glm-5-4#2",
+    "state": "read"
+   },
+   {
+    "page": 20,
+    "reading": "glm-5-4#2",
+    "state": "agrees"
+   },
+   {
+    "page": 25,
+    "reading": "glm-5-4#2",
+    "state": "agrees"
+   },
+   {
+    "page": 26,
+    "reading": "glm-5-4#2",
+    "state": "read"
+   },
+   {
+    "page": 29,
+    "reading": "glm-5-4#2",
+    "state": "failed"
+   },
+   {
+    "page": 1,
+    "reading": "glm-5-4#3",
+    "state": "agrees"
+   },
+   {
+    "page": 3,
+    "reading": "glm-5-4#3",
+    "state": "differs"
+   },
+   {
+    "page": 5,
+    "reading": "glm-5-4#3",
+    "state": "read"
+   },
+   {
+    "page": 12,
+    "reading": "glm-5-4#3",
+    "state": "read"
+   },
+   {
+    "page": 14,
+    "reading": "glm-5-4#3",
+    "state": "agrees"
+   },
+   {
+    "page": 16,
+    "reading": "glm-5-4#3",
+    "state": "read"
+   },
+   {
+    "page": 18,
+    "reading": "glm-5-4#3",
+    "state": "agrees"
+   },
+   {
+    "page": 19,
+    "reading": "glm-5-4#3",
+    "state": "read"
+   },
+   {
+    "page": 20,
+    "reading": "glm-5-4#3",
+    "state": "differs"
+   },
+   {
+    "page": 25,
+    "reading": "glm-5-4#3",
+    "state": "agrees"
+   },
+   {
+    "page": 26,
+    "reading": "glm-5-4#3",
+    "state": "read"
+   },
+   {
+    "page": 29,
+    "reading": "glm-5-4#3",
+    "state": "failed"
+   }
+  ],
+  "facts": [
+   {
+    "name": "manufacturer",
+    "value": "texas",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "bus",
+    "value": "I2C",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "addr:0x40",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x41",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x42",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x43",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x44",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x45",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x46",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x47",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x48",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x49",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x4A",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x4B",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x4C",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x4D",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x4E",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr:0x4F",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "addr_default",
+    "value": "0x40",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "register_width_bits",
+    "value": "16",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 16,
+    "feeds_code": true
+   },
+   {
+    "name": "lsb_first",
+    "value": "false",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 14,
+    "feeds_code": true
+   },
+   {
+    "name": "supply_min_v",
+    "value": "3",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "supply_max_v",
+    "value": "5.5",
+    "settled_by": "vote",
+    "votes": {
+     "for": 8,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "datasheet_revision",
+    "value": "sbos448gaugust2008reviseddecember2015",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 8
+    },
+    "page": 1,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "sbos448gaugust2008reviseddecember2015",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "kimi-k3-1-pro#2",
+       "kimi-k3-1-pro#3",
+       "glm-5-4#2",
+       "glm-5-4#3",
+       "text#1",
+       "text#3"
+      ]
+     },
+     {
+      "value": "reviseddecember2015",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00",
+    "value": "16",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x00:reset",
+    "value": "0x399F",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x00:bits:15:15",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x00:bits:14:14",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x00:bits:13:13",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x00:bits:12:11",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x00:bits:10:7",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x00:bits:6:3",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x00:bits:2:0",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x01",
+    "value": "16",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x02",
+    "value": "16",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x03",
+    "value": "16",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x03:reset",
+    "value": "0x00",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x04",
+    "value": "16",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x04:reset",
+    "value": "0x00",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x05",
+    "value": "16",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x05:reset",
+    "value": "0x00",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": 18,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x00:bits:12:12",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00:bits:11:11",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00:bits:10:10",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00:bits:9:9",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00:bits:8:8",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00:bits:7:7",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00:bits:6:6",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00:bits:5:5",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00:bits:4:4",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00:bits:3:3",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00:bits:2:2",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00:bits:1:1",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x00:bits:0:0",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 1
+    },
+    "page": 18,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "glm-5-4#3"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "reg:0x01:bits:15:0",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 2,
+     "of": 2
+    },
+    "page": null,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x02:bits:15:3",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 2,
+     "of": 2
+    },
+    "page": null,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x02:bits:1:1",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 2,
+     "of": 2
+    },
+    "page": null,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x02:bits:0:0",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 2,
+     "of": 2
+    },
+    "page": null,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x03:bits:15:0",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 2,
+     "of": 2
+    },
+    "page": null,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x04:bits:15:0",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 2,
+     "of": 2
+    },
+    "page": null,
+    "feeds_code": false
+   },
+   {
+    "name": "reg:0x05:bits:15:0",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 2,
+     "of": 2
+    },
+    "page": null,
+    "feeds_code": false
+   },
+   {
+    "name": "conversion_time_ms",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 7
+    },
+    "page": 5,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "0.586",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "kimi-k3-1-pro#3",
+       "glm-5-4#2"
+      ]
+     },
+     {
+      "value": "0.532",
+      "supporters": [
+       "glm-5-4#3",
+       "text#1",
+       "text#2"
+      ]
+     },
+     {
+      "value": "1.172",
+      "supporters": [
+       "kimi-k3-1-pro#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "start:none",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 7,
+     "of": 7
+    },
+    "page": null,
+    "feeds_code": true
+   },
+   {
+    "name": "power_up_ms",
+    "value": "0",
+    "settled_by": "vote",
+    "votes": {
+     "for": 2,
+     "of": 2
+    },
+    "page": null,
+    "feeds_code": true
+   },
+   {
+    "name": "crc",
+    "value": "none",
+    "settled_by": "vote",
+    "votes": {
+     "for": 2,
+     "of": 2
+    },
+    "page": null,
+    "feeds_code": true
+   },
+   {
+    "name": "meas:reg0x01@0",
+    "value": "2 byte(s) MSB first, bits 15..0, signed, x 0.00001 + 0",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "meas:reg0x02@0",
+    "value": "2 byte(s) MSB first, bits 15..3, unsigned, x 0.004 + 0",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 12,
+    "feeds_code": true
+   },
+   {
+    "name": "meas:reg0x04@0",
+    "value": "2 byte(s) MSB first, bits 15..0, unsigned, formula toobtainavalueinamperesthecurrentregistervalueismultiplied",
+    "settled_by": "vote",
+    "votes": {
+     "for": 3,
+     "of": 5
+    },
+    "page": 12,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "2 byte(s) MSB first, bits 15..0, unsigned, formula toobtainavalueinamperesthecurrentregistervalueismultiplied",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "kimi-k3-1-pro#2",
+       "kimi-k3-1-pro#3"
+      ]
+     },
+     {
+      "value": "2 byte(s) MSB first, bits 0..0, signed, x 1 + 0",
+      "supporters": [
+       "text#1"
+      ]
+     },
+     {
+      "value": "2 byte(s) MSB first, bits 15..0, signed, x 1 + 0",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "meas:reg0x03@0",
+    "value": "2 byte(s) MSB first, bits 15..0, unsigned, formula powerregistercontentismultipliedbypowerlsbwhichis20timesth",
+    "settled_by": "vote",
+    "votes": {
+     "for": 3,
+     "of": 5
+    },
+    "page": 12,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "2 byte(s) MSB first, bits 15..0, unsigned, formula powerregistercontentismultipliedbypowerlsbwhichis20timesth",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "kimi-k3-1-pro#2",
+       "kimi-k3-1-pro#3"
+      ]
+     },
+     {
+      "value": "2 byte(s) MSB first, bits 0..0, unsigned, x 1 + 0",
+      "supporters": [
+       "text#1"
+      ]
+     },
+     {
+      "value": "2 byte(s) MSB first, bits 15..0, unsigned, x 1 + 0",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ex:reg0x01|0x07D0|20",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 26,
+    "feeds_code": true
+   },
+   {
+    "name": "ex:reg0x02|0x5D98|11.98",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 26,
+    "feeds_code": true
+   },
+   {
+    "name": "ex:reg0x04|0x2710|10",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 26,
+    "feeds_code": true
+   },
+   {
+    "name": "ex:reg0x03|0x1766|119.8",
+    "value": "present",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 26,
+    "feeds_code": true
+   },
+   {
+    "name": "ex:reg0x01|0x7D00|320",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 5
+    },
+    "page": null,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ex:reg0x01|0x8300|-320",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 5
+    },
+    "page": null,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ex:reg0x01|0x3E80|160",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 5
+    },
+    "page": null,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ex:reg0x01|0xC180|-160",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 5
+    },
+    "page": null,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ex:reg0x01|0x1F40|80",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 5
+    },
+    "page": null,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ex:reg0x01|0xE0C0|-80",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 5
+    },
+    "page": null,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ex:reg0x01|0x0FA0|40",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 5
+    },
+    "page": null,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "ex:reg0x01|0xF060|-40",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 5
+    },
+    "page": null,
+    "feeds_code": true,
+    "candidates": [
+     {
+      "value": "present",
+      "supporters": [
+       "text#2"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "circuit.package",
+    "value": null,
+    "settled_by": "unsettled",
+    "votes": {
+     "for": 0,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "DCN8PINSOT23",
+      "supporters": [
+       "glm-5-4#2",
+       "glm-5-4#3"
+      ]
+     },
+     {
+      "value": "8PINSOT23",
+      "supporters": [
+       "kimi-k3-1-pro#1"
+      ]
+     },
+     {
+      "value": "SOT238DCN",
+      "supporters": [
+       "kimi-k3-1-pro#2"
+      ]
+     },
+     {
+      "value": "SOT238",
+      "supporters": [
+       "kimi-k3-1-pro#3"
+      ]
+     },
+     {
+      "value": "DCNPACKAGE8PINSOT23",
+      "supporters": [
+       "glm-5-4#1"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "circuit.pin:1",
+    "value": "IN+|other",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.tie:1",
+    "value": "external",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pin:2",
+    "value": "IN|other",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.tie:2",
+    "value": "external",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pin:3",
+    "value": "GND|ground",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.tie:3",
+    "value": "ground",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pin:4",
+    "value": "VS|supply",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.tie:4",
+    "value": "supply",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pin:5",
+    "value": "SCL|i2c_scl",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.tie:5",
+    "value": "external",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pin:6",
+    "value": "SDA|i2c_sda",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.tie:6",
+    "value": "external",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pin:7",
+    "value": "A0|address",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.tie:7",
+    "value": "ground",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pin:8",
+    "value": "A1|address",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.tie:8",
+    "value": "ground",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": 3,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pin_count",
+    "value": "8",
+    "settled_by": "vote",
+    "votes": {
+     "for": 6,
+     "of": 6
+    },
+    "page": null,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.supply:VS",
+    "value": "3|5.5",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 1,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pullups_required",
+    "value": "true",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.pullup_ohm",
+    "value": "3300",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 25,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.address_pins",
+    "value": "A0,A1",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x40",
+    "value": "A0=GND,A1=GND",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x41",
+    "value": "A0=SUPPLY,A1=GND",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x42",
+    "value": "A0=SDA,A1=GND",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x43",
+    "value": "A0=SCL,A1=GND",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x44",
+    "value": "A0=GND,A1=SUPPLY",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x45",
+    "value": "A0=SUPPLY,A1=SUPPLY",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x46",
+    "value": "A0=SDA,A1=SUPPLY",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x47",
+    "value": "A0=SCL,A1=SUPPLY",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x48",
+    "value": "A0=GND,A1=SDA",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x49",
+    "value": "A0=SUPPLY,A1=SDA",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x4A",
+    "value": "A0=SDA,A1=SDA",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x4B",
+    "value": "A0=SCL,A1=SDA",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x4C",
+    "value": "A0=GND,A1=SCL",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x4D",
+    "value": "A0=SUPPLY,A1=SCL",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x4E",
+    "value": "A0=SDA,A1=SCL",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.addr:0x4F",
+    "value": "A0=SCL,A1=SCL",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 5
+    },
+    "page": 14,
+    "feeds_code": false
+   },
+   {
+    "name": "circuit.decap:VS",
+    "value": "1e-7",
+    "settled_by": "vote",
+    "votes": {
+     "for": 5,
+     "of": 6
+    },
+    "page": 25,
+    "feeds_code": false,
+    "candidates": [
+     {
+      "value": "1e-7",
+      "supporters": [
+       "kimi-k3-1-pro#1",
+       "kimi-k3-1-pro#2",
+       "glm-5-4#1",
+       "glm-5-4#2",
+       "glm-5-4#3"
+      ]
+     },
+     {
+      "value": "not stated",
+      "supporters": [
+       "kimi-k3-1-pro#3"
+      ]
+     }
+    ]
+   }
+  ],
+  "stats": {
+   "pages": 12,
+   "pages_in_document": 38,
+   "readings": 6,
+   "requests": 24,
+   "cached_requests": 5,
+   "failed_requests": 5,
+   "image_tokens": null,
+   "prompt_tokens": 317497,
+   "completion_tokens": 55253,
+   "tokens_per_second": 443,
+   "page_images_per_second": 0.12,
+   "seconds": 626.4,
+   "settled": {
+    "vote": 97,
+    "run": 0,
+    "unsettled": 23
+   },
+   "judge_runs": 0
+  },
+  "blocking": [
+   "conversion_time_ms"
+  ],
+  "note": "5 of 24 reading requests failed"
+ },
+ "audit": {
+  "pdf_sha256": "58004eda854d07478e6fc6f4398c114f60a3bcf18d4877471c7c1a306d1fa1cb",
+  "finished_at": "2026-12-03T10:49:30.047Z",
+  "pointers": [
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "measurements",
+    "key": "meas:reg0x01@0",
+    "page": 12,
+    "pointer": "Section 8.5.1, shunt-voltage conversion paragraph"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "measurements",
+    "key": "meas:reg0x02@0",
+    "page": 12,
+    "pointer": "Section 8.5.1, bus-voltage conversion paragraph"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "measurements",
+    "key": "meas:reg0x04@0",
+    "page": 12,
+    "pointer": "Section 8.5.1, text preceding Equation 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "measurements",
+    "key": "meas:reg0x03@0",
+    "page": 12,
+    "pointer": "Section 8.5.1, text preceding Equation 5"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "examples",
+    "key": "ex:reg0x01|0x07D0|20",
+    "page": 26,
+    "pointer": "Table 8, Shunt row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "examples",
+    "key": "ex:reg0x02|0x5D98|11.98",
+    "page": 26,
+    "pointer": "Table 8, Bus row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "examples",
+    "key": "ex:reg0x04|0x2710|10",
+    "page": 26,
+    "pointer": "Table 8, Current row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "examples",
+    "key": "ex:reg0x03|0x1766|119.8",
+    "page": 26,
+    "pointer": "Table 8, Power row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x00",
+    "page": 19,
+    "pointer": "Figure 19 and Table 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x00:reset",
+    "page": 19,
+    "pointer": "Figure 19 and Table 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:15:15",
+    "page": 19,
+    "pointer": "Figure 19 and Table 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:14:14",
+    "page": 19,
+    "pointer": "Figure 19 and Table 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:13:13",
+    "page": 19,
+    "pointer": "Figure 19 and Table 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:12:11",
+    "page": 19,
+    "pointer": "Figure 19 and Table 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:10:7",
+    "page": 19,
+    "pointer": "Figure 19 and Table 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:6:3",
+    "page": 19,
+    "pointer": "Figure 19 and Table 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:2:0",
+    "page": 19,
+    "pointer": "Figure 19 and Table 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x01",
+    "page": 18,
+    "pointer": "Table 2, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x02",
+    "page": 18,
+    "pointer": "Table 2, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x03",
+    "page": 18,
+    "pointer": "Table 2, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x03:reset",
+    "page": 18,
+    "pointer": "Table 2, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x04",
+    "page": 18,
+    "pointer": "Table 2, row 5"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x04:reset",
+    "page": 18,
+    "pointer": "Table 2, row 5"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x05",
+    "page": 18,
+    "pointer": "Table 2, row 6"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "map",
+    "key": "reg:0x05:reset",
+    "page": 18,
+    "pointer": "Table 2, row 6"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "package",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "pin:1",
+    "page": 3,
+    "pointer": "Pin Functions table, IN+ row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "tie:1",
+    "page": 3,
+    "pointer": "Pin Functions table, IN+ row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "pin:2",
+    "page": 3,
+    "pointer": "Pin Functions table, IN– row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "tie:2",
+    "page": 3,
+    "pointer": "Pin Functions table, IN– row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "pin:3",
+    "page": 3,
+    "pointer": "Pin Functions table, GND row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "tie:3",
+    "page": 3,
+    "pointer": "Pin Functions table, GND row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "pin:4",
+    "page": 3,
+    "pointer": "Pin Functions table, VS row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "tie:4",
+    "page": 3,
+    "pointer": "Pin Functions table, VS row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "pin:5",
+    "page": 3,
+    "pointer": "Pin Functions table, SCL row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "tie:5",
+    "page": 3,
+    "pointer": "Pin Functions table, SCL row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "pin:6",
+    "page": 3,
+    "pointer": "Pin Functions table, SDA row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "tie:6",
+    "page": 3,
+    "pointer": "Pin Functions table, SDA row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "pin:7",
+    "page": 3,
+    "pointer": "Pin Functions table, A0 row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "tie:7",
+    "page": 3,
+    "pointer": "Pin Functions table, A0 row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "pin:8",
+    "page": 3,
+    "pointer": "Pin Functions table, A1 row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.pins",
+    "key": "tie:8",
+    "page": 3,
+    "pointer": "Pin Functions table, A1 row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.decoupling",
+    "key": "decap:VS",
+    "page": 25,
+    "pointer": "Section 9.2 and Figure 28, CBYPASS label"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "manufacturer",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "datasheet_revision",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "bus",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x40",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x41",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x42",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x43",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x44",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x45",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x46",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x47",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x48",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x49",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x4A",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x4B",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x4C",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x4D",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x4E",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr:0x4F",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "addr_default",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "register_width_bits",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "lsb_first",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "supply_min_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "identity",
+    "key": "supply_max_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "operation",
+    "key": "conversion_time_ms",
+    "page": 5,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "supply:VS",
+    "page": 25,
+    "pointer": "Figure 28, Supply Voltage note"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "pullups_required",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "pullup_ohm",
+    "page": 25,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "address_pins",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x40",
+    "page": 14,
+    "pointer": "Table 1, row 1"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x41",
+    "page": 14,
+    "pointer": "Table 1, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x42",
+    "page": 14,
+    "pointer": "Table 1, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x43",
+    "page": 14,
+    "pointer": "Table 1, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x44",
+    "page": 14,
+    "pointer": "Table 1, row 5"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x45",
+    "page": 14,
+    "pointer": "Table 1, row 6"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x46",
+    "page": 14,
+    "pointer": "Table 1, row 7"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x47",
+    "page": 14,
+    "pointer": "Table 1, row 8"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x48",
+    "page": 14,
+    "pointer": "Table 1, row 9"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x49",
+    "page": 14,
+    "pointer": "Table 1, row 10"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x4A",
+    "page": 14,
+    "pointer": "Table 1, row 11"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x4B",
+    "page": 14,
+    "pointer": "Table 1, row 12"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x4C",
+    "page": 14,
+    "pointer": "Table 1, row 13"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x4D",
+    "page": 14,
+    "pointer": "Table 1, row 14"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x4E",
+    "page": 14,
+    "pointer": "Table 1, row 15"
+   },
+   {
+    "reading": "kimi-k3-1-pro#1",
+    "pass": "circuit.bus",
+    "key": "addr:0x4F",
+    "page": 14,
+    "pointer": "Table 1, row 16"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "package",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "pin:1",
+    "page": 3,
+    "pointer": "Pin Functions table, IN+ row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "tie:1",
+    "page": 3,
+    "pointer": "Pin Functions table, IN+ row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "pin:2",
+    "page": 3,
+    "pointer": "Pin Functions table, IN– row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "tie:2",
+    "page": 3,
+    "pointer": "Pin Functions table, IN– row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "pin:3",
+    "page": 3,
+    "pointer": "Pin Functions table, GND row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "tie:3",
+    "page": 3,
+    "pointer": "Pin Functions table, GND row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "pin:4",
+    "page": 3,
+    "pointer": "Pin Functions table, VS row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "tie:4",
+    "page": 3,
+    "pointer": "Pin Functions table, VS row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "pin:5",
+    "page": 3,
+    "pointer": "Pin Functions table, SCL row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "tie:5",
+    "page": 3,
+    "pointer": "Pin Functions table, SCL row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "pin:6",
+    "page": 3,
+    "pointer": "Pin Functions table, SDA row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "tie:6",
+    "page": 3,
+    "pointer": "Pin Functions table, SDA row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "pin:7",
+    "page": 3,
+    "pointer": "Pin Functions table, A0 row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "tie:7",
+    "page": 3,
+    "pointer": "Pin Functions table, A0 row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "pin:8",
+    "page": 3,
+    "pointer": "Pin Functions table, A1 row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.pins",
+    "key": "tie:8",
+    "page": 3,
+    "pointer": "Pin Functions table, A1 row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.decoupling",
+    "key": "decap:VS",
+    "page": 25,
+    "pointer": "Section 9.2 and Figure 28, CBYPASS label"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "measurements",
+    "key": "meas:reg0x01@0",
+    "page": 12,
+    "pointer": "Section 8.5.1, shunt-voltage conversion paragraph"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "measurements",
+    "key": "meas:reg0x02@0",
+    "page": 12,
+    "pointer": "Section 8.5.1, bus-voltage conversion paragraph"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "measurements",
+    "key": "meas:reg0x04@0",
+    "page": 12,
+    "pointer": "Section 8.5.1, text preceding Equation 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "measurements",
+    "key": "meas:reg0x03@0",
+    "page": 12,
+    "pointer": "Section 8.5.1, text preceding Equation 5"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "examples",
+    "key": "ex:reg0x01|0x07D0|20",
+    "page": 26,
+    "pointer": "Table 8, Shunt row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "examples",
+    "key": "ex:reg0x02|0x5D98|11.98",
+    "page": 26,
+    "pointer": "Table 8, Bus row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "examples",
+    "key": "ex:reg0x04|0x2710|10",
+    "page": 26,
+    "pointer": "Table 8, Current row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "examples",
+    "key": "ex:reg0x03|0x1766|119.8",
+    "page": 26,
+    "pointer": "Table 8, Power row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x00",
+    "page": 19,
+    "pointer": "Section 8.6.2.1, Figure 19, Table 3, and Table 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x00:reset",
+    "page": 19,
+    "pointer": "Section 8.6.2.1, Figure 19, Table 3, and Table 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:15:15",
+    "page": 19,
+    "pointer": "Section 8.6.2.1, Figure 19, Table 3, and Table 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:14:14",
+    "page": 19,
+    "pointer": "Section 8.6.2.1, Figure 19, Table 3, and Table 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:13:13",
+    "page": 19,
+    "pointer": "Section 8.6.2.1, Figure 19, Table 3, and Table 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:12:11",
+    "page": 19,
+    "pointer": "Section 8.6.2.1, Figure 19, Table 3, and Table 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:10:7",
+    "page": 19,
+    "pointer": "Section 8.6.2.1, Figure 19, Table 3, and Table 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:6:3",
+    "page": 19,
+    "pointer": "Section 8.6.2.1, Figure 19, Table 3, and Table 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:2:0",
+    "page": 19,
+    "pointer": "Section 8.6.2.1, Figure 19, Table 3, and Table 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x01",
+    "page": 18,
+    "pointer": "Table 2, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x02",
+    "page": 18,
+    "pointer": "Table 2, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x03",
+    "page": 18,
+    "pointer": "Table 2, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x03:reset",
+    "page": 18,
+    "pointer": "Table 2, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x04",
+    "page": 18,
+    "pointer": "Table 2, row 5"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x04:reset",
+    "page": 18,
+    "pointer": "Table 2, row 5"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x05",
+    "page": 18,
+    "pointer": "Table 2, row 6"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "map",
+    "key": "reg:0x05:reset",
+    "page": 18,
+    "pointer": "Table 2, row 6"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "manufacturer",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "supply_max_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "supply_min_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "lsb_first",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "register_width_bits",
+    "page": 16,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x40",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x41",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x42",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x43",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x44",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x45",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x46",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x47",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x48",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x49",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x4A",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x4B",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x4C",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x4D",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x4E",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr:0x4F",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "addr_default",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "bus",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "identity",
+    "key": "datasheet_revision",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "operation",
+    "key": "conversion_time_ms",
+    "page": 5,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "supply:VS",
+    "page": 1,
+    "pointer": "Simplified Schematic, supply-voltage label"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x40",
+    "page": 14,
+    "pointer": "Table 1, row 1"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x41",
+    "page": 14,
+    "pointer": "Table 1, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x42",
+    "page": 14,
+    "pointer": "Table 1, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x43",
+    "page": 14,
+    "pointer": "Table 1, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x44",
+    "page": 14,
+    "pointer": "Table 1, row 5"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x45",
+    "page": 14,
+    "pointer": "Table 1, row 6"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x46",
+    "page": 14,
+    "pointer": "Table 1, row 7"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x47",
+    "page": 14,
+    "pointer": "Table 1, row 8"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x48",
+    "page": 14,
+    "pointer": "Table 1, row 9"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x49",
+    "page": 14,
+    "pointer": "Table 1, row 10"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x4A",
+    "page": 14,
+    "pointer": "Table 1, row 11"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x4B",
+    "page": 14,
+    "pointer": "Table 1, row 12"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x4C",
+    "page": 14,
+    "pointer": "Table 1, row 13"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x4D",
+    "page": 14,
+    "pointer": "Table 1, row 14"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x4E",
+    "page": 14,
+    "pointer": "Table 1, row 15"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x4F",
+    "page": 14,
+    "pointer": "Table 1, row 16"
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "address_pins",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "pullup_ohm",
+    "page": 25,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#2",
+    "pass": "circuit.bus",
+    "key": "pullups_required",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "bus",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x40",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x41",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x42",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x43",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x44",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x45",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x46",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x47",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x48",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x49",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x4A",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x4B",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x4C",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x4D",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x4E",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr:0x4F",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "addr_default",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "register_width_bits",
+    "page": 16,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "lsb_first",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "supply_min_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "supply_max_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "manufacturer",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "identity",
+    "key": "datasheet_revision",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "operation",
+    "key": "conversion_time_ms",
+    "page": 5,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "pullup_ohm",
+    "page": 25,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "address_pins",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x40",
+    "page": 14,
+    "pointer": "Table 1, row 1"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x41",
+    "page": 14,
+    "pointer": "Table 1, row 2"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x42",
+    "page": 14,
+    "pointer": "Table 1, row 3"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x43",
+    "page": 14,
+    "pointer": "Table 1, row 4"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x44",
+    "page": 14,
+    "pointer": "Table 1, row 5"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x45",
+    "page": 14,
+    "pointer": "Table 1, row 6"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x46",
+    "page": 14,
+    "pointer": "Table 1, row 7"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x47",
+    "page": 14,
+    "pointer": "Table 1, row 8"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x48",
+    "page": 14,
+    "pointer": "Table 1, row 9"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x49",
+    "page": 14,
+    "pointer": "Table 1, row 10"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x4A",
+    "page": 14,
+    "pointer": "Table 1, row 11"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x4B",
+    "page": 14,
+    "pointer": "Table 1, row 12"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x4C",
+    "page": 14,
+    "pointer": "Table 1, row 13"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x4D",
+    "page": 14,
+    "pointer": "Table 1, row 14"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x4E",
+    "page": 14,
+    "pointer": "Table 1, row 15"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x4F",
+    "page": 14,
+    "pointer": "Table 1, row 16"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "supply:VS",
+    "page": 1,
+    "pointer": "Description, supply voltage; Simplified Schematic, supply label"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.bus",
+    "key": "pullups_required",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "measurements",
+    "key": "meas:reg0x01@0",
+    "page": 12,
+    "pointer": "Section 8.5.1, shunt-voltage conversion paragraph"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "measurements",
+    "key": "meas:reg0x02@0",
+    "page": 12,
+    "pointer": "Section 8.5.1, bus-voltage conversion paragraph"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "measurements",
+    "key": "meas:reg0x04@0",
+    "page": 12,
+    "pointer": "Section 8.5.1, current conversion and Equation 4 paragraph"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "measurements",
+    "key": "meas:reg0x03@0",
+    "page": 12,
+    "pointer": "Section 8.5.1, power conversion and Equation 5 paragraph"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "examples",
+    "key": "ex:reg0x01|0x07D0|20",
+    "page": 26,
+    "pointer": "Table 8, Shunt row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "examples",
+    "key": "ex:reg0x02|0x5D98|11.98",
+    "page": 26,
+    "pointer": "Table 8, Bus row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "examples",
+    "key": "ex:reg0x04|0x2710|10",
+    "page": 26,
+    "pointer": "Table 8, Current row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "examples",
+    "key": "ex:reg0x03|0x1766|119.8",
+    "page": 26,
+    "pointer": "Table 8, Power row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "package",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "pin:1",
+    "page": 3,
+    "pointer": "Pin Functions table, IN+ row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "tie:1",
+    "page": 3,
+    "pointer": "Pin Functions table, IN+ row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "pin:2",
+    "page": 3,
+    "pointer": "Pin Functions table, IN– row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "tie:2",
+    "page": 3,
+    "pointer": "Pin Functions table, IN– row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "pin:3",
+    "page": 3,
+    "pointer": "Pin Functions table, GND row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "tie:3",
+    "page": 3,
+    "pointer": "Pin Functions table, GND row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "pin:4",
+    "page": 3,
+    "pointer": "Pin Functions table, VS row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "tie:4",
+    "page": 3,
+    "pointer": "Pin Functions table, VS row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "pin:5",
+    "page": 3,
+    "pointer": "Pin Functions table, SCL row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "tie:5",
+    "page": 3,
+    "pointer": "Pin Functions table, SCL row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "pin:6",
+    "page": 3,
+    "pointer": "Pin Functions table, SDA row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "tie:6",
+    "page": 3,
+    "pointer": "Pin Functions table, SDA row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "pin:7",
+    "page": 3,
+    "pointer": "Pin Functions table, A0 row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "tie:7",
+    "page": 3,
+    "pointer": "Pin Functions table, A0 row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "pin:8",
+    "page": 3,
+    "pointer": "Pin Functions table, A1 row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.pins",
+    "key": "tie:8",
+    "page": 3,
+    "pointer": "Pin Functions table, A1 row"
+   },
+   {
+    "reading": "kimi-k3-1-pro#3",
+    "pass": "circuit.decoupling",
+    "key": "decap:VS",
+    "page": 25,
+    "pointer": "Section 9.2, Typical Application, first paragraph"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x00",
+    "page": 18,
+    "pointer": "Table 2, row 1 (pointer 00); bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x00:reset",
+    "page": 18,
+    "pointer": "Table 2, row 1 (pointer 00); bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:15:15",
+    "page": 18,
+    "pointer": "Table 2, row 1 (pointer 00); bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:14:14",
+    "page": 18,
+    "pointer": "Table 2, row 1 (pointer 00); bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:13:13",
+    "page": 18,
+    "pointer": "Table 2, row 1 (pointer 00); bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:12:11",
+    "page": 18,
+    "pointer": "Table 2, row 1 (pointer 00); bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:10:7",
+    "page": 18,
+    "pointer": "Table 2, row 1 (pointer 00); bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:6:3",
+    "page": 18,
+    "pointer": "Table 2, row 1 (pointer 00); bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x00:bits:2:0",
+    "page": 18,
+    "pointer": "Table 2, row 1 (pointer 00); bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x01",
+    "page": 18,
+    "pointer": "Table 2, row 2 (pointer 01)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x02",
+    "page": 18,
+    "pointer": "Table 2, row 3 (pointer 02)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x03",
+    "page": 18,
+    "pointer": "Table 2, row 4 (pointer 03)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x03:reset",
+    "page": 18,
+    "pointer": "Table 2, row 4 (pointer 03)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x04",
+    "page": 18,
+    "pointer": "Table 2, row 5 (pointer 04)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x04:reset",
+    "page": 18,
+    "pointer": "Table 2, row 5 (pointer 04)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x05",
+    "page": 18,
+    "pointer": "Table 2, row 6 (pointer 05)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "map",
+    "key": "reg:0x05:reset",
+    "page": 18,
+    "pointer": "Table 2, row 6 (pointer 05)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "package",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "pin:1",
+    "page": 3,
+    "pointer": "Pin Functions table, row 1 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "tie:1",
+    "page": 3,
+    "pointer": "Pin Functions table, row 1 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "pin:2",
+    "page": 3,
+    "pointer": "Pin Functions table, row 2 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "tie:2",
+    "page": 3,
+    "pointer": "Pin Functions table, row 2 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "pin:3",
+    "page": 3,
+    "pointer": "Pin Functions table, row 3 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "tie:3",
+    "page": 3,
+    "pointer": "Pin Functions table, row 3 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "pin:4",
+    "page": 3,
+    "pointer": "Pin Functions table, row 4 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "tie:4",
+    "page": 3,
+    "pointer": "Pin Functions table, row 4 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "pin:5",
+    "page": 3,
+    "pointer": "Pin Functions table, row 5 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "tie:5",
+    "page": 3,
+    "pointer": "Pin Functions table, row 5 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "pin:6",
+    "page": 3,
+    "pointer": "Pin Functions table, row 6 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "tie:6",
+    "page": 3,
+    "pointer": "Pin Functions table, row 6 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "pin:7",
+    "page": 3,
+    "pointer": "Pin Functions table, row 7 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "tie:7",
+    "page": 3,
+    "pointer": "Pin Functions table, row 7 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "pin:8",
+    "page": 3,
+    "pointer": "Pin Functions table, row 8 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.pins",
+    "key": "tie:8",
+    "page": 3,
+    "pointer": "Pin Functions table, row 8 (SOT-23 column)"
+   },
+   {
+    "reading": "glm-5-4#1",
+    "pass": "circuit.decoupling",
+    "key": "decap:VS",
+    "page": 25,
+    "pointer": "Section 9.2 Typical Application text and Figure 28, C_BYPASS label (0.1μF, typic"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "manufacturer",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "supply_max_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "supply_min_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "lsb_first",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "register_width_bits",
+    "page": 20,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x40",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x41",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x42",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x43",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x44",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x45",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x46",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x47",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x48",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x49",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x4A",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x4B",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x4C",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x4D",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x4E",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr:0x4F",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "addr_default",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "bus",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "identity",
+    "key": "datasheet_revision",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "operation",
+    "key": "conversion_time_ms",
+    "page": 5,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "supply:VS",
+    "page": 1,
+    "pointer": "Simplified Schematic, VS (Supply Voltage) label; Section 3 Description, supply r"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x40",
+    "page": 14,
+    "pointer": "Table 1, row 1"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x41",
+    "page": 14,
+    "pointer": "Table 1, row 2"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x42",
+    "page": 14,
+    "pointer": "Table 1, row 3"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x43",
+    "page": 14,
+    "pointer": "Table 1, row 4"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x44",
+    "page": 14,
+    "pointer": "Table 1, row 5"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x45",
+    "page": 14,
+    "pointer": "Table 1, row 6"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x46",
+    "page": 14,
+    "pointer": "Table 1, row 7"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x47",
+    "page": 14,
+    "pointer": "Table 1, row 8"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x48",
+    "page": 14,
+    "pointer": "Table 1, row 9"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x49",
+    "page": 14,
+    "pointer": "Table 1, row 10"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x4A",
+    "page": 14,
+    "pointer": "Table 1, row 11"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x4B",
+    "page": 14,
+    "pointer": "Table 1, row 12"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x4C",
+    "page": 14,
+    "pointer": "Table 1, row 13"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x4D",
+    "page": 14,
+    "pointer": "Table 1, row 14"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x4E",
+    "page": 14,
+    "pointer": "Table 1, row 15"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "addr:0x4F",
+    "page": 14,
+    "pointer": "Table 1, row 16"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "address_pins",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "pullup_ohm",
+    "page": 25,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.bus",
+    "key": "pullups_required",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "package",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "pin:1",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row IN+ (SOT-23 column); DCN package drawing pin "
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "tie:1",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row IN+ (SOT-23 column); DCN package drawing pin "
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "pin:2",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row IN– (SOT-23 column); DCN package drawing pin "
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "tie:2",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row IN– (SOT-23 column); DCN package drawing pin "
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "pin:3",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row GND (SOT-23 column); DCN package drawing pin "
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "tie:3",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row GND (SOT-23 column); DCN package drawing pin "
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "pin:4",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row VS (SOT-23 column); DCN package drawing pin 4"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "tie:4",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row VS (SOT-23 column); DCN package drawing pin 4"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "pin:5",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row SCL (SOT-23 column); DCN package drawing pin "
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "tie:5",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row SCL (SOT-23 column); DCN package drawing pin "
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "pin:6",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row SDA (SOT-23 column); DCN package drawing pin "
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "tie:6",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row SDA (SOT-23 column); DCN package drawing pin "
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "pin:7",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row A0 (SOT-23 column); DCN package drawing pin 7"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "tie:7",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row A0 (SOT-23 column); DCN package drawing pin 7"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "pin:8",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row A1 (SOT-23 column); DCN package drawing pin 8"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.pins",
+    "key": "tie:8",
+    "page": 3,
+    "pointer": "Section 6 Pin Functions table, row A1 (SOT-23 column); DCN package drawing pin 8"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "circuit.decoupling",
+    "key": "decap:VS",
+    "page": 25,
+    "pointer": "Section 9.2 Typical Application text, first paragraph; Figure 28, C_BYPASS 0.1µF"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x00",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x00:reset",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:15:15",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:14:14",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:13:13",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:12:11",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:10:7",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:6:3",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x00:bits:2:0",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x01",
+    "page": 18,
+    "pointer": "Table 2, row 2"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x02",
+    "page": 18,
+    "pointer": "Table 2, row 3"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x03",
+    "page": 18,
+    "pointer": "Table 2, row 4"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x03:reset",
+    "page": 18,
+    "pointer": "Table 2, row 4"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x04",
+    "page": 18,
+    "pointer": "Table 2, row 5"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x04:reset",
+    "page": 18,
+    "pointer": "Table 2, row 5"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x05",
+    "page": 18,
+    "pointer": "Table 2, row 6"
+   },
+   {
+    "reading": "glm-5-4#2",
+    "pass": "map",
+    "key": "reg:0x05:reset",
+    "page": 18,
+    "pointer": "Table 2, row 6"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "bus",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x40",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x41",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x42",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x43",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x44",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x45",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x46",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x47",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x48",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x49",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x4A",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x4B",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x4C",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x4D",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x4E",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr:0x4F",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "addr_default",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "register_width_bits",
+    "page": 20,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "lsb_first",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "supply_min_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "supply_max_v",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "manufacturer",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "identity",
+    "key": "datasheet_revision",
+    "page": 1,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "operation",
+    "key": "conversion_time_ms",
+    "page": 20,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "pullup_ohm",
+    "page": 25,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "address_pins",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x40",
+    "page": 14,
+    "pointer": "Table 1, row 1"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x41",
+    "page": 14,
+    "pointer": "Table 1, row 2"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x42",
+    "page": 14,
+    "pointer": "Table 1, row 3"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x43",
+    "page": 14,
+    "pointer": "Table 1, row 4"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x44",
+    "page": 14,
+    "pointer": "Table 1, row 5"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x45",
+    "page": 14,
+    "pointer": "Table 1, row 6"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x46",
+    "page": 14,
+    "pointer": "Table 1, row 7"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x47",
+    "page": 14,
+    "pointer": "Table 1, row 8"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x48",
+    "page": 14,
+    "pointer": "Table 1, row 9"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x49",
+    "page": 14,
+    "pointer": "Table 1, row 10"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x4A",
+    "page": 14,
+    "pointer": "Table 1, row 11"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x4B",
+    "page": 14,
+    "pointer": "Table 1, row 12"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x4C",
+    "page": 14,
+    "pointer": "Table 1, row 13"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x4D",
+    "page": 14,
+    "pointer": "Table 1, row 14"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x4E",
+    "page": 14,
+    "pointer": "Table 1, row 15"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "addr:0x4F",
+    "page": 14,
+    "pointer": "Table 1, row 16"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "supply:VS",
+    "page": 1,
+    "pointer": "Section 3 Description, supply voltage sentence"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.bus",
+    "key": "pullups_required",
+    "page": 14,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:reset",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:15:15",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:14:14",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:13:13",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:12:12",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:11:11",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:10:10",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:9:9",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:8:8",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:7:7",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:6:6",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:5:5",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:4:4",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:3:3",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:2:2",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:1:1",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x00:bits:0:0",
+    "page": 18,
+    "pointer": "Table 2, row 1; bit fields from Figure 19 and Table 3 on page 19"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x01",
+    "page": 18,
+    "pointer": "Table 2, row 2"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x02",
+    "page": 18,
+    "pointer": "Table 2, row 3"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x03",
+    "page": 18,
+    "pointer": "Table 2, row 4"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x03:reset",
+    "page": 18,
+    "pointer": "Table 2, row 4"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x04",
+    "page": 18,
+    "pointer": "Table 2, row 5"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x04:reset",
+    "page": 18,
+    "pointer": "Table 2, row 5"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x05",
+    "page": 18,
+    "pointer": "Table 2, row 6"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "map",
+    "key": "reg:0x05:reset",
+    "page": 18,
+    "pointer": "Table 2, row 6"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "package",
+    "page": 3,
+    "pointer": ""
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "pin:1",
+    "page": 3,
+    "pointer": "Pin Functions table, row 1 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "tie:1",
+    "page": 3,
+    "pointer": "Pin Functions table, row 1 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "pin:2",
+    "page": 3,
+    "pointer": "Pin Functions table, row 2 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "tie:2",
+    "page": 3,
+    "pointer": "Pin Functions table, row 2 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "pin:3",
+    "page": 3,
+    "pointer": "Pin Functions table, row 3 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "tie:3",
+    "page": 3,
+    "pointer": "Pin Functions table, row 3 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "pin:4",
+    "page": 3,
+    "pointer": "Pin Functions table, row 4 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "tie:4",
+    "page": 3,
+    "pointer": "Pin Functions table, row 4 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "pin:5",
+    "page": 3,
+    "pointer": "Pin Functions table, row 5 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "tie:5",
+    "page": 3,
+    "pointer": "Pin Functions table, row 5 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "pin:6",
+    "page": 3,
+    "pointer": "Pin Functions table, row 6 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "tie:6",
+    "page": 3,
+    "pointer": "Pin Functions table, row 6 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "pin:7",
+    "page": 3,
+    "pointer": "Pin Functions table, row 7 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "tie:7",
+    "page": 3,
+    "pointer": "Pin Functions table, row 7 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "pin:8",
+    "page": 3,
+    "pointer": "Pin Functions table, row 8 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.pins",
+    "key": "tie:8",
+    "page": 3,
+    "pointer": "Pin Functions table, row 8 (SOT-23 column); DCN package top view"
+   },
+   {
+    "reading": "glm-5-4#3",
+    "pass": "circuit.decoupling",
+    "key": "decap:VS",
+    "page": 25,
+    "pointer": "Section 9.2 text; Figure 28, C_BYPASS capacitor label"
+   }
+  ],
+  "judged": [],
+  "requests": [
+   {
+    "question": "bus",
+    "reading": "kimi-k3-1-pro#1",
+    "pages": [
+     1,
+     5,
+     14,
+     16,
+     20,
+     25
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 20275,
+     "completion_tokens": 2047,
+     "seconds": 208.266
+    }
+   },
+   {
+    "question": "map",
+    "reading": "kimi-k3-1-pro#1",
+    "pages": [
+     12,
+     14,
+     18,
+     19,
+     26
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 15102,
+     "completion_tokens": 782,
+     "seconds": 143.886
+    }
+   },
+   {
+    "question": "convert",
+    "reading": "kimi-k3-1-pro#1",
+    "pages": [
+     12,
+     18,
+     19,
+     20,
+     26,
+     29
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 19134,
+     "completion_tokens": 1988,
+     "seconds": 98.899
+    }
+   },
+   {
+    "question": "circuit",
+    "reading": "kimi-k3-1-pro#1",
+    "pages": [
+     3,
+     5,
+     14,
+     25,
+     26
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 15349,
+     "completion_tokens": 864,
+     "seconds": 155.623
+    }
+   },
+   {
+    "question": "bus",
+    "reading": "kimi-k3-1-pro#2",
+    "pages": [
+     1,
+     25,
+     20,
+     16,
+     14,
+     5
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 20263,
+     "completion_tokens": 2126,
+     "seconds": 229.375
+    }
+   },
+   {
+    "question": "map",
+    "reading": "kimi-k3-1-pro#2",
+    "pages": [
+     12,
+     26,
+     19,
+     18,
+     14
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 15104,
+     "completion_tokens": 1230,
+     "seconds": 157.454
+    }
+   },
+   {
+    "question": "convert",
+    "reading": "kimi-k3-1-pro#2",
+    "pages": [
+     12,
+     29,
+     26,
+     20,
+     19,
+     18
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 19119,
+     "completion_tokens": 1811,
+     "seconds": 84.521
+    }
+   },
+   {
+    "question": "circuit",
+    "reading": "kimi-k3-1-pro#2",
+    "pages": [
+     3,
+     26,
+     25,
+     14,
+     5
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 15345,
+     "completion_tokens": 801,
+     "seconds": 53.596
+    }
+   },
+   {
+    "question": "bus",
+    "reading": "kimi-k3-1-pro#3",
+    "pages": [
+     14,
+     16,
+     20,
+     25,
+     1,
+     5
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 20269,
+     "completion_tokens": 1682,
+     "seconds": 255.571
+    }
+   },
+   {
+    "question": "map",
+    "reading": "kimi-k3-1-pro#3",
+    "pages": [
+     18,
+     19,
+     26,
+     12,
+     14
+    ],
+    "ok": false,
+    "cached": false,
+    "error": "The operation was aborted due to timeout",
+    "usage": null
+   },
+   {
+    "question": "convert",
+    "reading": "kimi-k3-1-pro#3",
+    "pages": [
+     19,
+     20,
+     26,
+     29,
+     12,
+     18
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 19131,
+     "completion_tokens": 2124,
+     "seconds": 294.664
+    }
+   },
+   {
+    "question": "circuit",
+    "reading": "kimi-k3-1-pro#3",
+    "pages": [
+     14,
+     25,
+     26,
+     3,
+     5
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 15358,
+     "completion_tokens": 922,
+     "seconds": 286.346
+    }
+   },
+   {
+    "question": "bus",
+    "reading": "glm-5-4#1",
+    "pages": [
+     1,
+     5,
+     14,
+     16,
+     20,
+     25
+    ],
+    "ok": false,
+    "cached": false,
+    "error": "The operation was aborted due to timeout",
+    "usage": null
+   },
+   {
+    "question": "map",
+    "reading": "glm-5-4#1",
+    "pages": [
+     12,
+     14,
+     18,
+     19,
+     26
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 14337,
+     "completion_tokens": 6712,
+     "seconds": 298.29
+    }
+   },
+   {
+    "question": "convert",
+    "reading": "glm-5-4#1",
+    "pages": [
+     12,
+     18,
+     19,
+     20,
+     26,
+     29
+    ],
+    "ok": false,
+    "cached": false,
+    "error": "The operation was aborted due to timeout",
+    "usage": null
+   },
+   {
+    "question": "circuit",
+    "reading": "glm-5-4#1",
+    "pages": [
+     3,
+     5,
+     14,
+     25,
+     26
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 14476,
+     "completion_tokens": 1819,
+     "seconds": 270.591
+    }
+   },
+   {
+    "question": "bus",
+    "reading": "glm-5-4#2",
+    "pages": [
+     1,
+     25,
+     20,
+     16,
+     14,
+     5
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 18302,
+     "completion_tokens": 7444,
+     "seconds": 283.946
+    }
+   },
+   {
+    "question": "map",
+    "reading": "glm-5-4#2",
+    "pages": [
+     12,
+     26,
+     19,
+     18,
+     14
+    ],
+    "ok": true,
+    "cached": false,
+    "usage": {
+     "prompt_tokens": 14338,
+     "completion_tokens": 9838,
+     "seconds": 195.241
+    }
+   },
+   {
+    "question": "convert",
+    "reading": "glm-5-4#2",
+    "pages": [
+     12,
+     29,
+     26,
+     20,
+     19,
+     18
+    ],
+    "ok": false,
+    "cached": false,
+    "error": "the reading returned an unfinished JSON object",
+    "usage": null
+   },
+   {
+    "question": "circuit",
+    "reading": "glm-5-4#2",
+    "pages": [
+     3,
+     26,
+     25,
+     14,
+     5
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 14473,
+     "completion_tokens": 2724,
+     "seconds": 217.658
+    }
+   },
+   {
+    "question": "bus",
+    "reading": "glm-5-4#3",
+    "pages": [
+     14,
+     16,
+     20,
+     25,
+     1,
+     5
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 18309,
+     "completion_tokens": 3794,
+     "seconds": 211.919
+    }
+   },
+   {
+    "question": "map",
+    "reading": "glm-5-4#3",
+    "pages": [
+     18,
+     19,
+     26,
+     12,
+     14
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 14327,
+     "completion_tokens": 4169,
+     "seconds": 226.42
+    }
+   },
+   {
+    "question": "convert",
+    "reading": "glm-5-4#3",
+    "pages": [
+     19,
+     20,
+     26,
+     29,
+     12,
+     18
+    ],
+    "ok": false,
+    "cached": false,
+    "error": "the reading returned no JSON object",
+    "usage": null
+   },
+   {
+    "question": "circuit",
+    "reading": "glm-5-4#3",
+    "pages": [
+     14,
+     25,
+     26,
+     3,
+     5
+    ],
+    "ok": true,
+    "cached": true,
+    "usage": {
+     "prompt_tokens": 14486,
+     "completion_tokens": 2376,
+     "seconds": 213.17
+    }
+   }
+  ]
+ }
+}

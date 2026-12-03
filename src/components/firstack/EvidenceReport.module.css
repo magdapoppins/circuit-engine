@@ -1,0 +1,47 @@
+.page {
+  height: 100%;
+  overflow: auto;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.55;
+}
+
+.article {
+  box-sizing: border-box;
+  max-width: 64rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+.article :is(h1, h2, h3) { line-height: 1.2; }
+.article h1 { font-size: clamp(2.5rem, 8vw, 4rem); margin: .5rem 0; }
+.article h2 { font-size: 1.5rem; margin-block: 0 .75rem; }
+.article h3 { font-size: 1.1rem; margin-block: 1.5rem .5rem; }
+.article p { margin-block: .65rem; max-width: 75ch; }
+.article a { color: var(--debit); text-underline-offset: .15em; }
+.article section { border-top: 1px solid var(--line); padding-block: 1.5rem; scroll-margin-top: 1rem; }
+.article li + li { margin-top: .5rem; }
+.pageLinks { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .5rem 1rem; }
+.recorded { color: var(--muted); font-size: .9rem; }
+.highlights { margin: 1.25rem 0 0; padding-inline-start: 1.25rem; }
+.nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding-block: 1rem 1.5rem; }
+
+.tableWrap { overflow-x: auto; margin-block: 1rem; }
+.tableWrap table { width: 100%; border-collapse: collapse; }
+.tableWrap caption { text-align: left; font-weight: 650; padding-block: 0 .5rem; }
+.tableWrap :is(th, td) { text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); padding: .5rem .65rem; }
+.tableWrap thead { background: var(--panel-2); }
+.tableWrap tbody th { white-space: nowrap; }
+
+.method { margin-top: .85rem; }
+.command, .transcript {
+  background: var(--well);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font: .9rem/1.6 var(--font-mono);
+  padding: .75rem 1rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.transcript { tab-size: 2; }

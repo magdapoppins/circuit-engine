@@ -1,0 +1,455 @@
+{
+ "mpn": "OPT4001",
+ "manufacturer": "Texas Instruments",
+ "datasheet_url": "https://ti.com/lit/ds/symlink/opt4001.pdf",
+ "datasheet_revision": "REVISED DECEMBER 2022",
+ "fetched_at": "2026-12-03T08:32:32.723Z",
+ "bus": "I2C",
+ "i2c_addresses": [
+  69,
+  68,
+  70
+ ],
+ "protocol": "register_pointer",
+ "register_width_bits": 16,
+ "lsb_first": false,
+ "supply": {
+  "min_v": 1.6,
+  "max_v": 3.6
+ },
+ "registers": [
+  {
+   "name": "Register 0h",
+   "address": 0,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "EXPONENT",
+     "msb": 15,
+     "lsb": 12,
+     "description": "EXPONENT output. Determines the full-scale range of the light measurement. Used as a scaling factor for lux calculation"
+    },
+    {
+     "name": "RESULT_MSB",
+     "msb": 11,
+     "lsb": 0,
+     "description": "Result register MSB (Most significant bits). Used to calculate the MANTISSA representing light level within a given EXPONENT or full-scale range"
+    }
+   ]
+  },
+  {
+   "name": "Register 1h",
+   "address": 1,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "RESULT_LSB",
+     "msb": 15,
+     "lsb": 8,
+     "description": "Result register LSB(Least significant bits). Used to calculate MANTISSA representing light level within a given EXPONENT or full-scale range"
+    },
+    {
+     "name": "COUNTER",
+     "msb": 7,
+     "lsb": 4,
+     "description": "Sample counter. Rolling counter which increments for every conversion"
+    },
+    {
+     "name": "CRC",
+     "msb": 3,
+     "lsb": 0,
+     "description": "CRC bits."
+    }
+   ]
+  },
+  {
+   "name": "Register 2h",
+   "address": 2,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "EXPONENT_FIFO0",
+     "msb": 15,
+     "lsb": 12,
+     "description": "EXPONENT register from FIFO 0"
+    },
+    {
+     "name": "RESULT_MSB_FIFO0",
+     "msb": 11,
+     "lsb": 0,
+     "description": "RESULT_MSB Register from FIFO 0"
+    }
+   ]
+  },
+  {
+   "name": "Register 3h",
+   "address": 3,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "RESULT_LSB_FIFO0",
+     "msb": 15,
+     "lsb": 8,
+     "description": "RESULT_LSB Register from FIFO 0"
+    },
+    {
+     "name": "COUNTER_FIFO0",
+     "msb": 7,
+     "lsb": 4,
+     "description": "COUNTER Register from FIFO 0"
+    },
+    {
+     "name": "CRC_FIFO0",
+     "msb": 3,
+     "lsb": 0,
+     "description": "CRC Register from FIFO 0"
+    }
+   ]
+  },
+  {
+   "name": "Register 4h",
+   "address": 4,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "EXPONENT_FIFO1",
+     "msb": 15,
+     "lsb": 12,
+     "description": "EXPONENT register from FIFO 1"
+    },
+    {
+     "name": "RESULT_MSB_FIFO1",
+     "msb": 11,
+     "lsb": 0,
+     "description": "RESULT_MSB Register from FIFO 1"
+    }
+   ]
+  },
+  {
+   "name": "Register 5h",
+   "address": 5,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "RESULT_LSB_FIFO1",
+     "msb": 15,
+     "lsb": 8,
+     "description": "RESULT_LSB Register from FIFO 1"
+    },
+    {
+     "name": "COUNTER_FIFO1",
+     "msb": 7,
+     "lsb": 4,
+     "description": "COUNTER Register from FIFO 1"
+    },
+    {
+     "name": "CRC_FIFO1",
+     "msb": 3,
+     "lsb": 0,
+     "description": "CRC Register from FIFO 1"
+    }
+   ]
+  },
+  {
+   "name": "Register 6h",
+   "address": 6,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "EXPONENT_FIFO2",
+     "msb": 15,
+     "lsb": 12,
+     "description": "EXPONENT register from FIFO 2"
+    },
+    {
+     "name": "RESULT_MSB_FIFO2",
+     "msb": 11,
+     "lsb": 0,
+     "description": "RESULT_MSB Register from FIFO 2"
+    }
+   ]
+  },
+  {
+   "name": "Register 7h",
+   "address": 7,
+   "width_bits": 16,
+   "access": "R",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "RESULT_LSB_FIFO2",
+     "msb": 15,
+     "lsb": 8,
+     "description": "RESULT_LSB Register from FIFO 2"
+    },
+    {
+     "name": "COUNTER_FIFO2",
+     "msb": 7,
+     "lsb": 4,
+     "description": "COUNTER Register from FIFO 2"
+    },
+    {
+     "name": "CRC_FIFO2",
+     "msb": 3,
+     "lsb": 0,
+     "description": "CRC Register from FIFO 2"
+    }
+   ]
+  },
+  {
+   "name": "Register 8h",
+   "address": 8,
+   "width_bits": 16,
+   "access": "RW",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "THRESHOLD_L_EXPONENT",
+     "msb": 15,
+     "lsb": 12,
+     "description": "Threshold low register exponent"
+    },
+    {
+     "name": "THRESHOLD_L_RESULT",
+     "msb": 11,
+     "lsb": 0,
+     "description": "Threshold low register result"
+    }
+   ]
+  },
+  {
+   "name": "Register 9h",
+   "address": 9,
+   "width_bits": 16,
+   "access": "RW",
+   "reset_value": 49151,
+   "bit_fields": [
+    {
+     "name": "THRESHOLD_H_EXPONENT",
+     "msb": 15,
+     "lsb": 12,
+     "description": "Threshold high register exponent"
+    },
+    {
+     "name": "THRESHOLD_H_RESULT",
+     "msb": 11,
+     "lsb": 0,
+     "description": "Threshold high register result"
+    }
+   ]
+  },
+  {
+   "name": "Register Ah",
+   "address": 10,
+   "width_bits": 16,
+   "access": "RW",
+   "reset_value": 12808,
+   "bit_fields": [
+    {
+     "name": "QWAKE",
+     "msb": 15,
+     "lsb": 15,
+     "description": "Quick Wake-up from Standby in one shot mode by not powering down all circuits."
+    },
+    {
+     "name": "0",
+     "msb": 14,
+     "lsb": 14,
+     "description": "Must read or write 0"
+    },
+    {
+     "name": "RANGE",
+     "msb": 13,
+     "lsb": 10,
+     "description": "Controls the full-scale light level range of the device."
+    },
+    {
+     "name": "CONVERSION_TIME",
+     "msb": 9,
+     "lsb": 6,
+     "description": "Controls the device conversion time"
+    },
+    {
+     "name": "OPERATING_MODE",
+     "msb": 5,
+     "lsb": 4,
+     "description": "Controls device mode of operation"
+    },
+    {
+     "name": "LATCH",
+     "msb": 3,
+     "lsb": 3,
+     "description": "Controls the functionality of the interrupt reporting mechanisms for INT pin for the threshold detection logic."
+    },
+    {
+     "name": "INT_POL",
+     "msb": 2,
+     "lsb": 2,
+     "description": "Controls the polarity or active state of the INT pin."
+    },
+    {
+     "name": "FAULT_COUNT",
+     "msb": 1,
+     "lsb": 0,
+     "description": "Fault count register instructs the device as to how many consecutive fault events are required to trigger the threshold mechanisms."
+    }
+   ]
+  },
+  {
+   "name": "Register Bh",
+   "address": 11,
+   "width_bits": 16,
+   "access": "RW",
+   "reset_value": 32785,
+   "bit_fields": [
+    {
+     "name": "1024",
+     "msb": 15,
+     "lsb": 5,
+     "description": "Must read or write 1024"
+    },
+    {
+     "name": "INT_DIR",
+     "msb": 4,
+     "lsb": 4,
+     "description": "Determines the direction of the INT pin."
+    },
+    {
+     "name": "INT_CFG",
+     "msb": 3,
+     "lsb": 2,
+     "description": "Controls the output interrupt mechanism after end of conversion"
+    },
+    {
+     "name": "0",
+     "msb": 1,
+     "lsb": 1,
+     "description": "Must read or write 0"
+    },
+    {
+     "name": "I2C_BURST",
+     "msb": 0,
+     "lsb": 0,
+     "description": "When set, enables I2C burst mode"
+    }
+   ]
+  },
+  {
+   "name": "Register Ch",
+   "address": 12,
+   "width_bits": 16,
+   "access": "RW",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "0",
+     "msb": 15,
+     "lsb": 4,
+     "description": "Must read or write 0"
+    },
+    {
+     "name": "OVERLOAD_FLAG",
+     "msb": 3,
+     "lsb": 3,
+     "description": "Indicates when an overflow condition occurs in the data conversion process"
+    },
+    {
+     "name": "CONVERSION_READY_FLAG",
+     "msb": 2,
+     "lsb": 2,
+     "description": "Conversion ready flag indicates when a conversion completes."
+    },
+    {
+     "name": "FLAG_H",
+     "msb": 1,
+     "lsb": 1,
+     "description": "Flag high register identifies that the result of a conversion is measurement than a specified level of interest."
+    },
+    {
+     "name": "FLAG_L",
+     "msb": 0,
+     "lsb": 0,
+     "description": "Flag low register identifies that the result of a measurement is smaller than a specified level of interest."
+    }
+   ]
+  },
+  {
+   "name": "Register 11h",
+   "address": 17,
+   "width_bits": 16,
+   "access": "RW",
+   "reset_value": 289,
+   "bit_fields": [
+    {
+     "name": "0",
+     "msb": 15,
+     "lsb": 14,
+     "description": "Must read or write 0"
+    },
+    {
+     "name": "DIDL",
+     "msb": 13,
+     "lsb": 12,
+     "description": "Device ID L"
+    },
+    {
+     "name": "DIDH",
+     "msb": 11,
+     "lsb": 0,
+     "description": "Device ID H"
+    }
+   ]
+  }
+ ],
+ "commands": [],
+ "timings": {
+  "power_up_ms": 0,
+  "conversion_time_ms": 800
+ },
+ "start_writes": [],
+ "crc": null,
+ "crc_known": false,
+ "measurements": [
+  {
+   "quantity": "illuminance",
+   "unit": "lux",
+   "source": {
+    "register": 0
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 11,
+   "field_lsb": 0,
+   "signed": false,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 0.0003125,
+    "scale_denominator": 1,
+    "offset": 0
+   },
+   "id": "illuminance"
+  }
+ ],
+ "worked_examples": [],
+ "facts": {
+  "agreed": 88,
+  "disputed": 0
+ },
+ "disputed": [],
+ "source_url": "https://ti.com/lit/ds/symlink/opt4001.pdf"
+}

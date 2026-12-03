@@ -1,0 +1,280 @@
+{
+ "mpn": "AS6212",
+ "manufacturer": "ams-OSRAM AG",
+ "datasheet_url": "https://look.ams-osram.com/m/1ba28fca2425c59a/original/AS621x-DS000677.pdf",
+ "datasheet_revision": "DS000677 • v6-00 • 2025-May-22",
+ "fetched_at": "2026-12-03T08:33:41.446Z",
+ "bus": "I2C",
+ "i2c_addresses": [
+  68,
+  69,
+  70,
+  71,
+  72,
+  73,
+  74,
+  75
+ ],
+ "protocol": "register_pointer",
+ "register_width_bits": 16,
+ "lsb_first": false,
+ "supply": {
+  "min_v": 1.71,
+  "max_v": 3.6
+ },
+ "registers": [
+  {
+   "name": "Temperature register",
+   "address": 0,
+   "width_bits": 16,
+   "access": "RO",
+   "reset_value": 0,
+   "bit_fields": [
+    {
+     "name": "TVAL",
+     "msb": 15,
+     "lsb": 0,
+     "description": "Temperature value bit"
+    }
+   ]
+  },
+  {
+   "name": "Configuration register",
+   "address": 1,
+   "width_bits": 16,
+   "access": "RW",
+   "reset_value": null,
+   "bit_fields": [
+    {
+     "name": "SS",
+     "msb": 15,
+     "lsb": 15,
+     "description": "Single Shot"
+    },
+    {
+     "name": "Reserved",
+     "msb": 14,
+     "lsb": 13,
+     "description": "Reserved"
+    },
+    {
+     "name": "CF",
+     "msb": 12,
+     "lsb": 11,
+     "description": "Consecutive Faults (CF)"
+    },
+    {
+     "name": "POL",
+     "msb": 10,
+     "lsb": 10,
+     "description": "Polarity (POL)"
+    },
+    {
+     "name": "IM",
+     "msb": 9,
+     "lsb": 9,
+     "description": "Interrupt Mode (IM)"
+    },
+    {
+     "name": "SM",
+     "msb": 8,
+     "lsb": 8,
+     "description": "Sleep Mode (SM)"
+    },
+    {
+     "name": "CR",
+     "msb": 7,
+     "lsb": 6,
+     "description": "Conversion RATE (CR)"
+    },
+    {
+     "name": "AL",
+     "msb": 5,
+     "lsb": 5,
+     "description": "Alert Bit (AL)"
+    },
+    {
+     "name": "Reserved",
+     "msb": 4,
+     "lsb": 0,
+     "description": "Reserved"
+    }
+   ]
+  },
+  {
+   "name": "TLOW register",
+   "address": 2,
+   "width_bits": 16,
+   "access": "RW",
+   "reset_value": 9600,
+   "bit_fields": [
+    {
+     "name": "TLOW",
+     "msb": 15,
+     "lsb": 4,
+     "description": "Low temperature threshold value"
+    },
+    {
+     "name": "Reserved",
+     "msb": 3,
+     "lsb": 0,
+     "description": "Permanently set to 0"
+    }
+   ]
+  },
+  {
+   "name": "THIGH register",
+   "address": 3,
+   "width_bits": 16,
+   "access": "RW",
+   "reset_value": 10240,
+   "bit_fields": [
+    {
+     "name": "THIGH",
+     "msb": 15,
+     "lsb": 4,
+     "description": "High temperature threshold value"
+    },
+    {
+     "name": "Reserved",
+     "msb": 3,
+     "lsb": 0,
+     "description": "Permanently set to 0"
+    }
+   ]
+  }
+ ],
+ "commands": [],
+ "timings": {
+  "power_up_ms": 0,
+  "conversion_time_ms": 51
+ },
+ "start_writes": [],
+ "crc": null,
+ "crc_known": true,
+ "measurements": [
+  {
+   "quantity": "temperature",
+   "unit": "C",
+   "source": {
+    "register": 0
+   },
+   "byte_offset": 0,
+   "n_bytes": 2,
+   "lsb_first": false,
+   "field_msb": 15,
+   "field_lsb": 0,
+   "signed": true,
+   "conversion": {
+    "linear": true,
+    "scale_numerator": 1,
+    "scale_denominator": 128,
+    "offset": 0
+   },
+   "id": "temperature"
+  }
+ ],
+ "worked_examples": [
+  {
+   "measurement_id": "temperature",
+   "raw": 0,
+   "raw_hex": "0x0000",
+   "expected_value": 0,
+   "unit": "C",
+   "quote": "0.0 | 0000 0000 0000 0000 | 0000"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 1,
+   "raw_hex": "0x0001",
+   "expected_value": 0.0078125,
+   "unit": "C",
+   "quote": "0.0078125 | 0000 0000 0000 0001 | 0001"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 16,
+   "raw_hex": "0x0010",
+   "expected_value": 0.125,
+   "unit": "C",
+   "quote": "0.125 | 0000 0000 0001 0000 | 0010"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 3200,
+   "raw_hex": "0x0C80",
+   "expected_value": 25,
+   "unit": "C",
+   "quote": "25.0 | 0000 1100 1000 0000 | 0C80"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 6400,
+   "raw_hex": "0x1900",
+   "expected_value": 50,
+   "unit": "C",
+   "quote": "50.0 | 0001 1001 0000 0000 | 1900"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 9600,
+   "raw_hex": "0x2580",
+   "expected_value": 75,
+   "unit": "C",
+   "quote": "75.0 | 0010 0101 1000 0000 | 2580"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 12800,
+   "raw_hex": "0x3200",
+   "expected_value": 100,
+   "unit": "C",
+   "quote": "100.0 | 0011 0010 0000 0000 | 3200"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 60416,
+   "raw_hex": "0xEC00",
+   "expected_value": -40,
+   "unit": "C",
+   "quote": "-40.0 | 1110 1100 0000 0000 | EC00"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 62336,
+   "raw_hex": "0xF380",
+   "expected_value": -25,
+   "unit": "C",
+   "quote": "-25.0 | 1111 0011 1000 0000 | F380"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 65520,
+   "raw_hex": "0xFFF0",
+   "expected_value": -0.125,
+   "unit": "C",
+   "quote": "-0.125 | 1111 1111 1111 0000 | FFF0"
+  },
+  {
+   "measurement_id": "temperature",
+   "raw": 65535,
+   "raw_hex": "0xFFFF",
+   "expected_value": -0.0078125,
+   "unit": "C",
+   "quote": "-0.0078125 | 1111 1111 1111 1111 | FFFF"
+  }
+ ],
+ "facts": {
+  "agreed": 53,
+  "disputed": 1
+ },
+ "disputed": [
+  {
+   "key": "reg:0x01:reset",
+   "seen": [
+    "0x60A0"
+   ]
+  }
+ ],
+ "source_url": "https://look.ams-osram.com/m/1ba28fca2425c59a/original/AS621x-DS000677.pdf"
+}

@@ -1,0 +1,155 @@
+{
+ "part": "INA219",
+ "source_url": "https://ti.com/lit/ds/symlink/ina219.pdf",
+ "manufacturer_domain": true,
+ "fetch_meta": {
+  "basics": {
+   "truncated": false,
+   "total_chars": 77540
+  },
+  "map": {
+   "truncated": false,
+   "total_chars": 77540
+  },
+  "math": {
+   "truncated": false,
+   "total_chars": 77540
+  }
+ },
+ "fetched_at": "2026-12-03T07:43:04+00:00",
+ "candidates": [
+  "https://ti.com/lit/ds/symlink/ina219.pdf",
+  "https://ti.com/document-viewer/INA219/datasheet/specifications",
+  "https://cdn-shop.adafruit.com/datasheets/ina219.pdf",
+  "https://mouser.com/datasheet/2/813/ina219-2488455.pdf",
+  "https://datasheets.com/texas-instruments/ina219aidr/datasheet.pdf"
+ ],
+ "usage": [
+  {
+   "call": "/search",
+   "http": 200,
+   "seconds": 0.7,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 3.0,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 2.9,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 1.9,
+   "usd": 0.004
+  },
+  {
+   "call": "/fetch",
+   "http": 200,
+   "seconds": 1.6,
+   "usd": 0.004
+  }
+ ],
+ "seconds": 10.2,
+ "spec": {
+  "bus": "I2C",
+  "checksum": "none",
+  "device_id": "none",
+  "i2c_addresses": [
+   "1000000",
+   "1000001",
+   "1000010",
+   "1000011",
+   "1000100",
+   "1000101",
+   "1000110",
+   "1000111",
+   "1001000",
+   "1001001",
+   "1001010",
+   "1001011",
+   "1001100",
+   "1001101",
+   "1001110",
+   "1001111"
+  ],
+  "init_sequence": "none",
+  "manufacturer": "Texas Instruments",
+  "measurement_timing": "84 us to 68.10 ms",
+  "part_number": "INA219",
+  "supply_voltage_max_v": 5.5,
+  "supply_voltage_min_v": 3,
+  "register_width_bits": "16-bit",
+  "registers": [
+   {
+    "access": "R/W",
+    "address_hex": "00h",
+    "bit_fields": "RST: Bit 15, BRNG: Bit 13, PG: Bits 11-12, BADC: Bits 7-10, SADC: Bits 3-6, MODE: Bits 0-2",
+    "name": "Configuration",
+    "reset_value_hex": "399Fh"
+   },
+   {
+    "access": "R",
+    "address_hex": "01h",
+    "bit_fields": "Shunt voltage measurement data, shifted according to PGA setting",
+    "name": "Shunt voltage",
+    "reset_value_hex": "—"
+   },
+   {
+    "access": "R",
+    "address_hex": "02h",
+    "bit_fields": "Bus voltage measurement data, CNVR: Bit 1, OVF: Bit 0",
+    "name": "Bus voltage",
+    "reset_value_hex": "—"
+   },
+   {
+    "access": "R",
+    "address_hex": "03h",
+    "bit_fields": "PD0 to PD15: Power measurement data",
+    "name": "Power",
+    "reset_value_hex": "0000h"
+   },
+   {
+    "access": "R",
+    "address_hex": "04h",
+    "bit_fields": "CSIGN, CD0 to CD14: Current flowing through shunt resistor",
+    "name": "Current",
+    "reset_value_hex": "0000h"
+   },
+   {
+    "access": "R/W",
+    "address_hex": "05h",
+    "bit_fields": "FS0 to FS15: Full-scale range and LSB of current and power measurements",
+    "name": "Calibration",
+    "reset_value_hex": "0000h"
+   }
+  ],
+  "calibration_coefficients": [],
+  "conversion_formulas": [
+   {
+    "applies_to": "Shunt voltage",
+    "formula": "10 µV",
+    "quantity": "Shunt voltage"
+   },
+   {
+    "applies_to": "Bus voltage",
+    "formula": "4 mV",
+    "quantity": "Bus voltage"
+   }
+  ],
+  "lux_resolution_table": "null",
+  "worked_examples": []
+ },
+ "fetch_errors": [],
+ "extra": {
+  "bus_voltage_shift": "three bits",
+  "calibration_equation": "Cal = trunc ( 0.04096 / ( Current_LSB * RSHUNT ) )",
+  "examples": "Calibration 05h 5000h 20480, Current 04h 2710h 10000 1 mA 10.0 A, Power 03h 1766h 5990 20 mW 119.8 W"
+ }
+}

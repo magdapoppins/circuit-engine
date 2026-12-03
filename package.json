@@ -1,0 +1,62 @@
+{
+  "name": "parts-desk",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.33.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "firstack": "bin/firstack.mjs"
+  },
+  "scripts": {
+    "firstack": "node bin/firstack.mjs",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint .",
+    "driver": "tsx --env-file-if-exists=.env.local scripts/driver.ts",
+    "creem:setup": "tsx --env-file-if-exists=.env.local scripts/creem-setup.ts",
+    "creem:webhook": "tsx --env-file-if-exists=.env.local scripts/creem-webhook.ts",
+    "mcp": "tsx --env-file-if-exists=.env.local src/mcp/server.ts",
+    "demo:agent": "tsx --env-file-if-exists=.env.local scripts/demo-agent.ts",
+    "agent:live": "tsx --env-file-if-exists=.env.local scripts/agent-live.ts",
+    "check:board": "tsx --env-file-if-exists=.env.local scripts/check.ts",
+    "order": "tsx --env-file-if-exists=.env.local scripts/order.ts",
+    "kit": "tsx --env-file-if-exists=.env.local scripts/kit.ts",
+    "demo:customer": "tsx --env-file-if-exists=.env.local scripts/demo-customer.ts",
+    "record:replay": "tsx --env-file-if-exists=.env.local scripts/record-replay.ts",
+    "doctor": "tsx --env-file-if-exists=.env.local scripts/doctor.ts"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "better-sqlite3",
+      "esbuild",
+      "sharp",
+      "unrs-resolver"
+    ]
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "better-sqlite3": "^13.2.0",
+    "next": "^16.5.0",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

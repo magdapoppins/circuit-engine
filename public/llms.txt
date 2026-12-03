@@ -1,0 +1,39 @@
+# CIRCUIT ENGINE
+
+> Check your own ESP32 Arduino firmware and I2C wiring, or get a draft driver and circuit for an unfamiliar I2C sensor.
+
+## Choose the smallest operation
+
+- Already have the KiCad netlist and firmware? `POST /api/v1/check` with the netlist text, source files and reference-to-part mapping. A `contact` verdict keeps 20 credits; `no_contact` and `cannot_judge` do not. If you need an Order key, call `POST /api/v1/orderkey` **instead**: it runs the same check at the same price and can issue a key on `contact`.
+- Still need firmware and wiring? `POST /api/v1/kit` with the exact manufacturer part number. Poll the returned URL; 100 credits are kept only if the kit passes. Use a mature library instead if it already meets your needs. Do not generate a kit just to check your own design or to look up part data.
+- Kit validation: simulated bus, driver compiled for ESP32 (PlatformIO); the same source runs natively against a sensor model built from the same datasheet reading. A pass means “firmware and wiring agree with the datasheet in simulation”, not a hardware or fabrication guarantee.
+
+## Read stored part evidence before generating a kit
+
+- `GET /api/v1/parts/{mpn}/research` returns the ESP32 verdict, cited facts, stored address table, as-run address and wiring if proven, and a suggested prompt. `not_proven` is a normal response for a known part without a matching unmodified stored pass; do not treat a library fact or an optional separate-fixture `bus_advisory` as proven wiring. Research returns file paths and release status, not file contents or tenant history.
+- `GET /api/v1/parts/{mpn}/prompt?target=claude-code` (default) or `?target=atopile` renders a cited, ready-to-paste prompt. It does not execute the prompt. Any other target returns `400` (`invalid_target`). Research and prompt allow anonymous reads; if you send `x-api-key`, it must be valid (`401` otherwise). An unknown part returns `404` (`not_found`).
+- `GET /api/v1/parts/{mpn}/atopile-package` requires a valid `x-api-key` (`401`) and an existing kept kit debit for that customer and part (`403`, `files_not_released`, otherwise). An unknown part or unavailable proven, supported package returns `404` (`not_found` or `no_files`). The JSON `files` map contains relative paths and text contents. It may include `check-receipt.json` for the exact matching file digests; that electrical-only check does not verify footprints, layout or hardware.
+- None of these GETs incurs a new debit, calls a provider, or runs a kit or build.
+
+## Authentication, payment and retries
+
+- Create a customer with `POST /api/v1/customers`. Keep the one-time customer key private and send it as `x-api-key` on customer operations.
+- Today: prepaid packs via CREEM **test mode** (EUR 19 for 200 credits or EUR 49 for 600). Maker EUR 19/month and Pro EUR 79/month are planned, not sold; inclusions are undecided.
+- A credit refusal is HTTP `402` with `error: "payment_required"`, `credits_needed` (the total price), `balance`, `checkout_url` and `retry_after_payment: true`. Nothing ran or was debited. `required` aliases the total price; `shortfall` is credits still needed.
+- Give the checkout URL to the human account owner. The human opens it in a browser and completes CREEM test checkout; the agent never pays or handles card details. For a different pack, `POST /api/v1/topup` with `pack: "200"` or `"600"` returns a new link without paying.
+- Buying credits: the 200-credit pack is opted in to CREEM's Agentic Marketplace as a draft listing (hackathon beta). This app still runs on CREEM test mode, so use the checkout link from a `402` or `POST /api/v1/topup` here.
+- Wait for `GET /api/v1/balance` (or `firstack_balance` with `minimum_balance` set to `credits_needed`) to confirm enough credits, then retry exactly the same request, including any kit `Idempotency-Key`.
+- Do not resubmit on a timeout, lost response or other ambiguous failure. If you have a job ID, poll it; otherwise reconcile with the ledger or ask the owner to check before another paid submission.
+
+## Pre-fab CI
+
+- Run the `firstack-check` GitHub Action on a trusted branch using a customer API key secret. The action fails on no contact, with the fix and simulated bus trace, or records `firstack-key.json` on contact.
+- Before a human uploads Gerbers, run `firstack verify --key K --netlist board.net --firmware fw --part U3=TMP1075` with the same account. It sends locally computed hashes, not the source files, to `GET /api/v1/orderkey/{id}/verify`. Changed inputs or a revoked key require another passing check. It does not verify Gerbers or place an order.
+
+## Mock order
+
+`POST /api/v1/order` is a mock: nothing is priced, sent or manufactured. Without an Order key, `428` (`error: "order_key_required"`) means run `POST /api/v1/orderkey` on that exact design, then send the returned key as `key` with the order. A `402` instead means top up before running the check; paying does not issue a key. If the design changes, you need a new passing check and key.
+
+## Contract
+
+- [OpenAPI 3.1](/openapi.json): routes, schemas, statuses and authentication on this origin.

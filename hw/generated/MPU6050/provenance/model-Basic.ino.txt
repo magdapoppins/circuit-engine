@@ -1,0 +1,56 @@
+#include <Arduino.h>
+#include <Wire.h>
+#include <DeviceX.h>
+
+DeviceX device;
+bool ready = false;
+
+typedef bool (DeviceX::*Reader)(float &);
+
+void printMeasurement(const char *name, Reader reader, const char *unit) {
+    float value = 0.0f;
+    Serial.print(name);
+    Serial.print(": ");
+    if ((device.*reader)(value)) {
+        Serial.print(value, 3);
+        Serial.print(' ');
+        Serial.println(unit);
+    } else {
+        Serial.println("read failed");
+    }
+}
+
+void setup() {
+    Serial.begin(115200);
+    Wire.begin();
+    ready = device.begin();
+    if (!ready) {
+        Serial.println("DEVICE_X not found");
+    }
+}
+
+void loop() {
+    const unsigned long start = millis();
+
+    if (!ready) {
+        ready = device.begin();
+    }
+
+    if (ready) {
+        printMeasurement("acceleration_x", &DeviceX::read_acceleration_x, "g");
+        printMeasurement("acceleration_y", &DeviceX::read_acceleration_y, "g");
+        printMeasurement("acceleration_z", &DeviceX::read_acceleration_z, "g");
+        printMeasurement("temperature", &DeviceX::read_temperature, "C");
+        printMeasurement("angular_velocity_x", &DeviceX::read_angular_velocity_x, "deg/s");
+        printMeasurement("angular_velocity_y", &DeviceX::read_angular_velocity_y, "deg/s");
+        printMeasurement("angular_velocity_z", &DeviceX::read_angular_velocity_z, "deg/s");
+        Serial.println();
+    } else {
+        Serial.println("DEVICE_X not found");
+    }
+
+    const unsigned long elapsed = millis() - start;
+    if (elapsed < 1000) {
+        delay(1000 - elapsed);
+    }
+}

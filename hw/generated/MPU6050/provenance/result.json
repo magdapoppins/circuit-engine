@@ -1,0 +1,27 @@
+{
+ "decision": {
+  "proven": false,
+  "failed_step": "examples",
+  "reason": "only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)",
+  "verdict": "not proven: only 0 worked example(s) agreed from the datasheet; 2 are needed (compiled draft, math unproven)"
+ },
+ "rounds": [
+  {
+   "round": 0,
+   "llm_seconds": 27.805,
+   "files_ok": true,
+   "compiled": true,
+   "host_built": true,
+   "examples_passed": 0,
+   "examples_total": 0,
+   "checks_failed": [],
+   "feedback": null
+  }
+ ],
+ "seconds": {
+  "llm": 27.805,
+  "build": 13.341,
+  "host": 1.902
+ },
+ "prompt_names_part": false
+}

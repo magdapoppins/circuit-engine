@@ -1,0 +1,929 @@
+{
+ "mpn": "TMP117",
+ "base": "http://localhost:3111",
+ "stored": {
+  "id": "",
+  "status": "done",
+  "stage": "stored",
+  "mpn": "TMP117",
+  "mutate": null,
+  "facts": [
+   {
+    "name": "Datasheet",
+    "value": "Texas Instruments · SNOSD82D – JUNE 2018 – REVISED SEPTEMBER 2022",
+    "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+    "page": null,
+    "state": "agreed"
+   },
+   {
+    "name": "Bus",
+    "value": "I2C · address 0x48, 0x49, 0x4A, 0x4B",
+    "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+    "page": null,
+    "state": "agreed"
+   },
+   {
+    "name": "Registers",
+    "value": "Temp_Result 0x00 · Configuration 0x01 · THigh_Limit 0x02 · +7",
+    "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+    "page": null,
+    "state": "agreed"
+   },
+   {
+    "name": "Timing",
+    "value": "power up 1.5 ms · conversion time 15.5 ms",
+    "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+    "page": null,
+    "state": "agreed"
+   },
+   {
+    "name": "Formula",
+    "value": "temperature = raw (signed) × 0.0078125 C",
+    "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+    "page": null,
+    "state": "agreed"
+   },
+   {
+    "name": "Worked examples",
+    "value": "11 in the datasheet; the run must reproduce them",
+    "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+    "page": null,
+    "state": "agreed"
+   },
+   {
+    "name": "Disputed",
+    "value": "{\"key\":\"reg:0x06:reset\",\"seen\":[\"0x00\"]}",
+    "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+    "page": null,
+    "state": "disputed"
+   },
+   {
+    "name": "Supply and passives",
+    "value": "1.7 V to 5.5 V · pull-ups 5 kΩ · 100 nF at V+",
+    "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+    "page": null,
+    "state": "agreed"
+   },
+   {
+    "name": "Address pins",
+    "value": "ADD0 = GND → 0x48 · ADD0 = V+ → 0x49 · +2",
+    "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+    "page": null,
+    "state": "agreed"
+   }
+  ],
+  "status_line": {
+   "lifecycle": null,
+   "as_of": "2026-12-03T09:02:34.673Z",
+   "text": "Kit generated earlier (stored); every run of it is live."
+  },
+  "circuit": {
+   "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 466\" width=\"1000\" height=\"466\" font-family=\"Helvetica,Arial,sans-serif\" font-size=\"12\">\n<rect width=\"1000\" height=\"466\" fill=\"#ffffff\"/>\n<text x=\"24\" y=\"30\" font-size=\"18\" font-weight=\"bold\">TMP117 on ESP32: typical application circuit (draft)</text>\n<text x=\"24\" y=\"50\" fill=\"#555\">I2C address as wired: 0x48 (ADD0 = GND) · generated circuit, not run yet</text>\n<line x1=\"150\" y1=\"96\" x2=\"900\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<text x=\"906\" y=\"100\" fill=\"#c0392b\" font-weight=\"bold\">3V3 3.3 V</text>\n<line x1=\"150\" y1=\"390\" x2=\"900\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n<text x=\"906\" y=\"394\" fill=\"#2c3e50\" font-weight=\"bold\">GND</text>\n<rect x=\"40\" y=\"140\" width=\"130\" height=\"150\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"105\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"14\">ESP32</text>\n<text x=\"162\" y=\"194\" text-anchor=\"end\">GPIO21 SDA</text>\n<text x=\"162\" y=\"244\" text-anchor=\"end\">GPIO22 SCL</text>\n<text x=\"60\" y=\"132\" fill=\"#c0392b\">3V3</text>\n<line x1=\"80\" y1=\"140\" x2=\"80\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"96\" x2=\"150\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<line x1=\"80\" y1=\"290\" x2=\"80\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"390\" x2=\"150\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n<text x=\"88\" y=\"306\" fill=\"#2c3e50\">GND</text>\n<line x1=\"170\" y1=\"190\" x2=\"470\" y2=\"190\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<line x1=\"170\" y1=\"240\" x2=\"495\" y2=\"240\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<text x=\"178\" y=\"184\" fill=\"#1f6fb2\" font-weight=\"bold\" font-size=\"11\">SDA</text>\n<text x=\"178\" y=\"234\" fill=\"#1a8f5a\" font-weight=\"bold\" font-size=\"11\">SCL</text>\n<line x1=\"470\" y1=\"190\" x2=\"470\" y2=\"314\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<line x1=\"495\" y1=\"164\" x2=\"495\" y2=\"240\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<line x1=\"520\" y1=\"194\" x2=\"520\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"390\" r=\"3.5\" fill=\"#2c3e50\"/>\n<line x1=\"545\" y1=\"96\" x2=\"545\" y2=\"284\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<line x1=\"250\" y1=\"96\" x2=\"250\" y2=\"126\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<rect x=\"243\" y=\"126\" width=\"14\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"250\" y1=\"160\" x2=\"250\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"250\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"250\" cy=\"190\" r=\"3.5\" fill=\"#1f6fb2\"/>\n<text x=\"262\" y=\"140\" font-weight=\"bold\">R1</text>\n<text x=\"262\" y=\"154\" fill=\"#555\" font-size=\"11\">5kΩ</text>\n<line x1=\"330\" y1=\"96\" x2=\"330\" y2=\"126\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<rect x=\"323\" y=\"126\" width=\"14\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"330\" y1=\"160\" x2=\"330\" y2=\"240\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"330\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"330\" cy=\"240\" r=\"3.5\" fill=\"#1a8f5a\"/>\n<text x=\"342\" y=\"140\" font-weight=\"bold\">R2</text>\n<text x=\"342\" y=\"154\" fill=\"#555\" font-size=\"11\">5kΩ</text>\n<line x1=\"850\" y1=\"96\" x2=\"850\" y2=\"238\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"839\" y1=\"238\" x2=\"861\" y2=\"238\" stroke=\"#222\" stroke-width=\"2.5\"/>\n<line x1=\"839\" y1=\"248\" x2=\"861\" y2=\"248\" stroke=\"#222\" stroke-width=\"2.5\"/>\n<line x1=\"850\" y1=\"248\" x2=\"850\" y2=\"390\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"850\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"850\" cy=\"390\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"865\" y=\"241\" font-weight=\"bold\">C1</text>\n<text x=\"865\" y=\"255\" fill=\"#555\" font-size=\"11\">100nF</text>\n<text x=\"865\" y=\"268\" fill=\"#888\" font-size=\"10\">at V+</text>\n<rect x=\"620\" y=\"140\" width=\"170\" height=\"200\" rx=\"6\" fill=\"#fdf6e3\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"780\" y=\"330\" text-anchor=\"end\" font-weight=\"bold\" font-size=\"14\">TMP117</text>\n<text x=\"614\" y=\"159\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">1</text>\n<text x=\"628\" y=\"168\" >SCL</text>\n<line x1=\"495\" y1=\"164\" x2=\"620\" y2=\"164\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<circle cx=\"495\" cy=\"164\" r=\"3.5\" fill=\"#1a8f5a\"/>\n<text x=\"614\" y=\"189\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">2</text>\n<text x=\"628\" y=\"198\" >GND</text>\n<line x1=\"520\" y1=\"194\" x2=\"620\" y2=\"194\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"194\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"614\" y=\"219\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">3</text>\n<text x=\"628\" y=\"228\" >ALERT</text>\n<line x1=\"580\" y1=\"224\" x2=\"620\" y2=\"224\" stroke=\"#8e44ad\" stroke-width=\"2\"/>\n<rect x=\"509.2\" y=\"215\" width=\"68.8\" height=\"18\" fill=\"#ffffff\"/>\n<text x=\"576\" y=\"228\" text-anchor=\"end\" fill=\"#8e44ad\" font-weight=\"bold\">EXT_ALERT</text>\n<text x=\"614\" y=\"249\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">4</text>\n<text x=\"628\" y=\"258\" >ADD0</text>\n<line x1=\"520\" y1=\"254\" x2=\"620\" y2=\"254\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"254\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"614\" y=\"279\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">5</text>\n<text x=\"628\" y=\"288\" >V+</text>\n<line x1=\"545\" y1=\"284\" x2=\"620\" y2=\"284\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"284\" r=\"3.5\" fill=\"#c0392b\"/>\n<text x=\"614\" y=\"309\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">6</text>\n<text x=\"628\" y=\"318\" >SDA</text>\n<line x1=\"470\" y1=\"314\" x2=\"620\" y2=\"314\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<circle cx=\"470\" cy=\"314\" r=\"3.5\" fill=\"#1f6fb2\"/>\n<text x=\"24\" y=\"432\" font-size=\"10\" fill=\"#777\">Draft: compiles in atopile and passes our datasheet-consistency checks; not a reviewed design.</text>\n<text x=\"24\" y=\"448\" font-size=\"10\" fill=\"#777\">Source: https://ti.com/lit/ds/symlink/tmp117.pdf</text>\n</svg>",
+   "ato": "# Generated from https://ti.com/lit/ds/symlink/tmp117.pdf, fetched 2026-12-03T09:02:34.673Z\n# TMP117, package WSON. Draft: not reviewed, no footprints. atopile language (MIT, github.com/atopile/atopile).\n# I2C address as wired: 0x48 (ADD0 = GND)\nimport ElectricPower\nimport Electrical\nimport I2C\nimport Resistor\nimport Capacitor\n\ncomponent TMP117_IC:\n    signal SCL ~ pin 1  # i2c_scl: Serial clock\n    signal GND ~ pin 2  # ground: Ground\n    signal ALERT ~ pin 3  # other: Over temperature alert or data-ready signal. This open-drain output re\n    signal ADD0 ~ pin 4  # address: Address select. Connect to GND, V+, SDA, or SCL.\n    signal VP ~ pin 5  # supply: Supply voltage\n    signal SDA ~ pin 6  # i2c_sda: Serial data input and open-drain output. Requires a pullup resistor.\n\nmodule TMP117_Module:\n    power = new ElectricPower\n    i2c = new I2C\n    ic = new TMP117_IC\n    n_ext_alert = new Electrical\n    i2c.scl.line ~ ic.SCL  # I2C clock\n    power.lv ~ ic.GND  # ground\n    n_ext_alert ~ ic.ALERT  # brought out for the application (not needed for first contact)\n    power.lv ~ ic.ADD0  # address strap: GND selects 0x48 with the other address pins\n    power.hv ~ ic.VP  # supply pin on the ESP32 3V3 rail\n    i2c.sda.line ~ ic.SDA  # I2C data\n    # C1: decoupling for V+ (datasheet value)\n    c1 = new Capacitor\n    c1.capacitance = 100nF +/- 20%\n    power.hv ~> c1 ~> power.lv\n    # R1: pullup (datasheet value)\n    r1 = new Resistor\n    r1.resistance = 5kohm +/- 5%\n    power.hv ~> r1 ~> i2c.sda.line\n    # R2: pullup (datasheet value)\n    r2 = new Resistor\n    r2.resistance = 5kohm +/- 5%\n    power.hv ~> r2 ~> i2c.scl.line\n    assert power.voltage within 1.7V to 5.5V  # datasheet supply range of V+\n\nmodule ESP32_Stub:\n    # interface stand-in for an ESP32 module; not a real footprint\n    power_rail = new ElectricPower\n    i2c = new I2C\n\nmodule Example:\n    esp32 = new ESP32_Stub\n    esp32.power_rail.voltage = 3.3V +/- 5%\n    dev = new TMP117_Module\n    esp32.power_rail ~ dev.power\n    esp32.i2c ~ dev.i2c  # SDA = GPIO21, SCL = GPIO22\n",
+   "model": {
+    "mpn": "TMP117",
+    "pins": [
+     {
+      "number": "1",
+      "name": "SCL",
+      "role": "i2c_scl",
+      "net": "SCL"
+     },
+     {
+      "number": "2",
+      "name": "GND",
+      "role": "ground",
+      "net": "GND"
+     },
+     {
+      "number": "3",
+      "name": "ALERT",
+      "role": "other",
+      "net": "EXT_ALERT"
+     },
+     {
+      "number": "4",
+      "name": "ADD0",
+      "role": "address",
+      "net": "GND"
+     },
+     {
+      "number": "5",
+      "name": "V+",
+      "role": "supply",
+      "net": "3V3"
+     },
+     {
+      "number": "6",
+      "name": "SDA",
+      "role": "i2c_sda",
+      "net": "SDA"
+     }
+    ],
+    "passives": [
+     {
+      "ref": "C1",
+      "purpose": "decoupling",
+      "value": 1e-7,
+      "a": "3V3",
+      "b": "GND"
+     },
+     {
+      "ref": "R1",
+      "purpose": "pullup",
+      "value": 5000,
+      "a": "3V3",
+      "b": "SDA"
+     },
+     {
+      "ref": "R2",
+      "purpose": "pullup",
+      "value": 5000,
+      "a": "3V3",
+      "b": "SCL"
+     }
+    ],
+    "rail": {
+     "net": "3V3",
+     "voltage": 3.3
+    },
+    "ground": "GND",
+    "sda": {
+     "gpio": 21,
+     "net": "SDA"
+    },
+    "scl": {
+     "gpio": 22,
+     "net": "SCL"
+    },
+    "straps": [
+     {
+      "pin": "ADD0",
+      "level": "GND"
+     }
+    ],
+    "address": 72,
+    "firmware": null
+   }
+  },
+  "driver": {
+   "files": [
+    {
+     "path": "DeviceX.h",
+     "content": ""
+    },
+    {
+     "path": "DeviceX.cpp",
+     "content": ""
+    },
+    {
+     "path": "examples/Basic/Basic.ino",
+     "content": ""
+    },
+    {
+     "path": "README.md",
+     "content": ""
+    }
+   ]
+  },
+  "gate": {
+   "compile": {
+    "state": "pending",
+    "detail": ""
+   },
+   "checks": {
+    "state": "pending",
+    "detail": ""
+   },
+   "firstContact": {
+    "state": "pending",
+    "detail": ""
+   },
+   "examples": {
+    "state": "pending",
+    "detail": ""
+   }
+  },
+  "trace": [],
+  "proof_level": null,
+  "log": [],
+  "reading": null,
+  "proven": null,
+  "reason": null,
+  "changed": null,
+  "date": null,
+  "ledger": {
+   "debit_tx": null,
+   "reversed": false,
+   "balance": null
+  }
+ },
+ "balance": 2936,
+ "pass": {
+  "recorded_at": "2026-12-03T09:21:29.931Z",
+  "accepted_ms": 392,
+  "credits": 100,
+  "frames": [
+   {
+    "ms": 1146,
+    "run": {
+     "id": "",
+     "status": "running",
+     "stage": "live run on the stored kit",
+     "mpn": "TMP117",
+     "mutate": null,
+     "facts": [],
+     "status_line": {
+      "lifecycle": null,
+      "as_of": "2026-12-03T09:02:34.673Z",
+      "text": "Kit generated earlier (stored); every run of it is live."
+     },
+     "circuit": {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 466\" width=\"1000\" height=\"466\" font-family=\"Helvetica,Arial,sans-serif\" font-size=\"12\">\n<rect width=\"1000\" height=\"466\" fill=\"#ffffff\"/>\n<text x=\"24\" y=\"30\" font-size=\"18\" font-weight=\"bold\">TMP117 on ESP32: typical application circuit (draft)</text>\n<text x=\"24\" y=\"50\" fill=\"#555\">I2C address as wired: 0x48 (ADD0 = GND) · run in progress</text>\n<line x1=\"150\" y1=\"96\" x2=\"900\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<text x=\"906\" y=\"100\" fill=\"#c0392b\" font-weight=\"bold\">3V3 3.3 V</text>\n<line x1=\"150\" y1=\"390\" x2=\"900\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n<text x=\"906\" y=\"394\" fill=\"#2c3e50\" font-weight=\"bold\">GND</text>\n<rect x=\"40\" y=\"140\" width=\"130\" height=\"150\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"105\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"14\">ESP32</text>\n<text x=\"162\" y=\"194\" text-anchor=\"end\">GPIO21 SDA</text>\n<text x=\"162\" y=\"244\" text-anchor=\"end\">GPIO22 SCL</text>\n<text x=\"60\" y=\"132\" fill=\"#c0392b\">3V3</text>\n<line x1=\"80\" y1=\"140\" x2=\"80\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"96\" x2=\"150\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<line x1=\"80\" y1=\"290\" x2=\"80\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"390\" x2=\"150\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n<text x=\"88\" y=\"306\" fill=\"#2c3e50\">GND</text>\n<line x1=\"170\" y1=\"190\" x2=\"470\" y2=\"190\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<line x1=\"170\" y1=\"240\" x2=\"495\" y2=\"240\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<text x=\"178\" y=\"184\" fill=\"#1f6fb2\" font-weight=\"bold\" font-size=\"11\">SDA</text>\n<text x=\"178\" y=\"234\" fill=\"#1a8f5a\" font-weight=\"bold\" font-size=\"11\">SCL</text>\n<line x1=\"470\" y1=\"190\" x2=\"470\" y2=\"314\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<line x1=\"495\" y1=\"164\" x2=\"495\" y2=\"240\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<line x1=\"520\" y1=\"194\" x2=\"520\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"390\" r=\"3.5\" fill=\"#2c3e50\"/>\n<line x1=\"545\" y1=\"96\" x2=\"545\" y2=\"284\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<line x1=\"250\" y1=\"96\" x2=\"250\" y2=\"126\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<rect x=\"243\" y=\"126\" width=\"14\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"250\" y1=\"160\" x2=\"250\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"250\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"250\" cy=\"190\" r=\"3.5\" fill=\"#1f6fb2\"/>\n<text x=\"262\" y=\"140\" font-weight=\"bold\">R1</text>\n<text x=\"262\" y=\"154\" fill=\"#555\" font-size=\"11\">5kΩ</text>\n<line x1=\"330\" y1=\"96\" x2=\"330\" y2=\"126\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<rect x=\"323\" y=\"126\" width=\"14\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"330\" y1=\"160\" x2=\"330\" y2=\"240\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"330\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"330\" cy=\"240\" r=\"3.5\" fill=\"#1a8f5a\"/>\n<text x=\"342\" y=\"140\" font-weight=\"bold\">R2</text>\n<text x=\"342\" y=\"154\" fill=\"#555\" font-size=\"11\">5kΩ</text>\n<line x1=\"850\" y1=\"96\" x2=\"850\" y2=\"238\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"839\" y1=\"238\" x2=\"861\" y2=\"238\" stroke=\"#222\" stroke-width=\"2.5\"/>\n<line x1=\"839\" y1=\"248\" x2=\"861\" y2=\"248\" stroke=\"#222\" stroke-width=\"2.5\"/>\n<line x1=\"850\" y1=\"248\" x2=\"850\" y2=\"390\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"850\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"850\" cy=\"390\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"865\" y=\"241\" font-weight=\"bold\">C1</text>\n<text x=\"865\" y=\"255\" fill=\"#555\" font-size=\"11\">100nF</text>\n<text x=\"865\" y=\"268\" fill=\"#888\" font-size=\"10\">at V+</text>\n<rect x=\"620\" y=\"140\" width=\"170\" height=\"200\" rx=\"6\" fill=\"#fdf6e3\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"780\" y=\"330\" text-anchor=\"end\" font-weight=\"bold\" font-size=\"14\">TMP117</text>\n<text x=\"614\" y=\"159\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">1</text>\n<text x=\"628\" y=\"168\" >SCL</text>\n<line x1=\"495\" y1=\"164\" x2=\"620\" y2=\"164\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<circle cx=\"495\" cy=\"164\" r=\"3.5\" fill=\"#1a8f5a\"/>\n<text x=\"614\" y=\"189\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">2</text>\n<text x=\"628\" y=\"198\" >GND</text>\n<line x1=\"520\" y1=\"194\" x2=\"620\" y2=\"194\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"194\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"614\" y=\"219\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">3</text>\n<text x=\"628\" y=\"228\" >ALERT</text>\n<line x1=\"580\" y1=\"224\" x2=\"620\" y2=\"224\" stroke=\"#8e44ad\" stroke-width=\"2\"/>\n<rect x=\"509.2\" y=\"215\" width=\"68.8\" height=\"18\" fill=\"#ffffff\"/>\n<text x=\"576\" y=\"228\" text-anchor=\"end\" fill=\"#8e44ad\" font-weight=\"bold\">EXT_ALERT</text>\n<text x=\"614\" y=\"249\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">4</text>\n<text x=\"628\" y=\"258\" >ADD0</text>\n<line x1=\"520\" y1=\"254\" x2=\"620\" y2=\"254\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"254\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"614\" y=\"279\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">5</text>\n<text x=\"628\" y=\"288\" >V+</text>\n<line x1=\"545\" y1=\"284\" x2=\"620\" y2=\"284\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"284\" r=\"3.5\" fill=\"#c0392b\"/>\n<text x=\"614\" y=\"309\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">6</text>\n<text x=\"628\" y=\"318\" >SDA</text>\n<line x1=\"470\" y1=\"314\" x2=\"620\" y2=\"314\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<circle cx=\"470\" cy=\"314\" r=\"3.5\" fill=\"#1f6fb2\"/>\n<text x=\"24\" y=\"432\" font-size=\"10\" fill=\"#777\">Draft: compiles in atopile and passes our datasheet-consistency checks; not a reviewed design.</text>\n<text x=\"24\" y=\"448\" font-size=\"10\" fill=\"#777\">Source: https://ti.com/lit/ds/symlink/tmp117.pdf</text>\n</svg>",
+      "ato": "",
+      "model": null
+     },
+     "driver": null,
+     "gate": {
+      "compile": {
+       "state": "pass",
+       "detail": "ato build: 9 stages passed up to the sign-in-gated part picker; atopile's solver finds the supply assertion satisfiable"
+      },
+      "checks": {
+       "state": "pass",
+       "detail": "12 datasheet-consistency checks pass"
+      },
+      "firstContact": {
+       "state": "pending",
+       "detail": ""
+      },
+      "examples": {
+       "state": "pending",
+       "detail": ""
+      }
+     },
+     "trace": [],
+     "proof_level": null,
+     "log": [
+      "base kit: reused out/kit/TMP117/base.json",
+      "atopile: ato build: 9 stages passed up to the sign-in-gated part picker; atopile's solver finds the supply assertion satisfiable",
+      "bus from circuit: device answers at 0x48 (ADD0 = GND)"
+     ],
+     "reading": null,
+     "proven": null,
+     "reason": null,
+     "changed": null,
+     "date": null,
+     "ledger": {
+      "debit_tx": null,
+      "reversed": false,
+      "balance": null
+     }
+    }
+   },
+   {
+    "ms": 1825,
+    "run": {
+     "id": "",
+     "status": "done",
+     "stage": "done",
+     "mpn": "TMP117",
+     "mutate": null,
+     "facts": [
+      {
+       "name": "Datasheet",
+       "value": "Texas Instruments · SNOSD82D – JUNE 2018 – REVISED SEPTEMBER 2022",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Bus",
+       "value": "I2C · address 0x48, 0x49, 0x4A, 0x4B",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Registers",
+       "value": "Temp_Result 0x00 · Configuration 0x01 · THigh_Limit 0x02 · +7",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Timing",
+       "value": "power up 1.5 ms · conversion time 15.5 ms",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Formula",
+       "value": "temperature = raw (signed) × 0.0078125 C",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Worked examples",
+       "value": "11 in the datasheet; the run must reproduce them",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Disputed",
+       "value": "{\"key\":\"reg:0x06:reset\",\"seen\":[\"0x00\"]}",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "disputed"
+      },
+      {
+       "name": "Supply and passives",
+       "value": "1.7 V to 5.5 V · pull-ups 5 kΩ · 100 nF at V+",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Address pins",
+       "value": "ADD0 = GND → 0x48 · ADD0 = V+ → 0x49 · +2",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      }
+     ],
+     "status_line": {
+      "lifecycle": null,
+      "as_of": "2026-12-03T09:02:34.673Z",
+      "text": "Kit generated earlier (stored); every run of it is live."
+     },
+     "circuit": {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 466\" width=\"1000\" height=\"466\" font-family=\"Helvetica,Arial,sans-serif\" font-size=\"12\">\n<rect width=\"1000\" height=\"466\" fill=\"#ffffff\"/>\n<text x=\"24\" y=\"30\" font-size=\"18\" font-weight=\"bold\">TMP117 on ESP32: typical application circuit (draft)</text>\n<text x=\"24\" y=\"50\" fill=\"#555\">I2C address as wired: 0x48 (ADD0 = GND) · first contact proven in simulation</text>\n<line x1=\"150\" y1=\"96\" x2=\"900\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<text x=\"906\" y=\"100\" fill=\"#c0392b\" font-weight=\"bold\">3V3 3.3 V</text>\n<line x1=\"150\" y1=\"390\" x2=\"900\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n<text x=\"906\" y=\"394\" fill=\"#2c3e50\" font-weight=\"bold\">GND</text>\n<rect x=\"40\" y=\"140\" width=\"130\" height=\"150\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"105\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"14\">ESP32</text>\n<text x=\"162\" y=\"194\" text-anchor=\"end\">GPIO21 SDA</text>\n<text x=\"162\" y=\"244\" text-anchor=\"end\">GPIO22 SCL</text>\n<text x=\"60\" y=\"132\" fill=\"#c0392b\">3V3</text>\n<line x1=\"80\" y1=\"140\" x2=\"80\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"96\" x2=\"150\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<line x1=\"80\" y1=\"290\" x2=\"80\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"390\" x2=\"150\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n<text x=\"88\" y=\"306\" fill=\"#2c3e50\">GND</text>\n<line x1=\"170\" y1=\"190\" x2=\"470\" y2=\"190\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<line x1=\"170\" y1=\"240\" x2=\"495\" y2=\"240\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<text x=\"178\" y=\"184\" fill=\"#1f6fb2\" font-weight=\"bold\" font-size=\"11\">SDA</text>\n<text x=\"178\" y=\"234\" fill=\"#1a8f5a\" font-weight=\"bold\" font-size=\"11\">SCL</text>\n<line x1=\"470\" y1=\"190\" x2=\"470\" y2=\"314\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<line x1=\"495\" y1=\"164\" x2=\"495\" y2=\"240\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<line x1=\"520\" y1=\"194\" x2=\"520\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"390\" r=\"3.5\" fill=\"#2c3e50\"/>\n<line x1=\"545\" y1=\"96\" x2=\"545\" y2=\"284\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<line x1=\"250\" y1=\"96\" x2=\"250\" y2=\"126\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<rect x=\"243\" y=\"126\" width=\"14\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"250\" y1=\"160\" x2=\"250\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"250\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"250\" cy=\"190\" r=\"3.5\" fill=\"#1f6fb2\"/>\n<text x=\"262\" y=\"140\" font-weight=\"bold\">R1</text>\n<text x=\"262\" y=\"154\" fill=\"#555\" font-size=\"11\">5kΩ</text>\n<line x1=\"330\" y1=\"96\" x2=\"330\" y2=\"126\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<rect x=\"323\" y=\"126\" width=\"14\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"330\" y1=\"160\" x2=\"330\" y2=\"240\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"330\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"330\" cy=\"240\" r=\"3.5\" fill=\"#1a8f5a\"/>\n<text x=\"342\" y=\"140\" font-weight=\"bold\">R2</text>\n<text x=\"342\" y=\"154\" fill=\"#555\" font-size=\"11\">5kΩ</text>\n<line x1=\"850\" y1=\"96\" x2=\"850\" y2=\"238\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"839\" y1=\"238\" x2=\"861\" y2=\"238\" stroke=\"#222\" stroke-width=\"2.5\"/>\n<line x1=\"839\" y1=\"248\" x2=\"861\" y2=\"248\" stroke=\"#222\" stroke-width=\"2.5\"/>\n<line x1=\"850\" y1=\"248\" x2=\"850\" y2=\"390\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"850\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"850\" cy=\"390\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"865\" y=\"241\" font-weight=\"bold\">C1</text>\n<text x=\"865\" y=\"255\" fill=\"#555\" font-size=\"11\">100nF</text>\n<text x=\"865\" y=\"268\" fill=\"#888\" font-size=\"10\">at V+</text>\n<rect x=\"620\" y=\"140\" width=\"170\" height=\"200\" rx=\"6\" fill=\"#fdf6e3\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"780\" y=\"330\" text-anchor=\"end\" font-weight=\"bold\" font-size=\"14\">TMP117</text>\n<text x=\"614\" y=\"159\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">1</text>\n<text x=\"628\" y=\"168\" >SCL</text>\n<line x1=\"495\" y1=\"164\" x2=\"620\" y2=\"164\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<circle cx=\"495\" cy=\"164\" r=\"3.5\" fill=\"#1a8f5a\"/>\n<text x=\"614\" y=\"189\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">2</text>\n<text x=\"628\" y=\"198\" >GND</text>\n<line x1=\"520\" y1=\"194\" x2=\"620\" y2=\"194\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"194\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"614\" y=\"219\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">3</text>\n<text x=\"628\" y=\"228\" >ALERT</text>\n<line x1=\"580\" y1=\"224\" x2=\"620\" y2=\"224\" stroke=\"#8e44ad\" stroke-width=\"2\"/>\n<rect x=\"509.2\" y=\"215\" width=\"68.8\" height=\"18\" fill=\"#ffffff\"/>\n<text x=\"576\" y=\"228\" text-anchor=\"end\" fill=\"#8e44ad\" font-weight=\"bold\">EXT_ALERT</text>\n<text x=\"614\" y=\"249\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">4</text>\n<text x=\"628\" y=\"258\" >ADD0</text>\n<line x1=\"520\" y1=\"254\" x2=\"620\" y2=\"254\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"254\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"614\" y=\"279\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">5</text>\n<text x=\"628\" y=\"288\" >V+</text>\n<line x1=\"545\" y1=\"284\" x2=\"620\" y2=\"284\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"284\" r=\"3.5\" fill=\"#c0392b\"/>\n<text x=\"614\" y=\"309\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">6</text>\n<text x=\"628\" y=\"318\" >SDA</text>\n<line x1=\"470\" y1=\"314\" x2=\"620\" y2=\"314\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<circle cx=\"470\" cy=\"314\" r=\"3.5\" fill=\"#1f6fb2\"/>\n<text x=\"24\" y=\"432\" font-size=\"10\" fill=\"#777\">Draft: compiles in atopile and passes our datasheet-consistency checks; not a reviewed design.</text>\n<text x=\"24\" y=\"448\" font-size=\"10\" fill=\"#777\">Source: https://ti.com/lit/ds/symlink/tmp117.pdf</text>\n</svg>",
+      "ato": "# Generated from https://ti.com/lit/ds/symlink/tmp117.pdf, fetched 2026-12-03T09:02:34.673Z\n# TMP117, package WSON. Draft: not reviewed, no footprints. atopile language (MIT, github.com/atopile/atopile).\n# I2C address as wired: 0x48 (ADD0 = GND)\nimport ElectricPower\nimport Electrical\nimport I2C\nimport Resistor\nimport Capacitor\n\ncomponent TMP117_IC:\n    signal SCL ~ pin 1  # i2c_scl: Serial clock\n    signal GND ~ pin 2  # ground: Ground\n    signal ALERT ~ pin 3  # other: Over temperature alert or data-ready signal. This open-drain output re\n    signal ADD0 ~ pin 4  # address: Address select. Connect to GND, V+, SDA, or SCL.\n    signal VP ~ pin 5  # supply: Supply voltage\n    signal SDA ~ pin 6  # i2c_sda: Serial data input and open-drain output. Requires a pullup resistor.\n\nmodule TMP117_Module:\n    power = new ElectricPower\n    i2c = new I2C\n    ic = new TMP117_IC\n    n_ext_alert = new Electrical\n    i2c.scl.line ~ ic.SCL  # I2C clock\n    power.lv ~ ic.GND  # ground\n    n_ext_alert ~ ic.ALERT  # brought out for the application (not needed for first contact)\n    power.lv ~ ic.ADD0  # address strap: GND selects 0x48 with the other address pins\n    power.hv ~ ic.VP  # supply pin on the ESP32 3V3 rail\n    i2c.sda.line ~ ic.SDA  # I2C data\n    # C1: decoupling for V+ (datasheet value)\n    c1 = new Capacitor\n    c1.capacitance = 100nF +/- 20%\n    power.hv ~> c1 ~> power.lv\n    # R1: pullup (datasheet value)\n    r1 = new Resistor\n    r1.resistance = 5kohm +/- 5%\n    power.hv ~> r1 ~> i2c.sda.line\n    # R2: pullup (datasheet value)\n    r2 = new Resistor\n    r2.resistance = 5kohm +/- 5%\n    power.hv ~> r2 ~> i2c.scl.line\n    assert power.voltage within 1.7V to 5.5V  # datasheet supply range of V+\n\nmodule ESP32_Stub:\n    # interface stand-in for an ESP32 module; not a real footprint\n    power_rail = new ElectricPower\n    i2c = new I2C\n\nmodule Example:\n    esp32 = new ESP32_Stub\n    esp32.power_rail.voltage = 3.3V +/- 5%\n    dev = new TMP117_Module\n    esp32.power_rail ~ dev.power\n    esp32.i2c ~ dev.i2c  # SDA = GPIO21, SCL = GPIO22\n",
+      "model": {
+       "mpn": "TMP117",
+       "pins": [
+        {
+         "number": "1",
+         "name": "SCL",
+         "role": "i2c_scl",
+         "net": "SCL"
+        },
+        {
+         "number": "2",
+         "name": "GND",
+         "role": "ground",
+         "net": "GND"
+        },
+        {
+         "number": "3",
+         "name": "ALERT",
+         "role": "other",
+         "net": "EXT_ALERT"
+        },
+        {
+         "number": "4",
+         "name": "ADD0",
+         "role": "address",
+         "net": "GND"
+        },
+        {
+         "number": "5",
+         "name": "V+",
+         "role": "supply",
+         "net": "3V3"
+        },
+        {
+         "number": "6",
+         "name": "SDA",
+         "role": "i2c_sda",
+         "net": "SDA"
+        }
+       ],
+       "passives": [
+        {
+         "ref": "C1",
+         "purpose": "decoupling",
+         "value": 1e-7,
+         "a": "3V3",
+         "b": "GND"
+        },
+        {
+         "ref": "R1",
+         "purpose": "pullup",
+         "value": 5000,
+         "a": "3V3",
+         "b": "SDA"
+        },
+        {
+         "ref": "R2",
+         "purpose": "pullup",
+         "value": 5000,
+         "a": "3V3",
+         "b": "SCL"
+        }
+       ],
+       "rail": {
+        "net": "3V3",
+        "voltage": 3.3
+       },
+       "ground": "GND",
+       "sda": {
+        "gpio": 21,
+        "net": "SDA"
+       },
+       "scl": {
+        "gpio": 22,
+        "net": "SCL"
+       },
+       "straps": [
+        {
+         "pin": "ADD0",
+         "level": "GND"
+        }
+       ],
+       "address": 72,
+       "firmware": {
+        "address": 72,
+        "straps": {
+         "ADD0": "GND"
+        }
+       }
+      }
+     },
+     "driver": {
+      "files": [
+       {
+        "path": "DeviceX.h",
+        "content": ""
+       },
+       {
+        "path": "DeviceX.cpp",
+        "content": ""
+       },
+       {
+        "path": "examples/Basic/Basic.ino",
+        "content": ""
+       },
+       {
+        "path": "README.md",
+        "content": ""
+       }
+      ]
+     },
+     "gate": {
+      "compile": {
+       "state": "pass",
+       "detail": "ato build: 9 stages passed up to the sign-in-gated part picker; atopile's solver finds the supply assertion satisfiable"
+      },
+      "checks": {
+       "state": "pass",
+       "detail": "12 datasheet-consistency checks pass"
+      },
+      "firstContact": {
+       "state": "pass",
+       "detail": "the example sketch reached the part at 0x48 (ADD0 = GND) on GPIO21/GPIO22 and read 2 byte(s) back"
+      },
+      "examples": {
+       "state": "pass",
+       "detail": "11 of 11 datasheet examples decoded correctly through the circuit's bus"
+      }
+     },
+     "trace": [
+      {
+       "dir": "W",
+       "address": 72,
+       "ack": true,
+       "bytes": "",
+       "note": null
+      },
+      {
+       "dir": "W",
+       "address": 72,
+       "ack": true,
+       "bytes": "00",
+       "note": null
+      },
+      {
+       "dir": "R",
+       "address": 72,
+       "ack": true,
+       "bytes": "00 10",
+       "note": "datasheet: 0.125 C"
+      },
+      {
+       "dir": "W",
+       "address": 72,
+       "ack": true,
+       "bytes": "00",
+       "note": null
+      },
+      {
+       "dir": "R",
+       "address": 72,
+       "ack": true,
+       "bytes": "00 10",
+       "note": "datasheet: 0.125 C"
+      }
+     ],
+     "proof_level": "host-model",
+     "log": [
+      "base kit: reused out/kit/TMP117/base.json",
+      "atopile: ato build: 9 stages passed up to the sign-in-gated part picker; atopile's solver finds the supply assertion satisfiable",
+      "bus from circuit: device answers at 0x48 (ADD0 = GND)"
+     ],
+     "reading": "0.125 C",
+     "proven": true,
+     "reason": null,
+     "changed": null,
+     "date": "2026-12-03",
+     "ledger": {
+      "debit_tx": null,
+      "reversed": false,
+      "balance": null
+     }
+    }
+   }
+  ]
+ },
+ "fail": {
+  "recorded_at": "2026-12-03T09:21:31.826Z",
+  "accepted_ms": 402,
+  "credits": 100,
+  "frames": [
+   {
+    "ms": 419,
+    "run": {
+     "id": "",
+     "status": "running",
+     "stage": "live run on the stored kit",
+     "mpn": "TMP117",
+     "mutate": "flip-strap",
+     "facts": [],
+     "status_line": {
+      "lifecycle": null,
+      "as_of": "2026-12-03T09:02:34.673Z",
+      "text": "Kit generated earlier (stored); every run of it is live."
+     },
+     "circuit": {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 466\" width=\"1000\" height=\"466\" font-family=\"Helvetica,Arial,sans-serif\" font-size=\"12\">\n<rect width=\"1000\" height=\"466\" fill=\"#ffffff\"/>\n<text x=\"24\" y=\"30\" font-size=\"18\" font-weight=\"bold\">TMP117 on ESP32: typical application circuit (draft)</text>\n<text x=\"24\" y=\"50\" fill=\"#555\">I2C address as wired: 0x49 (ADD0 = 3V3) · run in progress</text>\n<line x1=\"150\" y1=\"96\" x2=\"900\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<text x=\"906\" y=\"100\" fill=\"#c0392b\" font-weight=\"bold\">3V3 3.3 V</text>\n<line x1=\"150\" y1=\"390\" x2=\"900\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n<text x=\"906\" y=\"394\" fill=\"#2c3e50\" font-weight=\"bold\">GND</text>\n<rect x=\"40\" y=\"140\" width=\"130\" height=\"150\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"105\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"14\">ESP32</text>\n<text x=\"162\" y=\"194\" text-anchor=\"end\">GPIO21 SDA</text>\n<text x=\"162\" y=\"244\" text-anchor=\"end\">GPIO22 SCL</text>\n<text x=\"60\" y=\"132\" fill=\"#c0392b\">3V3</text>\n<line x1=\"80\" y1=\"140\" x2=\"80\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"96\" x2=\"150\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<line x1=\"80\" y1=\"290\" x2=\"80\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"390\" x2=\"150\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n<text x=\"88\" y=\"306\" fill=\"#2c3e50\">GND</text>\n<line x1=\"170\" y1=\"190\" x2=\"470\" y2=\"190\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<line x1=\"170\" y1=\"240\" x2=\"495\" y2=\"240\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<text x=\"178\" y=\"184\" fill=\"#1f6fb2\" font-weight=\"bold\" font-size=\"11\">SDA</text>\n<text x=\"178\" y=\"234\" fill=\"#1a8f5a\" font-weight=\"bold\" font-size=\"11\">SCL</text>\n<line x1=\"470\" y1=\"190\" x2=\"470\" y2=\"314\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<line x1=\"495\" y1=\"164\" x2=\"495\" y2=\"240\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<line x1=\"520\" y1=\"194\" x2=\"520\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"390\" r=\"3.5\" fill=\"#2c3e50\"/>\n<line x1=\"545\" y1=\"96\" x2=\"545\" y2=\"284\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<line x1=\"250\" y1=\"96\" x2=\"250\" y2=\"126\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<rect x=\"243\" y=\"126\" width=\"14\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"250\" y1=\"160\" x2=\"250\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"250\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"250\" cy=\"190\" r=\"3.5\" fill=\"#1f6fb2\"/>\n<text x=\"262\" y=\"140\" font-weight=\"bold\">R1</text>\n<text x=\"262\" y=\"154\" fill=\"#555\" font-size=\"11\">5kΩ</text>\n<line x1=\"330\" y1=\"96\" x2=\"330\" y2=\"126\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<rect x=\"323\" y=\"126\" width=\"14\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"330\" y1=\"160\" x2=\"330\" y2=\"240\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"330\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"330\" cy=\"240\" r=\"3.5\" fill=\"#1a8f5a\"/>\n<text x=\"342\" y=\"140\" font-weight=\"bold\">R2</text>\n<text x=\"342\" y=\"154\" fill=\"#555\" font-size=\"11\">5kΩ</text>\n<line x1=\"850\" y1=\"96\" x2=\"850\" y2=\"238\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"839\" y1=\"238\" x2=\"861\" y2=\"238\" stroke=\"#222\" stroke-width=\"2.5\"/>\n<line x1=\"839\" y1=\"248\" x2=\"861\" y2=\"248\" stroke=\"#222\" stroke-width=\"2.5\"/>\n<line x1=\"850\" y1=\"248\" x2=\"850\" y2=\"390\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"850\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"850\" cy=\"390\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"865\" y=\"241\" font-weight=\"bold\">C1</text>\n<text x=\"865\" y=\"255\" fill=\"#555\" font-size=\"11\">100nF</text>\n<text x=\"865\" y=\"268\" fill=\"#888\" font-size=\"10\">at V+</text>\n<rect x=\"620\" y=\"140\" width=\"170\" height=\"200\" rx=\"6\" fill=\"#fdf6e3\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"780\" y=\"330\" text-anchor=\"end\" font-weight=\"bold\" font-size=\"14\">TMP117</text>\n<text x=\"614\" y=\"159\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">1</text>\n<text x=\"628\" y=\"168\" >SCL</text>\n<line x1=\"495\" y1=\"164\" x2=\"620\" y2=\"164\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<circle cx=\"495\" cy=\"164\" r=\"3.5\" fill=\"#1a8f5a\"/>\n<text x=\"614\" y=\"189\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">2</text>\n<text x=\"628\" y=\"198\" >GND</text>\n<line x1=\"520\" y1=\"194\" x2=\"620\" y2=\"194\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"194\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"614\" y=\"219\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">3</text>\n<text x=\"628\" y=\"228\" >ALERT</text>\n<line x1=\"580\" y1=\"224\" x2=\"620\" y2=\"224\" stroke=\"#8e44ad\" stroke-width=\"2\"/>\n<rect x=\"509.2\" y=\"215\" width=\"68.8\" height=\"18\" fill=\"#ffffff\"/>\n<text x=\"576\" y=\"228\" text-anchor=\"end\" fill=\"#8e44ad\" font-weight=\"bold\">EXT_ALERT</text>\n<text x=\"614\" y=\"249\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">4</text>\n<text x=\"628\" y=\"258\" >ADD0</text>\n<line x1=\"545\" y1=\"254\" x2=\"620\" y2=\"254\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"254\" r=\"3.5\" fill=\"#c0392b\"/>\n<text x=\"614\" y=\"279\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">5</text>\n<text x=\"628\" y=\"288\" >V+</text>\n<line x1=\"545\" y1=\"284\" x2=\"620\" y2=\"284\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"284\" r=\"3.5\" fill=\"#c0392b\"/>\n<text x=\"614\" y=\"309\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">6</text>\n<text x=\"628\" y=\"318\" >SDA</text>\n<line x1=\"470\" y1=\"314\" x2=\"620\" y2=\"314\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<circle cx=\"470\" cy=\"314\" r=\"3.5\" fill=\"#1f6fb2\"/>\n<text x=\"24\" y=\"432\" font-size=\"10\" fill=\"#777\">Draft: compiles in atopile and passes our datasheet-consistency checks; not a reviewed design.</text>\n<text x=\"24\" y=\"448\" font-size=\"10\" fill=\"#777\">Source: https://ti.com/lit/ds/symlink/tmp117.pdf</text>\n</svg>",
+      "ato": "",
+      "model": null
+     },
+     "driver": null,
+     "gate": {
+      "compile": {
+       "state": "pass",
+       "detail": "ato build: 9 stages passed up to the sign-in-gated part picker; atopile's solver finds the supply assertion satisfiable"
+      },
+      "checks": {
+       "state": "pass",
+       "detail": "12 datasheet-consistency checks pass"
+      },
+      "firstContact": {
+       "state": "pending",
+       "detail": ""
+      },
+      "examples": {
+       "state": "pending",
+       "detail": ""
+      }
+     },
+     "trace": [],
+     "proof_level": null,
+     "log": [
+      "base kit: reused out/kit/TMP117/base.json",
+      "mutation flip-strap: ADD0 moved from GND to SUPPLY: the datasheet's table gives 0x49 instead of 0x48",
+      "atopile: this exact circuit text was compiled earlier; result reused",
+      "atopile: ato build: 9 stages passed up to the sign-in-gated part picker; atopile's solver finds the supply assertion satisfiable",
+      "bus from circuit: device answers at 0x49 (ADD0 = 3V3)"
+     ],
+     "reading": null,
+     "proven": null,
+     "reason": null,
+     "changed": null,
+     "date": null,
+     "ledger": {
+      "debit_tx": null,
+      "reversed": false,
+      "balance": null
+     }
+    }
+   },
+   {
+    "ms": 1966,
+    "run": {
+     "id": "",
+     "status": "running",
+     "stage": "live run on the stored kit",
+     "mpn": "TMP117",
+     "mutate": "flip-strap",
+     "facts": [],
+     "status_line": {
+      "lifecycle": null,
+      "as_of": "2026-12-03T09:02:34.673Z",
+      "text": "Kit generated earlier (stored); every run of it is live."
+     },
+     "circuit": {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 466\" width=\"1000\" height=\"466\" font-family=\"Helvetica,Arial,sans-serif\" font-size=\"12\">\n<rect width=\"1000\" height=\"466\" fill=\"#ffffff\"/>\n<text x=\"24\" y=\"30\" font-size=\"18\" font-weight=\"bold\">TMP117 on ESP32: typical application circuit (draft)</text>\n<text x=\"24\" y=\"50\" fill=\"#555\">I2C address as wired: 0x49 (ADD0 = 3V3) · run in progress</text>\n<line x1=\"150\" y1=\"96\" x2=\"900\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<text x=\"906\" y=\"100\" fill=\"#c0392b\" font-weight=\"bold\">3V3 3.3 V</text>\n<line x1=\"150\" y1=\"390\" x2=\"900\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n<text x=\"906\" y=\"394\" fill=\"#2c3e50\" font-weight=\"bold\">GND</text>\n<rect x=\"40\" y=\"140\" width=\"130\" height=\"150\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"105\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"14\">ESP32</text>\n<text x=\"162\" y=\"194\" text-anchor=\"end\">GPIO21 SDA</text>\n<text x=\"162\" y=\"244\" text-anchor=\"end\">GPIO22 SCL</text>\n<text x=\"60\" y=\"132\" fill=\"#c0392b\">3V3</text>\n<line x1=\"80\" y1=\"140\" x2=\"80\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"96\" x2=\"150\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<line x1=\"80\" y1=\"290\" x2=\"80\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"390\" x2=\"150\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n<text x=\"88\" y=\"306\" fill=\"#2c3e50\">GND</text>\n<line x1=\"170\" y1=\"190\" x2=\"470\" y2=\"190\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<line x1=\"170\" y1=\"240\" x2=\"495\" y2=\"240\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<text x=\"178\" y=\"184\" fill=\"#1f6fb2\" font-weight=\"bold\" font-size=\"11\">SDA</text>\n<text x=\"178\" y=\"234\" fill=\"#1a8f5a\" font-weight=\"bold\" font-size=\"11\">SCL</text>\n<line x1=\"470\" y1=\"190\" x2=\"470\" y2=\"314\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<line x1=\"495\" y1=\"164\" x2=\"495\" y2=\"240\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<line x1=\"520\" y1=\"194\" x2=\"520\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"390\" r=\"3.5\" fill=\"#2c3e50\"/>\n<line x1=\"545\" y1=\"96\" x2=\"545\" y2=\"284\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<line x1=\"250\" y1=\"96\" x2=\"250\" y2=\"126\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<rect x=\"243\" y=\"126\" width=\"14\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"250\" y1=\"160\" x2=\"250\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"250\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"250\" cy=\"190\" r=\"3.5\" fill=\"#1f6fb2\"/>\n<text x=\"262\" y=\"140\" font-weight=\"bold\">R1</text>\n<text x=\"262\" y=\"154\" fill=\"#555\" font-size=\"11\">5kΩ</text>\n<line x1=\"330\" y1=\"96\" x2=\"330\" y2=\"126\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<rect x=\"323\" y=\"126\" width=\"14\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"330\" y1=\"160\" x2=\"330\" y2=\"240\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"330\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"330\" cy=\"240\" r=\"3.5\" fill=\"#1a8f5a\"/>\n<text x=\"342\" y=\"140\" font-weight=\"bold\">R2</text>\n<text x=\"342\" y=\"154\" fill=\"#555\" font-size=\"11\">5kΩ</text>\n<line x1=\"850\" y1=\"96\" x2=\"850\" y2=\"238\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"839\" y1=\"238\" x2=\"861\" y2=\"238\" stroke=\"#222\" stroke-width=\"2.5\"/>\n<line x1=\"839\" y1=\"248\" x2=\"861\" y2=\"248\" stroke=\"#222\" stroke-width=\"2.5\"/>\n<line x1=\"850\" y1=\"248\" x2=\"850\" y2=\"390\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"850\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"850\" cy=\"390\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"865\" y=\"241\" font-weight=\"bold\">C1</text>\n<text x=\"865\" y=\"255\" fill=\"#555\" font-size=\"11\">100nF</text>\n<text x=\"865\" y=\"268\" fill=\"#888\" font-size=\"10\">at V+</text>\n<rect x=\"620\" y=\"140\" width=\"170\" height=\"200\" rx=\"6\" fill=\"#fdf6e3\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"780\" y=\"330\" text-anchor=\"end\" font-weight=\"bold\" font-size=\"14\">TMP117</text>\n<text x=\"614\" y=\"159\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">1</text>\n<text x=\"628\" y=\"168\" >SCL</text>\n<line x1=\"495\" y1=\"164\" x2=\"620\" y2=\"164\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<circle cx=\"495\" cy=\"164\" r=\"3.5\" fill=\"#1a8f5a\"/>\n<text x=\"614\" y=\"189\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">2</text>\n<text x=\"628\" y=\"198\" >GND</text>\n<line x1=\"520\" y1=\"194\" x2=\"620\" y2=\"194\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"194\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"614\" y=\"219\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">3</text>\n<text x=\"628\" y=\"228\" >ALERT</text>\n<line x1=\"580\" y1=\"224\" x2=\"620\" y2=\"224\" stroke=\"#8e44ad\" stroke-width=\"2\"/>\n<rect x=\"509.2\" y=\"215\" width=\"68.8\" height=\"18\" fill=\"#ffffff\"/>\n<text x=\"576\" y=\"228\" text-anchor=\"end\" fill=\"#8e44ad\" font-weight=\"bold\">EXT_ALERT</text>\n<text x=\"614\" y=\"249\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">4</text>\n<text x=\"628\" y=\"258\" >ADD0</text>\n<line x1=\"545\" y1=\"254\" x2=\"620\" y2=\"254\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"254\" r=\"3.5\" fill=\"#c0392b\"/>\n<text x=\"614\" y=\"279\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">5</text>\n<text x=\"628\" y=\"288\" >V+</text>\n<line x1=\"545\" y1=\"284\" x2=\"620\" y2=\"284\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"284\" r=\"3.5\" fill=\"#c0392b\"/>\n<text x=\"614\" y=\"309\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">6</text>\n<text x=\"628\" y=\"318\" >SDA</text>\n<line x1=\"470\" y1=\"314\" x2=\"620\" y2=\"314\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<circle cx=\"470\" cy=\"314\" r=\"3.5\" fill=\"#1f6fb2\"/>\n<text x=\"24\" y=\"432\" font-size=\"10\" fill=\"#777\">Draft: compiles in atopile and passes our datasheet-consistency checks; not a reviewed design.</text>\n<text x=\"24\" y=\"448\" font-size=\"10\" fill=\"#777\">Source: https://ti.com/lit/ds/symlink/tmp117.pdf</text>\n</svg>",
+      "ato": "",
+      "model": null
+     },
+     "driver": null,
+     "gate": {
+      "compile": {
+       "state": "pass",
+       "detail": "ato build: 9 stages passed up to the sign-in-gated part picker; atopile's solver finds the supply assertion satisfiable"
+      },
+      "checks": {
+       "state": "pass",
+       "detail": "12 datasheet-consistency checks pass"
+      },
+      "firstContact": {
+       "state": "fail",
+       "detail": "the firmware talks to 0x48; on this circuit ADD0 = 3V3 selects 0x49, so nothing acknowledged"
+      },
+      "examples": {
+       "state": "fail",
+       "detail": "no datasheet example could be read: begin() failed, the part did not answer on this circuit"
+      }
+     },
+     "trace": [],
+     "proof_level": null,
+     "log": [
+      "base kit: reused out/kit/TMP117/base.json",
+      "mutation flip-strap: ADD0 moved from GND to SUPPLY: the datasheet's table gives 0x49 instead of 0x48",
+      "atopile: this exact circuit text was compiled earlier; result reused",
+      "atopile: ato build: 9 stages passed up to the sign-in-gated part picker; atopile's solver finds the supply assertion satisfiable",
+      "bus from circuit: device answers at 0x49 (ADD0 = 3V3)"
+     ],
+     "reading": null,
+     "proven": null,
+     "reason": "the firmware talks to 0x48; on this circuit ADD0 = 3V3 selects 0x49, so nothing acknowledged",
+     "changed": null,
+     "date": null,
+     "ledger": {
+      "debit_tx": null,
+      "reversed": false,
+      "balance": null
+     }
+    }
+   },
+   {
+    "ms": 2510,
+    "run": {
+     "id": "",
+     "status": "done",
+     "stage": "done",
+     "mpn": "TMP117",
+     "mutate": "flip-strap",
+     "facts": [
+      {
+       "name": "Datasheet",
+       "value": "Texas Instruments · SNOSD82D – JUNE 2018 – REVISED SEPTEMBER 2022",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Bus",
+       "value": "I2C · address 0x48, 0x49, 0x4A, 0x4B",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Registers",
+       "value": "Temp_Result 0x00 · Configuration 0x01 · THigh_Limit 0x02 · +7",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Timing",
+       "value": "power up 1.5 ms · conversion time 15.5 ms",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Formula",
+       "value": "temperature = raw (signed) × 0.0078125 C",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Worked examples",
+       "value": "11 in the datasheet; the run must reproduce them",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Disputed",
+       "value": "{\"key\":\"reg:0x06:reset\",\"seen\":[\"0x00\"]}",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "disputed"
+      },
+      {
+       "name": "Supply and passives",
+       "value": "1.7 V to 5.5 V · pull-ups 5 kΩ · 100 nF at V+",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      },
+      {
+       "name": "Address pins",
+       "value": "ADD0 = GND → 0x48 · ADD0 = V+ → 0x49 · +2",
+       "source_url": "https://ti.com/lit/ds/symlink/tmp117.pdf",
+       "page": null,
+       "state": "agreed"
+      }
+     ],
+     "status_line": {
+      "lifecycle": null,
+      "as_of": "2026-12-03T09:02:34.673Z",
+      "text": "Kit generated earlier (stored); every run of it is live."
+     },
+     "circuit": {
+      "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 466\" width=\"1000\" height=\"466\" font-family=\"Helvetica,Arial,sans-serif\" font-size=\"12\">\n<rect width=\"1000\" height=\"466\" fill=\"#ffffff\"/>\n<text x=\"24\" y=\"30\" font-size=\"18\" font-weight=\"bold\">TMP117 on ESP32: typical application circuit (draft)</text>\n<text x=\"24\" y=\"50\" fill=\"#555\">I2C address as wired: 0x49 (ADD0 = 3V3) · NOT PROVEN</text>\n<line x1=\"150\" y1=\"96\" x2=\"900\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<text x=\"906\" y=\"100\" fill=\"#c0392b\" font-weight=\"bold\">3V3 3.3 V</text>\n<line x1=\"150\" y1=\"390\" x2=\"900\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n<text x=\"906\" y=\"394\" fill=\"#2c3e50\" font-weight=\"bold\">GND</text>\n<rect x=\"40\" y=\"140\" width=\"130\" height=\"150\" rx=\"6\" fill=\"#eaf2f8\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"105\" y=\"162\" text-anchor=\"middle\" font-weight=\"bold\" font-size=\"14\">ESP32</text>\n<text x=\"162\" y=\"194\" text-anchor=\"end\">GPIO21 SDA</text>\n<text x=\"162\" y=\"244\" text-anchor=\"end\">GPIO22 SCL</text>\n<text x=\"60\" y=\"132\" fill=\"#c0392b\">3V3</text>\n<line x1=\"80\" y1=\"140\" x2=\"80\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"96\" x2=\"150\" y2=\"96\" stroke=\"#c0392b\" stroke-width=\"2.5\"/>\n<line x1=\"80\" y1=\"290\" x2=\"80\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<line x1=\"80\" y1=\"390\" x2=\"150\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2.5\"/>\n<text x=\"88\" y=\"306\" fill=\"#2c3e50\">GND</text>\n<line x1=\"170\" y1=\"190\" x2=\"470\" y2=\"190\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<line x1=\"170\" y1=\"240\" x2=\"495\" y2=\"240\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<text x=\"178\" y=\"184\" fill=\"#1f6fb2\" font-weight=\"bold\" font-size=\"11\">SDA</text>\n<text x=\"178\" y=\"234\" fill=\"#1a8f5a\" font-weight=\"bold\" font-size=\"11\">SCL</text>\n<line x1=\"470\" y1=\"190\" x2=\"470\" y2=\"314\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<line x1=\"495\" y1=\"164\" x2=\"495\" y2=\"240\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<line x1=\"520\" y1=\"194\" x2=\"520\" y2=\"390\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"390\" r=\"3.5\" fill=\"#2c3e50\"/>\n<line x1=\"545\" y1=\"96\" x2=\"545\" y2=\"284\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<line x1=\"250\" y1=\"96\" x2=\"250\" y2=\"126\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<rect x=\"243\" y=\"126\" width=\"14\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"250\" y1=\"160\" x2=\"250\" y2=\"190\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"250\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"250\" cy=\"190\" r=\"3.5\" fill=\"#1f6fb2\"/>\n<text x=\"262\" y=\"140\" font-weight=\"bold\">R1</text>\n<text x=\"262\" y=\"154\" fill=\"#555\" font-size=\"11\">5kΩ</text>\n<line x1=\"330\" y1=\"96\" x2=\"330\" y2=\"126\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<rect x=\"323\" y=\"126\" width=\"14\" height=\"34\" fill=\"#fff\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"330\" y1=\"160\" x2=\"330\" y2=\"240\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"330\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"330\" cy=\"240\" r=\"3.5\" fill=\"#1a8f5a\"/>\n<text x=\"342\" y=\"140\" font-weight=\"bold\">R2</text>\n<text x=\"342\" y=\"154\" fill=\"#555\" font-size=\"11\">5kΩ</text>\n<line x1=\"850\" y1=\"96\" x2=\"850\" y2=\"238\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<line x1=\"839\" y1=\"238\" x2=\"861\" y2=\"238\" stroke=\"#222\" stroke-width=\"2.5\"/>\n<line x1=\"839\" y1=\"248\" x2=\"861\" y2=\"248\" stroke=\"#222\" stroke-width=\"2.5\"/>\n<line x1=\"850\" y1=\"248\" x2=\"850\" y2=\"390\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<circle cx=\"850\" cy=\"96\" r=\"3.5\" fill=\"#c0392b\"/>\n<circle cx=\"850\" cy=\"390\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"865\" y=\"241\" font-weight=\"bold\">C1</text>\n<text x=\"865\" y=\"255\" fill=\"#555\" font-size=\"11\">100nF</text>\n<text x=\"865\" y=\"268\" fill=\"#888\" font-size=\"10\">at V+</text>\n<rect x=\"620\" y=\"140\" width=\"170\" height=\"200\" rx=\"6\" fill=\"#fdf6e3\" stroke=\"#222\" stroke-width=\"1.5\"/>\n<text x=\"780\" y=\"330\" text-anchor=\"end\" font-weight=\"bold\" font-size=\"14\">TMP117</text>\n<text x=\"614\" y=\"159\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">1</text>\n<text x=\"628\" y=\"168\" >SCL</text>\n<line x1=\"495\" y1=\"164\" x2=\"620\" y2=\"164\" stroke=\"#1a8f5a\" stroke-width=\"2\"/>\n<circle cx=\"495\" cy=\"164\" r=\"3.5\" fill=\"#1a8f5a\"/>\n<text x=\"614\" y=\"189\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">2</text>\n<text x=\"628\" y=\"198\" >GND</text>\n<line x1=\"520\" y1=\"194\" x2=\"620\" y2=\"194\" stroke=\"#2c3e50\" stroke-width=\"2\"/>\n<circle cx=\"520\" cy=\"194\" r=\"3.5\" fill=\"#2c3e50\"/>\n<text x=\"614\" y=\"219\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">3</text>\n<text x=\"628\" y=\"228\" >ALERT</text>\n<line x1=\"580\" y1=\"224\" x2=\"620\" y2=\"224\" stroke=\"#8e44ad\" stroke-width=\"2\"/>\n<rect x=\"509.2\" y=\"215\" width=\"68.8\" height=\"18\" fill=\"#ffffff\"/>\n<text x=\"576\" y=\"228\" text-anchor=\"end\" fill=\"#8e44ad\" font-weight=\"bold\">EXT_ALERT</text>\n<text x=\"614\" y=\"249\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">4</text>\n<text x=\"628\" y=\"258\" >ADD0</text>\n<line x1=\"545\" y1=\"254\" x2=\"620\" y2=\"254\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"254\" r=\"3.5\" fill=\"#c0392b\"/>\n<text x=\"614\" y=\"279\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">5</text>\n<text x=\"628\" y=\"288\" >V+</text>\n<line x1=\"545\" y1=\"284\" x2=\"620\" y2=\"284\" stroke=\"#c0392b\" stroke-width=\"2\"/>\n<circle cx=\"545\" cy=\"284\" r=\"3.5\" fill=\"#c0392b\"/>\n<text x=\"614\" y=\"309\" text-anchor=\"end\" font-size=\"9\" fill=\"#888\">6</text>\n<text x=\"628\" y=\"318\" >SDA</text>\n<line x1=\"470\" y1=\"314\" x2=\"620\" y2=\"314\" stroke=\"#1f6fb2\" stroke-width=\"2\"/>\n<circle cx=\"470\" cy=\"314\" r=\"3.5\" fill=\"#1f6fb2\"/>\n<text x=\"24\" y=\"432\" font-size=\"10\" fill=\"#777\">Draft: compiles in atopile and passes our datasheet-consistency checks; not a reviewed design.</text>\n<text x=\"24\" y=\"448\" font-size=\"10\" fill=\"#777\">Source: https://ti.com/lit/ds/symlink/tmp117.pdf</text>\n</svg>",
+      "ato": "# Generated from https://ti.com/lit/ds/symlink/tmp117.pdf, fetched 2026-12-03T09:02:34.673Z\n# TMP117, package WSON. Draft: not reviewed, no footprints. atopile language (MIT, github.com/atopile/atopile).\n# I2C address as wired: 0x49 (ADD0 = 3V3)\nimport ElectricPower\nimport Electrical\nimport I2C\nimport Resistor\nimport Capacitor\n\ncomponent TMP117_IC:\n    signal SCL ~ pin 1  # i2c_scl: Serial clock\n    signal GND ~ pin 2  # ground: Ground\n    signal ALERT ~ pin 3  # other: Over temperature alert or data-ready signal. This open-drain output re\n    signal ADD0 ~ pin 4  # address: Address select. Connect to GND, V+, SDA, or SCL.\n    signal VP ~ pin 5  # supply: Supply voltage\n    signal SDA ~ pin 6  # i2c_sda: Serial data input and open-drain output. Requires a pullup resistor.\n\nmodule TMP117_Module:\n    power = new ElectricPower\n    i2c = new I2C\n    ic = new TMP117_IC\n    n_ext_alert = new Electrical\n    i2c.scl.line ~ ic.SCL  # I2C clock\n    power.lv ~ ic.GND  # ground\n    n_ext_alert ~ ic.ALERT  # brought out for the application (not needed for first contact)\n    power.hv ~ ic.ADD0  # address strap: GND selects 0x48 with the other address pins\n    power.hv ~ ic.VP  # supply pin on the ESP32 3V3 rail\n    i2c.sda.line ~ ic.SDA  # I2C data\n    # C1: decoupling for V+ (datasheet value)\n    c1 = new Capacitor\n    c1.capacitance = 100nF +/- 20%\n    power.hv ~> c1 ~> power.lv\n    # R1: pullup (datasheet value)\n    r1 = new Resistor\n    r1.resistance = 5kohm +/- 5%\n    power.hv ~> r1 ~> i2c.sda.line\n    # R2: pullup (datasheet value)\n    r2 = new Resistor\n    r2.resistance = 5kohm +/- 5%\n    power.hv ~> r2 ~> i2c.scl.line\n    assert power.voltage within 1.7V to 5.5V  # datasheet supply range of V+\n\nmodule ESP32_Stub:\n    # interface stand-in for an ESP32 module; not a real footprint\n    power_rail = new ElectricPower\n    i2c = new I2C\n\nmodule Example:\n    esp32 = new ESP32_Stub\n    esp32.power_rail.voltage = 3.3V +/- 5%\n    dev = new TMP117_Module\n    esp32.power_rail ~ dev.power\n    esp32.i2c ~ dev.i2c  # SDA = GPIO21, SCL = GPIO22\n",
+      "model": {
+       "mpn": "TMP117",
+       "pins": [
+        {
+         "number": "1",
+         "name": "SCL",
+         "role": "i2c_scl",
+         "net": "SCL"
+        },
+        {
+         "number": "2",
+         "name": "GND",
+         "role": "ground",
+         "net": "GND"
+        },
+        {
+         "number": "3",
+         "name": "ALERT",
+         "role": "other",
+         "net": "EXT_ALERT"
+        },
+        {
+         "number": "4",
+         "name": "ADD0",
+         "role": "address",
+         "net": "3V3"
+        },
+        {
+         "number": "5",
+         "name": "V+",
+         "role": "supply",
+         "net": "3V3"
+        },
+        {
+         "number": "6",
+         "name": "SDA",
+         "role": "i2c_sda",
+         "net": "SDA"
+        }
+       ],
+       "passives": [
+        {
+         "ref": "C1",
+         "purpose": "decoupling",
+         "value": 1e-7,
+         "a": "3V3",
+         "b": "GND"
+        },
+        {
+         "ref": "R1",
+         "purpose": "pullup",
+         "value": 5000,
+         "a": "3V3",
+         "b": "SDA"
+        },
+        {
+         "ref": "R2",
+         "purpose": "pullup",
+         "value": 5000,
+         "a": "3V3",
+         "b": "SCL"
+        }
+       ],
+       "rail": {
+        "net": "3V3",
+        "voltage": 3.3
+       },
+       "ground": "GND",
+       "sda": {
+        "gpio": 21,
+        "net": "SDA"
+       },
+       "scl": {
+        "gpio": 22,
+        "net": "SCL"
+       },
+       "straps": [
+        {
+         "pin": "ADD0",
+         "level": "SUPPLY"
+        }
+       ],
+       "address": 73,
+       "firmware": {
+        "address": 72,
+        "straps": {
+         "ADD0": "GND"
+        }
+       }
+      }
+     },
+     "driver": {
+      "files": [
+       {
+        "path": "DeviceX.h",
+        "content": ""
+       },
+       {
+        "path": "DeviceX.cpp",
+        "content": ""
+       },
+       {
+        "path": "examples/Basic/Basic.ino",
+        "content": ""
+       },
+       {
+        "path": "README.md",
+        "content": ""
+       }
+      ]
+     },
+     "gate": {
+      "compile": {
+       "state": "pass",
+       "detail": "ato build: 9 stages passed up to the sign-in-gated part picker; atopile's solver finds the supply assertion satisfiable"
+      },
+      "checks": {
+       "state": "pass",
+       "detail": "12 datasheet-consistency checks pass"
+      },
+      "firstContact": {
+       "state": "fail",
+       "detail": "firmware calls 0x48; this circuit answers at 0x49"
+      },
+      "examples": {
+       "state": "fail",
+       "detail": "no datasheet example could be read: begin() failed, the part did not answer on this circuit"
+      }
+     },
+     "trace": [
+      {
+       "dir": "W",
+       "address": 72,
+       "ack": false,
+       "bytes": "",
+       "note": null
+      },
+      {
+       "dir": "W",
+       "address": 72,
+       "ack": false,
+       "bytes": "",
+       "note": null
+      },
+      {
+       "dir": "W",
+       "address": 72,
+       "ack": false,
+       "bytes": "",
+       "note": null
+      }
+     ],
+     "proof_level": "host-model",
+     "log": [
+      "base kit: reused out/kit/TMP117/base.json",
+      "mutation flip-strap: ADD0 moved from GND to SUPPLY: the datasheet's table gives 0x49 instead of 0x48",
+      "atopile: this exact circuit text was compiled earlier; result reused",
+      "atopile: ato build: 9 stages passed up to the sign-in-gated part picker; atopile's solver finds the supply assertion satisfiable",
+      "bus from circuit: device answers at 0x49 (ADD0 = 3V3)"
+     ],
+     "reading": null,
+     "proven": false,
+     "reason": "firmware calls 0x48; this circuit answers at 0x49",
+     "changed": "ADD0 moved from GND to SUPPLY: the datasheet's table gives 0x49 instead of 0x48",
+     "date": "2026-12-03",
+     "ledger": {
+      "debit_tx": null,
+      "reversed": true,
+      "balance": null
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+{ "name": "MPU6050", "version": "0.1.0", "frameworks": "arduino", "platforms": "espressif32", "build": { "srcDir": "src", "includeDir": "src" } }
