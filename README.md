@@ -2,11 +2,9 @@
 
 **CIRCUIT ENGINE helps coding agents bring up I²C sensors on ESP32: turn a part number into a datasheet-linked driver kit, or check your own wiring and firmware before fabrication.**
 
-*First contact, or your credit back.*
-
 Built by Pro Typpit at NS27 Arctic Express. You pay only when it passes: **20 credits for a check**, **100 credits for a generated kit**.
 
-*Earlier demo capture: TMP117 passes in simulation and the test-mode debit stays.*
+**Live demo:** https://box-node-3b34319d8337e9f9-3000.on.boat.dev/workstation (runs on Boat, CREEM test mode; pay with test card 4111 1111 1111 1111).
 
 ## What happens in 60 seconds
 
@@ -14,9 +12,7 @@ Built by Pro Typpit at NS27 Arctic Express. You pay only when it passes: **20 cr
 2. **15–35 s · Move one wire.** Flip the address strap to 3.3 V and rerun. The model now answers at `0x49`, but the firmware still calls `0x48`. Show the NACK, the **Not proven** verdict, and the reversal in the CREEM test-mode ledger.
 3. **35–60 s · Check the agent's own design.** Before handing over the KiCad netlist and Arduino firmware for fabrication, run `firstack_order` with `run_check: true` through MCP, or use the CLI. A mismatch returns a reason, no key, and no net charge. Fix it and rerun: a pass issues an **Order key** bound to the exact design. The mock order endpoint demonstrates verification: change a connection or a line of code and the old key no longer matches. It places no real order.
 
-*Earlier demo capture: moving the address strap makes the run fail and returns the test credits.*
-
-The checkout capture is a labelled mock. In the live test-mode flow, an unfunded agent receives **HTTP 402** with a CREEM checkout link, hands it to a human, and retries after the top-up. No debit is taken on the 402. See the demo script and Order key walkthrough.
+The checkout capture is a labelled mock. In the live test-mode flow, an unfunded agent receives **HTTP 402** with a CREEM checkout link, hands it to a human, and retries after the top-up. No debit is taken on the 402.
 
 ## How it works
 
@@ -43,7 +39,7 @@ flowchart TD
     VERDICT -->|Passing check| KEY["Order key bound to the design"]
 ```
 
-A pass means **firmware and wiring agree with the datasheet in simulation**. The driver compiles for ESP32 (PlatformIO); the same source runs natively against a sensor model built from the same datasheet reading. The simulated bus takes its wiring from the circuit or netlist, not from whatever address the firmware expects. This does not validate analog behavior, PCB layout, or operation on real hardware. See the architecture and proof boundaries.
+A pass means **firmware and wiring agree with the datasheet in simulation**. The driver compiles for ESP32 (PlatformIO); the same source runs natively against a sensor model built from the same datasheet reading. The simulated bus takes its wiring from the circuit or netlist, not from whatever address the firmware expects. This does not validate analog behavior, PCB layout, or operation on real hardware.
 
 The MCP tools, CLI and API keep the firstack_ / firstack prefix.
 
@@ -52,15 +48,15 @@ The MCP tools, CLI and API keep the firstack_ / firstack prefix.
 Use Node.js 22+ and pnpm 10. The local walkthrough needs no provider keys, paid account, toolchain, or physical board.
 
 ```sh
-git clone --branch hack/arctic/main https://github.com/Pro-Typpit/arctic-express.git firstack
-cd firstack
+git clone https://github.com/magdapoppins/circuit-engine.git
+cd circuit-engine
 pnpm install --frozen-lockfile
 pnpm firstack --help
 pnpm demo:agent        # scripted MCP agent: 402, top-up, pass, flip-strap refund (synthetic playback, offline)
 pnpm dev --hostname 127.0.0.1 --port 3200
 ```
 
-Open the [recorded TMP117 run](http://127.0.0.1:3200/?replay=1) or the [scripted mock](http://127.0.0.1:3200/?mock=1) for the UI. For live runs, see toolchain and test-mode setup, MCP and CLI setup, and the [HTTP API](docs/api.md).
+Open the [recorded TMP117 run](http://127.0.0.1:3200/?replay=1) or the [scripted mock](http://127.0.0.1:3200/?mock=1) for the UI. For live runs, see the [HTTP API](docs/api.md), and copy `.env.example` to `.env.local` for test-mode keys.
 
 ## What is real and what is mocked
 
@@ -69,7 +65,7 @@ Open the [recorded TMP117 run](http://127.0.0.1:3200/?replay=1) or the [scripted
 | Datasheet lookup and typed reads, C++ builds, native test execution, and a signed key tied to the checked design | The I²C bus and sensor are models. No physical board runs and the mock endpoint does not order or manufacture anything. |
 | Hosted CREEM checkout and ledger debits/reversals in **test mode** | No real money moves. Browser replay does not rerun tests or move credits; scripted UI and MCP playback use synthetic results. |
 
-**Planned, not sold:** Maker at EUR 19/month and Pro at EUR 79/month. The demo uses prepaid test credits. See the full mock inventory.
+**Planned, not sold:** Maker at EUR 19/month and Pro at EUR 79/month. The demo uses prepaid test credits.
 
 ## Sponsors and tools
 
